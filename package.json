@@ -11,6 +11,8 @@
   "scripts": {
     "dev:api": "npm run dev -w @sushi/api",
     "dev:web": "npm run dev -w @sushi/web",
+    "dev:desktop": "npm run dev -w @sushi/desktop",
+    "start:desktop": "npm run build -w @sushi/web && npm start -w @sushi/desktop",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "eslint .",

@@ -1,0 +1,32 @@
+const path = require('node:path');
+
+const DEFAULT_API_URL = 'http://localhost:4000';
+const API_ARG = '--sushi-api-url=';
+
+const DEV_ARG = '--dev-server=';
+
+// Where the window loads the UI from: the Vite dev server while developing
+// (`--dev-server=<url>` or SUSHI_WEB_URL), otherwise the web app's production build.
+function resolveWebEntry(env = process.env, argv = process.argv) {
+  const devArg = argv.find((value) => value.startsWith(DEV_ARG));
+  if (devArg) return { url: devArg.slice(DEV_ARG.length) };
+  if (env.SUSHI_WEB_URL) return { url: env.SUSHI_WEB_URL };
+  return { file: path.join(__dirname, '..', '..', 'web', 'dist', 'index.html') };
+}
+
+function resolveApiUrl(env = process.env) {
+  return (env.SUSHI_API_URL || DEFAULT_API_URL).replace(/\/+$/, '');
+}
+
+// The preload script runs sandboxed, so the API address reaches it as a
+// command-line argument.
+function apiUrlArgument(apiUrl) {
+  return `${API_ARG}${apiUrl}`;
+}
+
+function readApiUrlArgument(argv) {
+  const arg = argv.find((value) => value.startsWith(API_ARG));
+  return arg ? arg.slice(API_ARG.length) : DEFAULT_API_URL;
+}
+
+module.exports = { DEFAULT_API_URL, apiUrlArgument, readApiUrlArgument, resolveApiUrl, resolveWebEntry };

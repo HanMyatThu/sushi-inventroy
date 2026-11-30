@@ -22,4 +22,15 @@ You need Node.js 20 or newer.
 npm install
 ```
 
+Run the API and the web app in two terminals:
+
+```sh
+npm run dev:api   # http://localhost:4000
+npm run dev:web   # http://localhost:5173
+```
+
+To open the desktop app against the dev server, run `npm run dev:desktop` in a third terminal.
+`npm run start:desktop` builds the web app and opens it in Electron without the dev server.
+The desktop app talks to `http://localhost:4000` unless `SUSHI_API_URL` points somewhere else.
+
 The plan for building the app lives in [ROADMAP.md](ROADMAP.md).

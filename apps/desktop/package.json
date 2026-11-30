@@ -1,0 +1,15 @@
+{
+  "name": "@sushi/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Desktop app for Sushi Inventory, built with Electron",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev-server=http://localhost:5173",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1"
+  }
+}
