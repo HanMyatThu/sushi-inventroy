@@ -33,7 +33,7 @@ Commit messages follow Conventional Commits, for example `feat(api): ...`, `feat
 - [x] chore: initialize monorepo with npm workspaces
 - [x] docs: add roadmap
 - [x] feat(shared): units, categories and ingredient validation with tests
-- [ ] feat(api): Express server with health endpoint
+- [x] feat(api): Express server with health endpoint
 - [ ] feat(api): ingredients CRUD with in-memory store and tests
 - [ ] feat(web): Vite React scaffold with API proxy
 - [ ] feat(web): ingredient list grouped by category
