@@ -1,0 +1,37 @@
+import { Router } from 'express';
+import { validateIngredient } from '@sushi/shared';
+
+export function ingredientsRouter(store) {
+  const router = Router();
+
+  router.get('/', (_req, res) => {
+    res.json(store.list());
+  });
+
+  router.get('/:id', (req, res) => {
+    const item = store.get(req.params.id);
+    if (!item) return res.status(404).json({ error: 'Ingredient not found' });
+    return res.json(item);
+  });
+
+  router.post('/', (req, res) => {
+    const { value, errors } = validateIngredient(req.body);
+    if (!value) return res.status(400).json({ error: 'Invalid ingredient', fields: errors });
+    return res.status(201).json(store.create(value));
+  });
+
+  router.put('/:id', (req, res) => {
+    const { value, errors } = validateIngredient(req.body);
+    if (!value) return res.status(400).json({ error: 'Invalid ingredient', fields: errors });
+    const item = store.update(req.params.id, value);
+    if (!item) return res.status(404).json({ error: 'Ingredient not found' });
+    return res.json(item);
+  });
+
+  router.delete('/:id', (req, res) => {
+    if (!store.remove(req.params.id)) return res.status(404).json({ error: 'Ingredient not found' });
+    return res.status(204).end();
+  });
+
+  return router;
+}

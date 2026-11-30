@@ -34,7 +34,7 @@ Commit messages follow Conventional Commits, for example `feat(api): ...`, `feat
 - [x] docs: add roadmap
 - [x] feat(shared): units, categories and ingredient validation with tests
 - [x] feat(api): Express server with health endpoint
-- [ ] feat(api): ingredients CRUD with in-memory store and tests
+- [x] feat(api): ingredients CRUD with in-memory store and tests
 - [ ] feat(web): Vite React scaffold with API proxy
 - [ ] feat(web): ingredient list grouped by category
 - [ ] feat(desktop): Electron shell that opens the web app
