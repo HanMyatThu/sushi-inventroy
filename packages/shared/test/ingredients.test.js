@@ -1,0 +1,49 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { compareByCategory, getCategory, getUnit, validateIngredient } from '../src/index.js';
+
+test('looks up units and categories by id', () => {
+  assert.equal(getUnit('kg').label, 'kg');
+  assert.equal(getCategory('fish').label, 'Fish and seafood');
+  assert.equal(getUnit('ton'), undefined);
+});
+
+test('accepts a valid ingredient and trims its name', () => {
+  const { value, errors } = validateIngredient({ name: '  Salmon fillet ', category: 'fish', unit: 'kg', minLevel: 3 });
+  assert.deepEqual(errors, {});
+  assert.deepEqual(value, { name: 'Salmon fillet', category: 'fish', unit: 'kg', minLevel: 3 });
+});
+
+test('defaults the minimum level to zero', () => {
+  const { value } = validateIngredient({ name: 'Nori', category: 'dry', unit: 'pack' });
+  assert.equal(value.minLevel, 0);
+});
+
+test('reports every bad field', () => {
+  const { value, errors } = validateIngredient({ name: ' ', category: 'cake', unit: 'ton', minLevel: -1 });
+  assert.equal(value, null);
+  assert.deepEqual(Object.keys(errors).sort(), ['category', 'minLevel', 'name', 'unit']);
+});
+
+test('rejects long names and non-numeric levels', () => {
+  const { errors } = validateIngredient({ name: 'x'.repeat(61), category: 'fish', unit: 'kg', minLevel: '2' });
+  assert.ok(errors.name);
+  assert.ok(errors.minLevel);
+});
+
+test('handles missing input', () => {
+  assert.equal(validateIngredient(undefined).value, null);
+});
+
+test('sorts by shelf order, then by name', () => {
+  const items = [
+    { name: 'Wasabi', category: 'sauces' },
+    { name: 'Tuna', category: 'fish' },
+    { name: 'Salmon', category: 'fish' },
+    { name: 'Mystery', category: 'unknown' },
+  ];
+  assert.deepEqual(
+    items.sort(compareByCategory).map((item) => item.name),
+    ['Salmon', 'Tuna', 'Wasabi', 'Mystery'],
+  );
+});
