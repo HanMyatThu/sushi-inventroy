@@ -1,7 +1,8 @@
 # Sushi Inventory roadmap
 
 The working plan for a small stock tracker for a family sushi restaurant.
-It is meant to stay light: a few screens that staff actually use, not a big system.
+It is a medium-sized app: the everyday screens staff use (counts, deliveries, waste), plus costs, menu recipes,
+reports and staff roles for the owner. Each screen stays simple enough to use on a phone.
 
 ## Who uses it and how
 
@@ -14,7 +15,7 @@ It is meant to stay light: a few screens that staff actually use, not a big syst
 - `apps/web`: one React app with all the screens. It runs in the browser for phones and the cloud version.
 - `apps/desktop`: an Electron shell that opens the same React app as a desktop window.
 - `apps/api`: Node.js + Express API with SQLite. Both the browser and the desktop app talk to it.
-- `packages/shared`: units, categories and validation shared by the API and the web app.
+- `packages/shared`: units, categories, validation and stock math shared by the API and the web app.
 
 Working offline on the desktop and syncing later is left out on purpose. It can come after 0.1.0 if the restaurant needs it.
 
@@ -89,21 +90,73 @@ Goal: the owner sees what is going off and what to order.
 - [ ] feat(web): copy a supplier's order as text to send by message
 - [ ] feat(web): home screen with low stock, expiring soon and last count
 
-## Day 5: desktop and cloud
+## Day 5: costs and stock value
 
-Goal: it runs as a desktop app and on a small server, behind a simple login.
+Goal: the owner knows what the stock and the waste are worth.
 
-- [ ] feat(api): staff PIN login with a session cookie
-- [ ] feat(web): PIN login screen
-- [ ] feat(desktop): settings for the server address
-- [ ] build(desktop): package installers with electron-builder
+- [ ] feat(shared): money helpers in Thai baht with tests
+- [ ] feat(api): unit cost on each delivery line
+- [ ] feat(api): average cost per ingredient from recent deliveries
+- [ ] feat(web): stock value on the ingredient list and in total
+- [ ] feat(web): cost of each waste entry
+- [ ] feat(web): price change warning when a supplier charges more than last time
+- [ ] test(api): cost calculation tests
+
+## Day 6: menu recipes and daily usage
+
+Goal: link dishes to ingredients, so the app can estimate what should be left.
+
+- [ ] feat(api): menu items CRUD (salmon nigiri, california roll...)
+- [ ] feat(api): recipe lines: how much of each ingredient a dish uses
+- [ ] feat(web): menu screen with recipe editor
+- [ ] feat(web): food cost and margin for each dish
+- [ ] feat(api): log dishes sold at the end of the day
+- [ ] feat(api): expected stock after sales, compared with the next count
+- [ ] feat(web): end of day sales entry
+- [ ] feat(web): variance report: expected against counted
+
+## Day 7: reports
+
+Goal: a few clear charts the owner can read in a minute.
+
+- [ ] feat(api): report endpoints for usage, waste and spending by week
+- [ ] feat(web): reports screen with a period picker
+- [ ] feat(web): spending by supplier chart
+- [ ] feat(web): waste by reason and by ingredient chart
+- [ ] feat(web): most used ingredients table
+- [ ] feat(web): export any list or report as CSV
+- [ ] feat(web): printable stock count sheet
+
+## Day 8: staff, roles and history
+
+Goal: several people can use it, and the owner can see who did what.
+
+- [ ] feat(api): staff accounts with a name and a 4-digit PIN
+- [ ] feat(api): owner and staff roles (staff cannot change prices or delete)
+- [ ] feat(api): login with a session cookie
+- [ ] feat(web): pick your name and enter your PIN screen
+- [ ] feat(web): staff management screen for the owner
+- [ ] feat(api): activity log of counts, deliveries, waste and edits
+- [ ] feat(web): activity screen with filters
+- [ ] feat(web): English and Thai language switch
+
+## Day 9: desktop and cloud
+
+Goal: it runs as a desktop app and on a small server.
+
+- [ ] feat(desktop): settings window for the server address
+- [ ] feat(desktop): app menu, window size memory and an offline notice
+- [ ] build(desktop): package Windows and macOS installers with electron-builder
 - [ ] build: Dockerfile and docker-compose for the cloud version
+- [ ] feat(api): daily database backup
 - [ ] docs: how to deploy and how to install the desktop app
 
-## Day 6: polish and 0.1.0
+## Day 10: polish and 0.1.0
 
 - [ ] feat(web): dark mode
 - [ ] feat(web): friendly empty states and loading states
 - [ ] feat(web): installable on phones (web app manifest)
+- [ ] feat(web): low stock and expiry reminders on the home screen
+- [ ] test(web): end-to-end check of count, delivery and waste with Playwright
 - [ ] docs: README with screenshots
 - [ ] chore: release version 0.1.0
