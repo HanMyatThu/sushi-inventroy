@@ -1,0 +1,24 @@
+import { apiBase } from './apiBase.js';
+
+async function request(path, { method = 'GET', body } = {}) {
+  const res = await fetch(`${apiBase()}/api${path}`, {
+    method,
+    headers: body === undefined ? {} : { 'content-type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (res.status === 204) return null;
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    const error = new Error(data?.error ?? `Request failed (${res.status})`);
+    error.fields = data?.fields;
+    throw error;
+  }
+  return data;
+}
+
+export const api = {
+  listIngredients: () => request('/ingredients'),
+  createIngredient: (data) => request('/ingredients', { method: 'POST', body: data }),
+  updateIngredient: (id, data) => request(`/ingredients/${id}`, { method: 'PUT', body: data }),
+  deleteIngredient: (id) => request(`/ingredients/${id}`, { method: 'DELETE' }),
+};
