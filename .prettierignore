@@ -1,0 +1,6 @@
+node_modules
+dist
+out
+coverage
+apps/api/data
+package-lock.json
