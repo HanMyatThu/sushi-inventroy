@@ -49,7 +49,7 @@ Goal: the owner can set up the list of everything the restaurant keeps in stock.
 - [x] feat(web): app layout with header and bottom tab bar for phones
 - [x] feat(web): add ingredient form (name, category, unit, minimum level)
 - [x] feat(web): edit and delete an ingredient
-- [ ] feat(web): search ingredients by name
+- [x] feat(web): search ingredients by name
 - [ ] feat(web): mark ingredients below their minimum level
 - [ ] test(web): component tests for the ingredient form
 

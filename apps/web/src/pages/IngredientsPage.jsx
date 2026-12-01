@@ -3,6 +3,7 @@ import IngredientForm from '../components/IngredientForm.jsx';
 import IngredientList from '../components/IngredientList.jsx';
 import Sheet from '../components/Sheet.jsx';
 import { api } from '../lib/api.js';
+import { searchIngredients } from '../lib/searchIngredients.js';
 
 export default function IngredientsPage() {
   const [ingredients, setIngredients] = useState([]);
@@ -10,6 +11,7 @@ export default function IngredientsPage() {
   const [error, setError] = useState(null);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -46,6 +48,8 @@ export default function IngredientsPage() {
     setEditing(null);
   }
 
+  const visible = searchIngredients(ingredients, query);
+
   return (
     <>
       <div className="page-head">
@@ -59,10 +63,25 @@ export default function IngredientsPage() {
           Could not load ingredients: {error}
         </p>
       )}
+      {ingredients.length > 0 && (
+        <input
+          type="search"
+          className="search"
+          placeholder="Search ingredients"
+          aria-label="Search ingredients"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      )}
       {loading ? (
         <p className="muted">Loading ingredients…</p>
+      ) : visible.length || !query.trim() ? (
+        <IngredientList ingredients={visible} onSelect={setEditing} />
       ) : (
-        <IngredientList ingredients={ingredients} onSelect={setEditing} />
+        <div className="empty">
+          <strong>No ingredients match “{query.trim()}”</strong>
+          <p>Check the spelling, or add it as a new ingredient.</p>
+        </div>
       )}
       {adding && (
         <Sheet title="Add ingredient" onClose={closeSheet}>
