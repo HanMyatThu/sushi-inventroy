@@ -1,5 +1,8 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { CATEGORIES, UNITS, getUnit, validateIngredient } from '@sushi/shared';
+import Field, { describedBy } from './Field.jsx';
+
+const MIN_HELP = 'When stock drops below this, it goes on the shopping list.';
 
 const EMPTY = { name: '', category: 'fish', unit: 'kg', minLevel: '' };
 
@@ -11,6 +14,7 @@ function toFormValues(ingredient) {
 // Add or edit one ingredient. Checks the fields with the same rules as the
 // API, and shows errors the server sends back (such as a duplicate name).
 export default function IngredientForm({ initial, onSubmit, onCancel, onDelete, submitLabel = 'Add ingredient' }) {
+  const id = useId();
   const [values, setValues] = useState(() => toFormValues(initial));
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
@@ -57,52 +61,60 @@ export default function IngredientForm({ initial, onSubmit, onCancel, onDelete, 
 
   return (
     <form className="form" onSubmit={handleSubmit} noValidate>
-      <label className="field">
-        <span>Name</span>
+      <Field id={`${id}-name`} label="Name" error={errors.name}>
         <input
+          id={`${id}-name`}
           value={values.name}
           onChange={set('name')}
           placeholder="e.g. Salmon (fresh)"
           autoComplete="off"
           aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? 'name-error' : undefined}
+          aria-describedby={describedBy(`${id}-name`, { error: errors.name })}
         />
-        {errors.name && (
-          <small id="name-error" className="field-error">
-            {errors.name}
-          </small>
-        )}
-      </label>
+      </Field>
 
       <div className="field-row">
-        <label className="field">
-          <span>Category</span>
-          <select value={values.category} onChange={set('category')} aria-invalid={Boolean(errors.category)}>
+        <Field id={`${id}-category`} label="Category" error={errors.category}>
+          <select
+            id={`${id}-category`}
+            value={values.category}
+            onChange={set('category')}
+            aria-invalid={Boolean(errors.category)}
+            aria-describedby={describedBy(`${id}-category`, { error: errors.category })}
+          >
             {CATEGORIES.map((category) => (
               <option key={category.id} value={category.id}>
                 {category.label}
               </option>
             ))}
           </select>
-          {errors.category && <small className="field-error">{errors.category}</small>}
-        </label>
+        </Field>
 
-        <label className="field">
-          <span>Unit</span>
-          <select value={values.unit} onChange={set('unit')} aria-invalid={Boolean(errors.unit)}>
+        <Field id={`${id}-unit`} label="Unit" error={errors.unit}>
+          <select
+            id={`${id}-unit`}
+            value={values.unit}
+            onChange={set('unit')}
+            aria-invalid={Boolean(errors.unit)}
+            aria-describedby={describedBy(`${id}-unit`, { error: errors.unit })}
+          >
             {UNITS.map((u) => (
               <option key={u.id} value={u.id}>
                 {u.label}
               </option>
             ))}
           </select>
-          {errors.unit && <small className="field-error">{errors.unit}</small>}
-        </label>
+        </Field>
       </div>
 
-      <label className="field">
-        <span>Minimum level{unit ? ` (${unit.label})` : ''}</span>
+      <Field
+        id={`${id}-min`}
+        label={`Minimum level${unit ? ` (${unit.label})` : ''}`}
+        help={MIN_HELP}
+        error={errors.minLevel}
+      >
         <input
+          id={`${id}-min`}
           type="number"
           inputMode="decimal"
           min="0"
@@ -111,13 +123,9 @@ export default function IngredientForm({ initial, onSubmit, onCancel, onDelete, 
           onChange={set('minLevel')}
           placeholder="0"
           aria-invalid={Boolean(errors.minLevel)}
-          aria-describedby="min-help"
+          aria-describedby={describedBy(`${id}-min`, { help: MIN_HELP, error: errors.minLevel })}
         />
-        <small id="min-help" className="field-help">
-          When stock drops below this, it goes on the shopping list.
-        </small>
-        {errors.minLevel && <small className="field-error">{errors.minLevel}</small>}
-      </label>
+      </Field>
 
       {formError && (
         <p className="alert" role="alert">
