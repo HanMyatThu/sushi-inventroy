@@ -10,11 +10,13 @@ function toFormValues(ingredient) {
 
 // Add or edit one ingredient. Checks the fields with the same rules as the
 // API, and shows errors the server sends back (such as a duplicate name).
-export default function IngredientForm({ initial, onSubmit, onCancel, submitLabel = 'Add ingredient' }) {
+export default function IngredientForm({ initial, onSubmit, onCancel, onDelete, submitLabel = 'Add ingredient' }) {
   const [values, setValues] = useState(() => toFormValues(initial));
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState(null);
+  // Deleting takes two taps, so a slip of the thumb in the kitchen does no harm.
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const set = (field) => (event) => setValues((current) => ({ ...current, [field]: event.target.value }));
 
@@ -33,6 +35,21 @@ export default function IngredientForm({ initial, onSubmit, onCancel, submitLabe
       if (err.fields) setErrors(err.fields);
       else setFormError(err.message);
       setSaving(false);
+    }
+  }
+
+  async function handleDelete() {
+    if (!confirmDelete) {
+      setConfirmDelete(true);
+      return;
+    }
+    setSaving(true);
+    try {
+      await onDelete();
+    } catch (err) {
+      setFormError(err.message);
+      setSaving(false);
+      setConfirmDelete(false);
     }
   }
 
@@ -116,6 +133,12 @@ export default function IngredientForm({ initial, onSubmit, onCancel, submitLabe
           {saving ? 'Saving…' : submitLabel}
         </button>
       </div>
+
+      {onDelete && (
+        <button type="button" className="button button-danger" onClick={handleDelete} disabled={saving}>
+          {confirmDelete ? 'Tap again to delete' : 'Delete ingredient'}
+        </button>
+      )}
     </form>
   );
 }

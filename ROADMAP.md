@@ -48,7 +48,7 @@ Goal: the owner can set up the list of everything the restaurant keeps in stock.
 - [x] feat(api): seed script with a typical sushi kitchen (salmon, tuna, rice, nori, wasabi, ginger...)
 - [x] feat(web): app layout with header and bottom tab bar for phones
 - [x] feat(web): add ingredient form (name, category, unit, minimum level)
-- [ ] feat(web): edit and delete an ingredient
+- [x] feat(web): edit and delete an ingredient
 - [ ] feat(web): search ingredients by name
 - [ ] feat(web): mark ingredients below their minimum level
 - [ ] test(web): component tests for the ingredient form

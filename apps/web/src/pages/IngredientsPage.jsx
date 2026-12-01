@@ -9,6 +9,7 @@ export default function IngredientsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -22,12 +23,27 @@ export default function IngredientsPage() {
     };
   }, []);
 
-  const closeSheet = useCallback(() => setAdding(false), []);
+  const closeSheet = useCallback(() => {
+    setAdding(false);
+    setEditing(null);
+  }, []);
 
   async function handleAdd(data) {
     const created = await api.createIngredient(data);
     setIngredients((items) => [...items, created]);
     setAdding(false);
+  }
+
+  async function handleEdit(data) {
+    const updated = await api.updateIngredient(editing.id, data);
+    setIngredients((items) => items.map((item) => (item.id === updated.id ? updated : item)));
+    setEditing(null);
+  }
+
+  async function handleDelete() {
+    await api.deleteIngredient(editing.id);
+    setIngredients((items) => items.filter((item) => item.id !== editing.id));
+    setEditing(null);
   }
 
   return (
@@ -43,10 +59,26 @@ export default function IngredientsPage() {
           Could not load ingredients: {error}
         </p>
       )}
-      {loading ? <p className="muted">Loading ingredients…</p> : <IngredientList ingredients={ingredients} />}
+      {loading ? (
+        <p className="muted">Loading ingredients…</p>
+      ) : (
+        <IngredientList ingredients={ingredients} onSelect={setEditing} />
+      )}
       {adding && (
         <Sheet title="Add ingredient" onClose={closeSheet}>
           <IngredientForm onSubmit={handleAdd} onCancel={closeSheet} />
+        </Sheet>
+      )}
+      {editing && (
+        <Sheet title={`Edit ${editing.name}`} onClose={closeSheet}>
+          <IngredientForm
+            key={editing.id}
+            initial={editing}
+            onSubmit={handleEdit}
+            onDelete={handleDelete}
+            onCancel={closeSheet}
+            submitLabel="Save changes"
+          />
         </Sheet>
       )}
     </>

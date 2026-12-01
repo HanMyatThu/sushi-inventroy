@@ -6,7 +6,7 @@ function formatQuantity(value, unitId) {
   return `${value} ${unit?.label ?? unitId}`;
 }
 
-export default function IngredientList({ ingredients }) {
+export default function IngredientList({ ingredients, onSelect }) {
   if (!ingredients.length) {
     return (
       <div className="empty">
@@ -23,9 +23,11 @@ export default function IngredientList({ ingredients }) {
       </h2>
       <ul className="ingredient-list">
         {items.map((item) => (
-          <li key={item.id} className="ingredient">
-            <span className="ingredient-name">{item.name}</span>
-            <span className="ingredient-min">Min {formatQuantity(item.minLevel, item.unit)}</span>
+          <li key={item.id}>
+            <button type="button" className="ingredient" onClick={() => onSelect?.(item)}>
+              <span className="ingredient-name">{item.name}</span>
+              <span className="ingredient-min">Min {formatQuantity(item.minLevel, item.unit)}</span>
+            </button>
           </li>
         ))}
       </ul>
