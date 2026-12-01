@@ -1,0 +1,25 @@
+// A typical small sushi kitchen. Minimum levels are a starting guess the
+// owner should adjust once they know their real usage.
+export const SEED_INGREDIENTS = [
+  { name: 'Salmon (fresh)', category: 'fish', unit: 'kg', minLevel: 4 },
+  { name: 'Tuna (akami)', category: 'fish', unit: 'kg', minLevel: 2 },
+  { name: 'Hamachi', category: 'fish', unit: 'kg', minLevel: 1 },
+  { name: 'Ebi (cooked shrimp)', category: 'fish', unit: 'pack', minLevel: 3 },
+  { name: 'Unagi', category: 'fish', unit: 'pack', minLevel: 2 },
+  { name: 'Tobiko', category: 'fish', unit: 'g', minLevel: 500 },
+  { name: 'Crab sticks', category: 'fish', unit: 'pack', minLevel: 3 },
+  { name: 'Sushi rice', category: 'rice', unit: 'bag', minLevel: 2 },
+  { name: 'Cucumber', category: 'produce', unit: 'kg', minLevel: 2 },
+  { name: 'Avocado', category: 'produce', unit: 'pcs', minLevel: 12 },
+  { name: 'Spring onion', category: 'produce', unit: 'kg', minLevel: 0.5 },
+  { name: 'Soy sauce', category: 'sauces', unit: 'bottle', minLevel: 4 },
+  { name: 'Rice vinegar', category: 'sauces', unit: 'bottle', minLevel: 2 },
+  { name: 'Wasabi', category: 'sauces', unit: 'g', minLevel: 250 },
+  { name: 'Pickled ginger', category: 'sauces', unit: 'g', minLevel: 500 },
+  { name: 'Kewpie mayonnaise', category: 'sauces', unit: 'bottle', minLevel: 2 },
+  { name: 'Nori sheets', category: 'dry', unit: 'pack', minLevel: 3 },
+  { name: 'Sesame seeds', category: 'dry', unit: 'g', minLevel: 500 },
+  { name: 'Green tea', category: 'drinks', unit: 'box', minLevel: 1 },
+  { name: 'Takeaway boxes', category: 'packaging', unit: 'pack', minLevel: 2 },
+  { name: 'Chopsticks', category: 'packaging', unit: 'pack', minLevel: 2 },
+];

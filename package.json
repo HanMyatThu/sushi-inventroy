@@ -13,6 +13,7 @@
     "dev:web": "npm run dev -w @sushi/web",
     "dev:desktop": "npm run dev -w @sushi/desktop",
     "start:desktop": "npm run build -w @sushi/web && npm start -w @sushi/desktop",
+    "seed": "npm run seed -w @sushi/api",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "eslint .",

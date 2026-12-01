@@ -22,6 +22,8 @@ You need Node.js 20 or newer.
 npm install
 ```
 
+`npm run seed` fills the database with a typical sushi kitchen (salmon, tuna, rice, nori, wasabi...) to try things out.
+
 Run the API and the web app in two terminals:
 
 ```sh
