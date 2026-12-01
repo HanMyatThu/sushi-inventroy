@@ -44,7 +44,7 @@ Commit messages follow Conventional Commits, for example `feat(api): ...`, `feat
 
 Goal: the owner can set up the list of everything the restaurant keeps in stock.
 
-- [ ] feat(api): SQLite store for ingredients
+- [x] feat(api): SQLite store for ingredients
 - [ ] feat(api): seed script with a typical sushi kitchen (salmon, tuna, rice, nori, wasabi, ginger...)
 - [ ] feat(web): app layout with header and bottom tab bar for phones
 - [ ] feat(web): add ingredient form (name, category, unit, minimum level)

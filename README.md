@@ -31,6 +31,9 @@ npm run dev:web   # http://localhost:5173
 
 To open the desktop app against the dev server, run `npm run dev:desktop` in a third terminal.
 `npm run start:desktop` builds the web app and opens it in Electron without the dev server.
+The API keeps its data in `apps/api/data/sushi.db` (SQLite). Set `STORE=memory` to try things without a file,
+or `DATABASE_PATH` to put the database somewhere else.
+
 The desktop app talks to `http://localhost:4000` unless `SUSHI_API_URL` points somewhere else.
 
 The plan for building the app lives in [ROADMAP.md](ROADMAP.md).
