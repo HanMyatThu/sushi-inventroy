@@ -39,4 +39,14 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '003-ingredient-areas',
+    up(db) {
+      db.exec(`
+        ALTER TABLE ingredients ADD COLUMN area TEXT NOT NULL DEFAULT 'dry';
+        UPDATE ingredients SET area = 'fridge' WHERE category IN ('fish', 'produce');
+        UPDATE ingredients SET area = 'bar' WHERE category = 'drinks';
+      `);
+    },
+  },
 ];

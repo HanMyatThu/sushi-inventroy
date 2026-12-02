@@ -75,3 +75,38 @@ describe('counts API', () => {
     assert.equal((await server.request('/api/counts/nope')).status, 404);
   });
 });
+
+describe('storage areas', () => {
+  let server;
+  beforeEach(async () => {
+    await server?.close();
+    server = await startServer();
+  });
+  after(() => server.close());
+
+  test('ingredients keep their area, defaulting from the category', async () => {
+    const add = (body) => server.request('/api/ingredients', { method: 'POST', body });
+    const salmon = await add({ name: 'Salmon', category: 'fish', unit: 'kg' });
+    const ebi = await add({ name: 'Ebi', category: 'fish', unit: 'pack', area: 'freezer' });
+    assert.equal(salmon.body.area, 'fridge');
+    assert.equal(ebi.body.area, 'freezer');
+    assert.equal((await add({ name: 'X', category: 'fish', unit: 'kg', area: 'roof' })).status, 400);
+  });
+
+  test('a count remembers which area it covered', async () => {
+    const { body: salmon } = await server.request('/api/ingredients', {
+      method: 'POST',
+      body: { name: 'Salmon', category: 'fish', unit: 'kg' },
+    });
+    const ok = await server.request('/api/counts', {
+      method: 'POST',
+      body: { area: 'fridge', lines: [{ ingredientId: salmon.id, quantity: 1 }] },
+    });
+    assert.equal(ok.body.area, 'fridge');
+    const bad = await server.request('/api/counts', {
+      method: 'POST',
+      body: { area: 'roof', lines: [{ ingredientId: salmon.id, quantity: 1 }] },
+    });
+    assert.equal(bad.status, 400);
+  });
+});

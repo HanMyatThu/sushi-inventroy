@@ -1,5 +1,7 @@
 import { Router } from 'express';
-import { validateCount } from '@sushi/shared';
+import { STORAGE_AREAS, validateCount } from '@sushi/shared';
+
+const areaIds = STORAGE_AREAS.map((area) => area.id);
 
 export function countsRouter({ counts, ingredients }) {
   const router = Router();
@@ -17,7 +19,7 @@ export function countsRouter({ counts, ingredients }) {
   });
 
   router.post('/', (req, res) => {
-    const { value, errors } = validateCount(req.body);
+    const { value, errors } = validateCount(req.body, { areaIds });
     if (!value) return res.status(400).json({ error: 'Invalid count', fields: errors });
 
     const known = new Set(ingredients.list().map((item) => item.id));

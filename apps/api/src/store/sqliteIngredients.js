@@ -7,6 +7,7 @@ function toIngredient(row) {
     name: row.name,
     category: row.category,
     unit: row.unit,
+    area: row.area,
     minLevel: row.min_level,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -18,11 +19,11 @@ export function createSqliteIngredientStore(db) {
   const all = db.prepare('SELECT * FROM ingredients');
   const one = db.prepare('SELECT * FROM ingredients WHERE id = ?');
   const insert = db.prepare(`
-    INSERT INTO ingredients (id, name, category, unit, min_level, created_at, updated_at)
-    VALUES (@id, @name, @category, @unit, @minLevel, @createdAt, @updatedAt)
+    INSERT INTO ingredients (id, name, category, unit, area, min_level, created_at, updated_at)
+    VALUES (@id, @name, @category, @unit, @area, @minLevel, @createdAt, @updatedAt)
   `);
   const change = db.prepare(`
-    UPDATE ingredients SET name = @name, category = @category, unit = @unit, min_level = @minLevel,
+    UPDATE ingredients SET name = @name, category = @category, unit = @unit, area = @area, min_level = @minLevel,
       updated_at = @updatedAt
     WHERE id = @id
   `);

@@ -1,3 +1,4 @@
+import { defaultAreaFor, getArea } from './areas.js';
 import { getCategory } from './categories.js';
 import { getUnit } from './units.js';
 
@@ -21,12 +22,16 @@ export function validateIngredient(input) {
   if (!getCategory(data.category)) errors.category = 'Choose a category.';
   if (!getUnit(data.unit)) errors.unit = 'Choose a unit.';
 
+  // Area is optional: without one, the ingredient goes where its category usually lives.
+  const area = data.area ?? defaultAreaFor(data.category);
+  if (!getArea(area)) errors.area = 'Choose where it is kept.';
+
   const minLevel = data.minLevel ?? 0;
   if (!isNonNegativeNumber(minLevel)) errors.minLevel = 'Minimum level must be zero or more.';
 
   if (Object.keys(errors).length) return { value: null, errors };
   return {
-    value: { name, category: data.category, unit: data.unit, minLevel },
+    value: { name, category: data.category, unit: data.unit, area, minLevel },
     errors,
   };
 }

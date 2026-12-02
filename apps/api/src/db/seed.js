@@ -1,3 +1,4 @@
+import { validateIngredient } from '@sushi/shared';
 import { SEED_INGREDIENTS } from './seedData.js';
 
 // Adds the sample ingredients that are not there yet (matched by name), so
@@ -7,7 +8,7 @@ export function seedIngredients(store, items = SEED_INGREDIENTS) {
   let added = 0;
   for (const item of items) {
     if (existing.has(item.name.toLowerCase())) continue;
-    store.create(item);
+    store.create(validateIngredient(item).value);
     added += 1;
   }
   return added;

@@ -17,7 +17,13 @@ describe('IngredientForm', () => {
     await user.selectOptions(screen.getByLabelText('Unit'), 'kg');
     await user.type(screen.getByLabelText(/Minimum level/), '4');
     await user.click(screen.getByRole('button', { name: 'Add ingredient' }));
-    expect(onSubmit).toHaveBeenCalledWith({ name: 'Salmon (fresh)', category: 'fish', unit: 'kg', minLevel: 4 });
+    expect(onSubmit).toHaveBeenCalledWith({
+      name: 'Salmon (fresh)',
+      category: 'fish',
+      unit: 'kg',
+      area: 'fridge',
+      minLevel: 4,
+    });
   });
 
   it('treats an empty minimum level as zero', async () => {
@@ -66,6 +72,15 @@ describe('IngredientForm', () => {
     expect(onDelete).not.toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: 'Tap again to delete' }));
     expect(onDelete).toHaveBeenCalledTimes(1);
+  });
+
+  it('moves the area with the category until it is picked by hand', async () => {
+    const { user } = setup();
+    await user.selectOptions(screen.getByLabelText('Category'), 'dry');
+    expect(screen.getByLabelText('Kept in')).toHaveValue('dry');
+    await user.selectOptions(screen.getByLabelText('Kept in'), 'freezer');
+    await user.selectOptions(screen.getByLabelText('Category'), 'drinks');
+    expect(screen.getByLabelText('Kept in')).toHaveValue('freezer');
   });
 
   it('cancels', async () => {

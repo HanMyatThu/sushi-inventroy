@@ -11,7 +11,7 @@ test('looks up units and categories by id', () => {
 test('accepts a valid ingredient and trims its name', () => {
   const { value, errors } = validateIngredient({ name: '  Salmon fillet ', category: 'fish', unit: 'kg', minLevel: 3 });
   assert.deepEqual(errors, {});
-  assert.deepEqual(value, { name: 'Salmon fillet', category: 'fish', unit: 'kg', minLevel: 3 });
+  assert.deepEqual(value, { name: 'Salmon fillet', category: 'fish', unit: 'kg', area: 'fridge', minLevel: 3 });
 });
 
 test('defaults the minimum level to zero', () => {
@@ -20,9 +20,24 @@ test('defaults the minimum level to zero', () => {
 });
 
 test('reports every bad field', () => {
-  const { value, errors } = validateIngredient({ name: ' ', category: 'cake', unit: 'ton', minLevel: -1 });
+  const { value, errors } = validateIngredient({
+    name: ' ',
+    category: 'cake',
+    unit: 'ton',
+    area: 'roof',
+    minLevel: -1,
+  });
   assert.equal(value, null);
-  assert.deepEqual(Object.keys(errors).sort(), ['category', 'minLevel', 'name', 'unit']);
+  assert.deepEqual(Object.keys(errors).sort(), ['area', 'category', 'minLevel', 'name', 'unit']);
+});
+
+test('picks a storage area from the category unless one is given', () => {
+  assert.equal(validateIngredient({ name: 'Nori', category: 'dry', unit: 'pack' }).value.area, 'dry');
+  assert.equal(validateIngredient({ name: 'Beer', category: 'drinks', unit: 'bottle' }).value.area, 'bar');
+  assert.equal(
+    validateIngredient({ name: 'Ebi', category: 'fish', unit: 'pack', area: 'freezer' }).value.area,
+    'freezer',
+  );
 });
 
 test('rejects long names and non-numeric levels', () => {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { compareByCategory, getUnit } from '@sushi/shared';
+import { STORAGE_AREAS, compareByCategory, getUnit } from '@sushi/shared';
 import Stepper from '../components/Stepper.jsx';
 import { api } from '../lib/api.js';
 import { parseQuantity, stepQuantity } from '../lib/stepQuantity.js';
@@ -13,6 +13,8 @@ export default function CountPage() {
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(null);
+  // null means every area at once.
+  const [area, setArea] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -31,12 +33,18 @@ export default function CountPage() {
     };
   }, []);
 
+  const inArea = useMemo(
+    () => (area ? ingredients.filter((item) => item.area === area) : ingredients),
+    [ingredients, area],
+  );
+  const areasInUse = STORAGE_AREAS.filter((a) => ingredients.some((item) => item.area === a.id));
+
   const lines = useMemo(
     () =>
-      ingredients
+      inArea
         .map((item) => ({ ingredientId: item.id, quantity: parseQuantity(values[item.id]) }))
         .filter((line) => line.quantity !== null),
-    [ingredients, values],
+    [inArea, values],
   );
   const invalid = lines.some((line) => Number.isNaN(line.quantity));
 
@@ -49,7 +57,7 @@ export default function CountPage() {
     setSaving(true);
     setError(null);
     try {
-      const count = await api.createCount({ lines });
+      const count = await api.createCount({ area, lines });
       setSaved(count);
     } catch (err) {
       setError(err.message);
@@ -73,6 +81,24 @@ export default function CountPage() {
           Saved a count of {saved.lineCount} ingredients.
         </p>
       )}
+      {areasInUse.length > 1 && (
+        <div className="segmented" role="group" aria-label="Storage area">
+          {[{ id: null, label: 'All' }, ...areasInUse].map((a) => (
+            <button
+              key={a.id ?? 'all'}
+              type="button"
+              className="segment"
+              aria-pressed={area === a.id}
+              onClick={() => {
+                setArea(a.id);
+                setSaved(null);
+              }}
+            >
+              {a.label}
+            </button>
+          ))}
+        </div>
+      )}
       {ingredients.length === 0 ? (
         <div className="empty">
           <strong>Nothing to count yet</strong>
@@ -80,7 +106,7 @@ export default function CountPage() {
         </div>
       ) : (
         <ul className="count-list">
-          {ingredients.map((item) => {
+          {inArea.map((item) => {
             const unit = getUnit(item.unit);
             const value = values[item.id] ?? '';
             return (

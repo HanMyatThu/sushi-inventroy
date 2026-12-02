@@ -1,10 +1,10 @@
 import { useId, useState } from 'react';
-import { CATEGORIES, UNITS, getUnit, validateIngredient } from '@sushi/shared';
+import { CATEGORIES, STORAGE_AREAS, UNITS, defaultAreaFor, getUnit, validateIngredient } from '@sushi/shared';
 import Field, { describedBy } from './Field.jsx';
 
 const MIN_HELP = 'When stock drops below this, it goes on the shopping list.';
 
-const EMPTY = { name: '', category: 'fish', unit: 'kg', minLevel: '' };
+const EMPTY = { name: '', category: 'fish', unit: 'kg', area: defaultAreaFor('fish'), minLevel: '' };
 
 function toFormValues(ingredient) {
   if (!ingredient) return EMPTY;
@@ -22,7 +22,18 @@ export default function IngredientForm({ initial, onSubmit, onCancel, onDelete, 
   // Deleting takes two taps, so a slip of the thumb in the kitchen does no harm.
   const [confirmDelete, setConfirmDelete] = useState(false);
 
-  const set = (field) => (event) => setValues((current) => ({ ...current, [field]: event.target.value }));
+  // Until someone picks an area by hand, it follows the category (fish → fridge).
+  const [areaTouched, setAreaTouched] = useState(Boolean(initial));
+
+  const set = (field) => (event) => {
+    const { value } = event.target;
+    if (field === 'area') setAreaTouched(true);
+    setValues((current) => {
+      const next = { ...current, [field]: value };
+      if (field === 'category' && !areaTouched) next.area = defaultAreaFor(value);
+      return next;
+    });
+  };
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -106,6 +117,22 @@ export default function IngredientForm({ initial, onSubmit, onCancel, onDelete, 
           </select>
         </Field>
       </div>
+
+      <Field id={`${id}-area`} label="Kept in" error={errors.area}>
+        <select
+          id={`${id}-area`}
+          value={values.area}
+          onChange={set('area')}
+          aria-invalid={Boolean(errors.area)}
+          aria-describedby={describedBy(`${id}-area`, { error: errors.area })}
+        >
+          {STORAGE_AREAS.map((area) => (
+            <option key={area.id} value={area.id}>
+              {area.label}
+            </option>
+          ))}
+        </select>
+      </Field>
 
       <Field
         id={`${id}-min`}
