@@ -1,6 +1,7 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import ComingSoonPage from './pages/ComingSoonPage.jsx';
+import CountPage from './pages/CountPage.jsx';
 import IngredientsPage from './pages/IngredientsPage.jsx';
 
 // HashRouter, because the desktop app loads index.html from a file where
@@ -11,12 +12,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<IngredientsPage />} />
-          <Route
-            path="count"
-            element={
-              <ComingSoonPage title="Count" message="Count the fridge, freezer and dry store from your phone." />
-            }
-          />
+          <Route path="count" element={<CountPage />} />
           <Route
             path="deliveries"
             element={<ComingSoonPage title="Deliveries" message="Log what arrives, with expiry dates for fish." />}
