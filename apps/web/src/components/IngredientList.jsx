@@ -1,12 +1,32 @@
-import { getUnit } from '@sushi/shared';
+import { isLowStock } from '@sushi/shared';
+import { formatQuantity } from '../lib/format.js';
 import { groupByCategory } from '../lib/groupByCategory.js';
 
-function formatQuantity(value, unitId) {
-  const unit = getUnit(unitId);
-  return `${value} ${unit?.label ?? unitId}`;
+function StockLevel({ item, stock }) {
+  const quantity = stock?.quantity ?? null;
+  const min = `min ${formatQuantity(item.minLevel, item.unit)}`;
+  if (quantity === null) {
+    return (
+      <span className="ingredient-stock">
+        <span className="muted">Not counted</span>
+        <small>{min}</small>
+      </span>
+    );
+  }
+  const low = isLowStock(item.minLevel, quantity);
+  return (
+    <span className="ingredient-stock">
+      <span className={low ? 'stock-low' : undefined}>
+        {low && <span className="badge-low">Low</span>}
+        {formatQuantity(quantity, item.unit)}
+      </span>
+      <small>{min}</small>
+    </span>
+  );
 }
 
-export default function IngredientList({ ingredients, onSelect }) {
+// `stock` maps an ingredient id to its current stock ({ quantity, countedAt }).
+export default function IngredientList({ ingredients, stock = {}, onSelect }) {
   if (!ingredients.length) {
     return (
       <div className="empty">
@@ -26,7 +46,7 @@ export default function IngredientList({ ingredients, onSelect }) {
           <li key={item.id}>
             <button type="button" className="ingredient" onClick={() => onSelect?.(item)}>
               <span className="ingredient-name">{item.name}</span>
-              <span className="ingredient-min">Min {formatQuantity(item.minLevel, item.unit)}</span>
+              <StockLevel item={item} stock={stock[item.id]} />
             </button>
           </li>
         ))}

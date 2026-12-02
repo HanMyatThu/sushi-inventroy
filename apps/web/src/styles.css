@@ -209,10 +209,36 @@ body {
   font-weight: 600;
 }
 
-.ingredient-min {
-  color: var(--muted);
-  font-size: 0.875rem;
+.ingredient-stock {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ingredient-stock small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.stock-low {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.badge-low {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .page-head {

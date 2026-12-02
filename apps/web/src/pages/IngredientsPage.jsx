@@ -7,6 +7,7 @@ import { searchIngredients } from '../lib/searchIngredients.js';
 
 export default function IngredientsPage() {
   const [ingredients, setIngredients] = useState([]);
+  const [stock, setStock] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [adding, setAdding] = useState(false);
@@ -15,9 +16,12 @@ export default function IngredientsPage() {
 
   useEffect(() => {
     let active = true;
-    api
-      .listIngredients()
-      .then((items) => active && setIngredients(items))
+    Promise.all([api.listIngredients(), api.getStock()])
+      .then(([items, levels]) => {
+        if (!active) return;
+        setIngredients(items);
+        setStock(Object.fromEntries(levels.map((level) => [level.ingredientId, level])));
+      })
       .catch((err) => active && setError(err.message))
       .finally(() => active && setLoading(false));
     return () => {
@@ -76,7 +80,7 @@ export default function IngredientsPage() {
       {loading ? (
         <p className="muted">Loading ingredients…</p>
       ) : visible.length || !query.trim() ? (
-        <IngredientList ingredients={visible} onSelect={setEditing} />
+        <IngredientList ingredients={visible} stock={stock} onSelect={setEditing} />
       ) : (
         <div className="empty">
           <strong>No ingredients match “{query.trim()}”</strong>

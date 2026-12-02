@@ -21,4 +21,7 @@ export const api = {
   createIngredient: (data) => request('/ingredients', { method: 'POST', body: data }),
   updateIngredient: (id, data) => request(`/ingredients/${id}`, { method: 'PUT', body: data }),
   deleteIngredient: (id) => request(`/ingredients/${id}`, { method: 'DELETE' }),
+  getStock: () => request('/stock'),
+  listCounts: () => request('/counts'),
+  createCount: (data) => request('/counts', { method: 'POST', body: data }),
 };
