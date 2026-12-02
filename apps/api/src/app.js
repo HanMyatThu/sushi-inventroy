@@ -1,9 +1,11 @@
 import cors from 'cors';
 import express from 'express';
 import { ingredientsRouter } from './routes/ingredients.js';
-import { createMemoryIngredientStore } from './store/memoryIngredients.js';
+import { createStores } from './store/index.js';
 
-export function createApp({ ingredients = createMemoryIngredientStore() } = {}) {
+// Pass the stores from createStores(); without them the app uses a fresh in-memory database.
+export function createApp(stores = createStores().stores) {
+  const { ingredients } = stores;
   const app = express();
   // The desktop app loads the UI from a file, so the API has to accept other origins.
   app.use(cors());

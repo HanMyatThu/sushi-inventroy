@@ -1,13 +1,15 @@
 import { setupDatabase } from '../db/index.js';
-import { createMemoryIngredientStore } from './memoryIngredients.js';
 import { createSqliteIngredientStore } from './sqliteIngredients.js';
 
-// Builds the stores named by config.store. Returns the database too (null in
-// memory mode) so the caller can close it on shutdown.
-export function createStores(config) {
-  if (config.store === 'memory') {
-    return { stores: { ingredients: createMemoryIngredientStore() }, db: null };
-  }
-  const db = setupDatabase(config.databasePath);
-  return { stores: { ingredients: createSqliteIngredientStore(db) }, db };
+// Every store lives in one SQLite database, so counts and deliveries can point
+// at ingredients with foreign keys. STORE=memory uses a throwaway in-memory
+// database with the same schema.
+export function createStores(config = { store: 'memory' }) {
+  const db = setupDatabase(config.store === 'memory' ? ':memory:' : config.databasePath);
+  return {
+    stores: {
+      ingredients: createSqliteIngredientStore(db),
+    },
+    db,
+  };
 }
