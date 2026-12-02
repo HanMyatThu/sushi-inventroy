@@ -8,7 +8,8 @@ export function countsRouter({ counts, ingredients }) {
 
   // Newest first. ?limit= caps the list (1 to 200, default 50).
   router.get('/', (req, res) => {
-    const limit = Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 50, 1), 200);
+    const asked = Number.parseInt(req.query.limit, 10);
+    const limit = Number.isNaN(asked) ? 50 : Math.min(Math.max(asked, 1), 200);
     res.json(counts.list({ limit }));
   });
 

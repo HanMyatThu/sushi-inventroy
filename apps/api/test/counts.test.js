@@ -110,3 +110,75 @@ describe('storage areas', () => {
     assert.equal(bad.status, 400);
   });
 });
+
+describe('count history edge cases', () => {
+  let server;
+  let salmon;
+  let rice;
+
+  beforeEach(async () => {
+    await server?.close();
+    server = await startServer();
+    const add = (body) => server.request('/api/ingredients', { method: 'POST', body }).then((res) => res.body);
+    salmon = await add({ name: 'Salmon', category: 'fish', unit: 'kg', minLevel: 3 });
+    rice = await add({ name: 'Sushi rice', category: 'rice', unit: 'bag', minLevel: 2 });
+  });
+  after(() => server.close());
+
+  const post = (lines, extra = {}) => server.request('/api/counts', { method: 'POST', body: { ...extra, lines } });
+
+  test('deleting an ingredient removes it from past counts but keeps the counts', async () => {
+    const { body: count } = await post([
+      { ingredientId: salmon.id, quantity: 2 },
+      { ingredientId: rice.id, quantity: 3 },
+    ]);
+    await server.request(`/api/ingredients/${salmon.id}`, { method: 'DELETE' });
+
+    const read = await server.request(`/api/counts/${count.id}`);
+    assert.equal(read.body.lineCount, 1);
+    assert.deepEqual(
+      read.body.lines.map((line) => line.name),
+      ['Sushi rice'],
+    );
+    const stock = (await server.request('/api/stock')).body;
+    assert.deepEqual(
+      stock.map((row) => row.ingredientId),
+      [rice.id],
+    );
+  });
+
+  test('limits the history list', async () => {
+    for (let i = 0; i < 3; i += 1) await post([{ ingredientId: rice.id, quantity: i }]);
+    assert.equal((await server.request('/api/counts?limit=2')).body.length, 2);
+    assert.equal((await server.request('/api/counts?limit=0')).body.length, 1);
+    assert.equal((await server.request('/api/counts?limit=abc')).body.length, 3);
+  });
+
+  test('stores rounded quantities', async () => {
+    const { body } = await post([{ ingredientId: salmon.id, quantity: 0.1 + 0.2 }]);
+    assert.equal(body.lines[0].quantity, 0.3);
+  });
+
+  test('a zero count is a real count, not missing', async () => {
+    await post([{ ingredientId: salmon.id, quantity: 0 }]);
+    const row = (await server.request('/api/stock')).body.find((r) => r.ingredientId === salmon.id);
+    assert.equal(row.quantity, 0);
+    assert.equal(row.low, true);
+  });
+
+  test('does not save anything when one line is bad', async () => {
+    const res = await post([
+      { ingredientId: salmon.id, quantity: 1 },
+      { ingredientId: rice.id, quantity: -2 },
+    ]);
+    assert.equal(res.status, 400);
+    assert.ok(res.body.fields.lineErrors[rice.id]);
+    assert.deepEqual((await server.request('/api/counts')).body, []);
+  });
+
+  test('keeps the note', async () => {
+    const { body } = await post([{ ingredientId: rice.id, quantity: 1 }], { note: 'Before dinner service' });
+    assert.equal(body.note, 'Before dinner service');
+    assert.equal((await server.request('/api/counts')).body[0].note, 'Before dinner service');
+  });
+});
