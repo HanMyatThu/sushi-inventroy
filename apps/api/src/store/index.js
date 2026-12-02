@@ -1,6 +1,7 @@
 import { setupDatabase } from '../db/index.js';
 import { createSqliteCountStore } from './sqliteCounts.js';
 import { createSqliteIngredientStore } from './sqliteIngredients.js';
+import { createSqliteStockStore } from './sqliteStock.js';
 
 // Every store lives in one SQLite database, so counts and deliveries can point
 // at ingredients with foreign keys. STORE=memory uses a throwaway in-memory
@@ -11,6 +12,7 @@ export function createStores(config = { store: 'memory' }) {
     stores: {
       ingredients: createSqliteIngredientStore(db),
       counts: createSqliteCountStore(db),
+      stock: createSqliteStockStore(db),
     },
     db,
   };

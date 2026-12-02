@@ -58,7 +58,7 @@ Goal: a fast, phone-friendly way to count what is there.
 
 - [x] feat(shared): stock count validation with tests
 - [x] feat(api): save a stock count and keep its history
-- [ ] feat(api): current stock for each ingredient
+- [x] feat(api): current stock for each ingredient
 - [ ] feat(web): mark ingredients below their minimum level
 - [ ] feat(web): count screen with large plus and minus buttons
 - [ ] feat(web): count one area at a time (fridge, freezer, dry store)
