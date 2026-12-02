@@ -1,7 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { STORAGE_AREAS, compareByCategory, getUnit } from '@sushi/shared';
+import Sheet from '../components/Sheet.jsx';
 import Stepper from '../components/Stepper.jsx';
 import { api } from '../lib/api.js';
+import { countChanges } from '../lib/countChanges.js';
+import { formatQuantity } from '../lib/format.js';
 import { parseQuantity, stepQuantity } from '../lib/stepQuantity.js';
 
 // Count what is on the shelves. Each field starts at the current stock, so
@@ -9,6 +12,9 @@ import { parseQuantity, stepQuantity } from '../lib/stepQuantity.js';
 export default function CountPage() {
   const [ingredients, setIngredients] = useState([]);
   const [values, setValues] = useState({});
+  // Stock before this count, to show what changed.
+  const [baseline, setBaseline] = useState({});
+  const [reviewing, setReviewing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -59,12 +65,20 @@ export default function CountPage() {
     try {
       const count = await api.createCount({ area, lines });
       setSaved(count);
+      setBaseline((current) => ({
+        ...current,
+        ...Object.fromEntries(count.lines.map((line) => [line.ingredientId, line.quantity])),
+      }));
+      setReviewing(false);
     } catch (err) {
       setError(err.message);
     } finally {
       setSaving(false);
     }
   }
+
+  const closeReview = useCallback(() => setReviewing(false), []);
+  const review = reviewing ? countChanges(inArea, baseline, values) : null;
 
   if (loading) return <p className="muted">Loading ingredients…</p>;
 
@@ -135,11 +149,51 @@ export default function CountPage() {
             type="button"
             className="button button-primary"
             disabled={saving || invalid || lines.length === 0}
-            onClick={save}
+            onClick={() => setReviewing(true)}
           >
-            {saving ? 'Saving…' : `Save count (${lines.length})`}
+            Review count ({lines.length})
           </button>
         </div>
+      )}
+      {review && (
+        <Sheet title="Check before saving" onClose={closeReview}>
+          {review.changed.length === 0 ? (
+            <p>Nothing changed since the last count. Saving confirms the stock is still right.</p>
+          ) : (
+            <ul className="review-list">
+              {review.changed.map(({ item, before, after }) => (
+                <li key={item.id}>
+                  <span className="review-name">{item.name}</span>
+                  <span className="review-values">
+                    {before === null ? (
+                      <span className="muted">new</span>
+                    ) : (
+                      <s className="muted">{formatQuantity(before, item.unit)}</s>
+                    )}{' '}
+                    → <strong>{formatQuantity(after, item.unit)}</strong>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="muted review-summary">
+            {review.unchanged} unchanged
+            {review.skipped > 0 && `, ${review.skipped} left empty and not saved`}
+          </p>
+          {error && (
+            <p className="alert" role="alert">
+              {error}
+            </p>
+          )}
+          <div className="form-actions">
+            <button type="button" className="button button-ghost" onClick={closeReview}>
+              Back
+            </button>
+            <button type="button" className="button button-primary" onClick={save} disabled={saving}>
+              {saving ? 'Saving…' : 'Save count'}
+            </button>
+          </div>
+        </Sheet>
       )}
     </>
   );

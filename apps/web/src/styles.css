@@ -536,3 +536,30 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+.review-list {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.review-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-name {
+  font-weight: 600;
+}
+
+.review-values {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.review-summary {
+  margin: 0 0 16px;
+}
