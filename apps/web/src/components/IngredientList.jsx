@@ -1,6 +1,7 @@
 import { isLowStock } from '@sushi/shared';
 import { formatQuantity } from '../lib/format.js';
 import { groupByCategory } from '../lib/groupByCategory.js';
+import { isStale, relativeDay } from '../lib/relativeDay.js';
 
 function StockLevel({ item, stock }) {
   const quantity = stock?.quantity ?? null;
@@ -14,13 +15,19 @@ function StockLevel({ item, stock }) {
     );
   }
   const low = isLowStock(item.minLevel, quantity);
+  const stale = isStale(stock.countedAt);
   return (
     <span className="ingredient-stock">
       <span className={low ? 'stock-low' : undefined}>
         {low && <span className="badge-low">Low</span>}
         {formatQuantity(quantity, item.unit)}
       </span>
-      <small>{min}</small>
+      <small>
+        {min} ·{' '}
+        <time dateTime={stock.countedAt} className={stale ? 'stale' : undefined}>
+          counted {relativeDay(stock.countedAt)}
+        </time>
+      </small>
     </span>
   );
 }

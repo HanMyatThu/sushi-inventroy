@@ -563,3 +563,7 @@ body {
 .review-summary {
   margin: 0 0 16px;
 }
+
+.stale {
+  color: var(--warn);
+}

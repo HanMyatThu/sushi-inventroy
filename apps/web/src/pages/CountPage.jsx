@@ -5,6 +5,7 @@ import Stepper from '../components/Stepper.jsx';
 import { api } from '../lib/api.js';
 import { countChanges } from '../lib/countChanges.js';
 import { formatQuantity } from '../lib/format.js';
+import { relativeDay } from '../lib/relativeDay.js';
 import { parseQuantity, stepQuantity } from '../lib/stepQuantity.js';
 
 // Count what is on the shelves. Each field starts at the current stock, so
@@ -14,6 +15,7 @@ export default function CountPage() {
   const [values, setValues] = useState({});
   // Stock before this count, to show what changed.
   const [baseline, setBaseline] = useState({});
+  const [countedAt, setCountedAt] = useState({});
   const [reviewing, setReviewing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -68,6 +70,10 @@ export default function CountPage() {
       setBaseline((current) => ({
         ...current,
         ...Object.fromEntries(count.lines.map((line) => [line.ingredientId, line.quantity])),
+      }));
+      setCountedAt((current) => ({
+        ...current,
+        ...Object.fromEntries(count.lines.map((line) => [line.ingredientId, count.countedAt])),
       }));
       setReviewing(false);
     } catch (err) {
@@ -127,7 +133,11 @@ export default function CountPage() {
               <li key={item.id} className="count-row">
                 <label htmlFor={`count-${item.id}`} className="count-name">
                   {item.name}
-                  <small>{unit?.label ?? item.unit}</small>
+                  <small>
+                    {unit?.label ?? item.unit}
+                    {' · '}
+                    {countedAt[item.id] ? `counted ${relativeDay(countedAt[item.id])}` : 'never counted'}
+                  </small>
                 </label>
                 <Stepper
                   id={`count-${item.id}`}
