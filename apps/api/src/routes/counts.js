@@ -1,0 +1,35 @@
+import { Router } from 'express';
+import { validateCount } from '@sushi/shared';
+
+export function countsRouter({ counts, ingredients }) {
+  const router = Router();
+
+  // Newest first. ?limit= caps the list (1 to 200, default 50).
+  router.get('/', (req, res) => {
+    const limit = Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 50, 1), 200);
+    res.json(counts.list({ limit }));
+  });
+
+  router.get('/:id', (req, res) => {
+    const count = counts.get(req.params.id);
+    if (!count) return res.status(404).json({ error: 'Count not found' });
+    return res.json(count);
+  });
+
+  router.post('/', (req, res) => {
+    const { value, errors } = validateCount(req.body);
+    if (!value) return res.status(400).json({ error: 'Invalid count', fields: errors });
+
+    const known = new Set(ingredients.list().map((item) => item.id));
+    const unknown = value.lines.filter((line) => !known.has(line.ingredientId));
+    if (unknown.length) {
+      const lineErrors = Object.fromEntries(
+        unknown.map((line) => [line.ingredientId, 'This ingredient no longer exists.']),
+      );
+      return res.status(400).json({ error: 'Invalid count', fields: { lineErrors } });
+    }
+    return res.status(201).json(counts.create(value));
+  });
+
+  return router;
+}

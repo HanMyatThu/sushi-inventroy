@@ -57,7 +57,7 @@ Goal: the owner can set up the list of everything the restaurant keeps in stock.
 Goal: a fast, phone-friendly way to count what is there.
 
 - [x] feat(shared): stock count validation with tests
-- [ ] feat(api): save a stock count and keep its history
+- [x] feat(api): save a stock count and keep its history
 - [ ] feat(api): current stock for each ingredient
 - [ ] feat(web): mark ingredients below their minimum level
 - [ ] feat(web): count screen with large plus and minus buttons

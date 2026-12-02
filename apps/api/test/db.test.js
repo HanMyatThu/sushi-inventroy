@@ -6,7 +6,7 @@ import { loadConfig } from '../src/config.js';
 
 test('applies migrations once', () => {
   const db = openDatabase(':memory:');
-  assert.deepEqual(runMigrations(db), ['001-ingredients']);
+  assert.deepEqual(runMigrations(db), ['001-ingredients', '002-counts']);
   assert.deepEqual(runMigrations(db), []);
   const columns = db
     .prepare('PRAGMA table_info(ingredients)')

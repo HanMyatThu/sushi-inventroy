@@ -1,4 +1,5 @@
 import { setupDatabase } from '../db/index.js';
+import { createSqliteCountStore } from './sqliteCounts.js';
 import { createSqliteIngredientStore } from './sqliteIngredients.js';
 
 // Every store lives in one SQLite database, so counts and deliveries can point
@@ -9,6 +10,7 @@ export function createStores(config = { store: 'memory' }) {
   return {
     stores: {
       ingredients: createSqliteIngredientStore(db),
+      counts: createSqliteCountStore(db),
     },
     db,
   };

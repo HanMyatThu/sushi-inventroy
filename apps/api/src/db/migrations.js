@@ -18,4 +18,25 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '002-counts',
+    up(db) {
+      db.exec(`
+        CREATE TABLE counts (
+          id TEXT PRIMARY KEY,
+          counted_at TEXT NOT NULL,
+          area TEXT,
+          note TEXT NOT NULL DEFAULT ''
+        );
+        CREATE INDEX counts_counted_at ON counts (counted_at);
+        CREATE TABLE count_lines (
+          count_id TEXT NOT NULL REFERENCES counts (id) ON DELETE CASCADE,
+          ingredient_id TEXT NOT NULL REFERENCES ingredients (id) ON DELETE CASCADE,
+          quantity REAL NOT NULL,
+          PRIMARY KEY (count_id, ingredient_id)
+        );
+        CREATE INDEX count_lines_ingredient ON count_lines (ingredient_id);
+      `);
+    },
+  },
 ];
