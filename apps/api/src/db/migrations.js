@@ -49,4 +49,20 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '004-suppliers',
+    up(db) {
+      db.exec(`
+        CREATE TABLE suppliers (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          phone TEXT NOT NULL DEFAULT '',
+          notes TEXT NOT NULL DEFAULT '',
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+        CREATE UNIQUE INDEX suppliers_name ON suppliers (name COLLATE NOCASE);
+      `);
+    },
+  },
 ];

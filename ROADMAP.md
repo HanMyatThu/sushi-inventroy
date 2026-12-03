@@ -70,7 +70,7 @@ Goal: a fast, phone-friendly way to count what is there.
 
 Goal: stock goes up when a delivery arrives, and fresh fish gets an expiry date.
 
-- [ ] feat(api): suppliers CRUD
+- [x] feat(api): suppliers CRUD
 - [ ] feat(web): suppliers screen with phone number and notes
 - [ ] feat(api): log a delivery that adds to stock
 - [ ] feat(api): optional expiry date for each delivered item
