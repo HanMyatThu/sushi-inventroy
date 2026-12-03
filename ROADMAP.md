@@ -74,7 +74,7 @@ Goal: stock goes up when a delivery arrives, and fresh fish gets an expiry date.
 - [x] feat(web): suppliers screen with phone number and notes
 - [x] feat(api): log a delivery that adds to stock
 - [x] feat(api): optional expiry date for each delivered item
-- [ ] feat(web): delivery form with quick quantity entry
+- [x] feat(web): delivery form with quick quantity entry
 - [ ] feat(web): link each ingredient to its usual supplier
 - [ ] feat(web): recent deliveries list
 

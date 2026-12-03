@@ -2,8 +2,10 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import ComingSoonPage from './pages/ComingSoonPage.jsx';
 import CountPage from './pages/CountPage.jsx';
+import DeliveriesPage from './pages/DeliveriesPage.jsx';
 import IngredientsPage from './pages/IngredientsPage.jsx';
 import MorePage from './pages/MorePage.jsx';
+import NewDeliveryPage from './pages/NewDeliveryPage.jsx';
 import SuppliersPage from './pages/SuppliersPage.jsx';
 
 // HashRouter, because the desktop app loads index.html from a file where
@@ -15,10 +17,8 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<IngredientsPage />} />
           <Route path="count" element={<CountPage />} />
-          <Route
-            path="deliveries"
-            element={<ComingSoonPage title="Deliveries" message="Log what arrives, with expiry dates for fish." />}
-          />
+          <Route path="deliveries" element={<DeliveriesPage />} />
+          <Route path="deliveries/new" element={<NewDeliveryPage />} />
           <Route
             path="waste"
             element={<ComingSoonPage title="Waste" message="Record what was thrown away and why." />}
