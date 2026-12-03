@@ -15,7 +15,9 @@ function StockLevel({ item, stock }) {
     );
   }
   const low = isLowStock(item.minLevel, quantity);
-  const stale = isStale(stock.countedAt);
+  // Stock can come from deliveries alone, before the first count.
+  const counted = Boolean(stock.countedAt);
+  const stale = counted && isStale(stock.countedAt);
   return (
     <span className="ingredient-stock">
       <span className={low ? 'stock-low' : undefined}>
@@ -24,9 +26,13 @@ function StockLevel({ item, stock }) {
       </span>
       <small>
         {min} ·{' '}
-        <time dateTime={stock.countedAt} className={stale ? 'stale' : undefined}>
-          counted {relativeDay(stock.countedAt)}
-        </time>
+        {counted ? (
+          <time dateTime={stock.countedAt} className={stale ? 'stale' : undefined}>
+            counted {relativeDay(stock.countedAt)}
+          </time>
+        ) : (
+          <span className="stale">not counted yet</span>
+        )}
       </small>
     </span>
   );
