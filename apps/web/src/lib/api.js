@@ -24,4 +24,8 @@ export const api = {
   getStock: () => request('/stock'),
   listCounts: () => request('/counts'),
   createCount: (data) => request('/counts', { method: 'POST', body: data }),
+  listSuppliers: () => request('/suppliers'),
+  createSupplier: (data) => request('/suppliers', { method: 'POST', body: data }),
+  updateSupplier: (id, data) => request(`/suppliers/${id}`, { method: 'PUT', body: data }),
+  deleteSupplier: (id) => request(`/suppliers/${id}`, { method: 'DELETE' }),
 };
