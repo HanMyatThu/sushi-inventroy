@@ -24,6 +24,7 @@ describe('stock API', () => {
       ingredientId: salmon.id,
       quantity: null,
       countedAt: null,
+      deliveredSinceCount: 0,
       low: false,
     });
   });

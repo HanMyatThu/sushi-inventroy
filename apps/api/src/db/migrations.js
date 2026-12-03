@@ -65,4 +65,25 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '005-deliveries',
+    up(db) {
+      db.exec(`
+        CREATE TABLE deliveries (
+          id TEXT PRIMARY KEY,
+          delivered_at TEXT NOT NULL,
+          supplier_id TEXT REFERENCES suppliers (id) ON DELETE SET NULL,
+          note TEXT NOT NULL DEFAULT ''
+        );
+        CREATE INDEX deliveries_delivered_at ON deliveries (delivered_at);
+        CREATE TABLE delivery_lines (
+          delivery_id TEXT NOT NULL REFERENCES deliveries (id) ON DELETE CASCADE,
+          ingredient_id TEXT NOT NULL REFERENCES ingredients (id) ON DELETE CASCADE,
+          quantity REAL NOT NULL,
+          PRIMARY KEY (delivery_id, ingredient_id)
+        );
+        CREATE INDEX delivery_lines_ingredient ON delivery_lines (ingredient_id);
+      `);
+    },
+  },
 ];

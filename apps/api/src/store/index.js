@@ -1,5 +1,6 @@
 import { setupDatabase } from '../db/index.js';
 import { createSqliteCountStore } from './sqliteCounts.js';
+import { createSqliteDeliveryStore } from './sqliteDeliveries.js';
 import { createSqliteIngredientStore } from './sqliteIngredients.js';
 import { createSqliteStockStore } from './sqliteStock.js';
 import { createSqliteSupplierStore } from './sqliteSuppliers.js';
@@ -15,6 +16,7 @@ export function createStores(config = { store: 'memory' }) {
       counts: createSqliteCountStore(db),
       stock: createSqliteStockStore(db),
       suppliers: createSqliteSupplierStore(db),
+      deliveries: createSqliteDeliveryStore(db),
     },
     db,
   };
