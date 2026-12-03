@@ -25,6 +25,7 @@ export const api = {
   listCounts: () => request('/counts'),
   createCount: (data) => request('/counts', { method: 'POST', body: data }),
   listDeliveries: () => request('/deliveries'),
+  getDelivery: (id) => request(`/deliveries/${id}`),
   createDelivery: (data) => request('/deliveries', { method: 'POST', body: data }),
   listSuppliers: () => request('/suppliers'),
   createSupplier: (data) => request('/suppliers', { method: 'POST', body: data }),
