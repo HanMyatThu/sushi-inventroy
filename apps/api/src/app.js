@@ -19,7 +19,7 @@ export function createApp(stores = createStores().stores) {
     res.json({ status: 'ok' });
   });
 
-  app.use('/api/ingredients', ingredientsRouter(ingredients));
+  app.use('/api/ingredients', ingredientsRouter(ingredients, suppliers));
   app.use('/api/counts', countsRouter({ counts, ingredients }));
   app.use('/api/stock', stockRouter(stock));
   app.use('/api/suppliers', suppliersRouter(suppliers));

@@ -51,6 +51,23 @@ describe('suppliers API', () => {
     assert.equal(same.status, 200);
   });
 
+  test('an ingredient can name its usual supplier', async () => {
+    const { body: supplier } = await post(ocean);
+    const add = (supplierId) =>
+      server.request('/api/ingredients', {
+        method: 'POST',
+        body: { name: `Salmon ${supplierId}`, category: 'fish', unit: 'kg', supplierId },
+      });
+    const salmon = await add(supplier.id);
+    assert.equal(salmon.body.supplierId, supplier.id);
+    assert.equal((await add('nope')).status, 400);
+
+    // Deleting the supplier keeps the ingredient, without a supplier.
+    await server.request(`/api/suppliers/${supplier.id}`, { method: 'DELETE' });
+    const read = await server.request(`/api/ingredients/${salmon.body.id}`);
+    assert.equal(read.body.supplierId, null);
+  });
+
   test('answers 404 for unknown suppliers', async () => {
     assert.equal((await server.request('/api/suppliers/x', { method: 'PUT', body: ocean })).status, 404);
     assert.equal((await server.request('/api/suppliers/x', { method: 'DELETE' })).status, 404);

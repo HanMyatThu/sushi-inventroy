@@ -95,4 +95,10 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '007-ingredient-supplier',
+    up(db) {
+      db.exec('ALTER TABLE ingredients ADD COLUMN supplier_id TEXT REFERENCES suppliers (id) ON DELETE SET NULL');
+    },
+  },
 ];

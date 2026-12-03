@@ -22,7 +22,7 @@ test('seeding twice does not add duplicates', () => {
 
 test('keeps ingredients the owner already added', () => {
   const store = freshStore();
-  store.create({ name: 'wasabi', category: 'sauces', unit: 'g', area: 'dry', minLevel: 100 });
+  store.create({ name: 'wasabi', category: 'sauces', unit: 'g', area: 'dry', supplierId: null, minLevel: 100 });
   seedIngredients(store);
   const wasabi = store.list().filter((item) => item.name.toLowerCase() === 'wasabi');
   assert.equal(wasabi.length, 1);

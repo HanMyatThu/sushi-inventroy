@@ -8,6 +8,7 @@ import { searchIngredients } from '../lib/searchIngredients.js';
 export default function IngredientsPage() {
   const [ingredients, setIngredients] = useState([]);
   const [stock, setStock] = useState({});
+  const [suppliers, setSuppliers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [adding, setAdding] = useState(false);
@@ -16,10 +17,11 @@ export default function IngredientsPage() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([api.listIngredients(), api.getStock()])
-      .then(([items, levels]) => {
+    Promise.all([api.listIngredients(), api.getStock(), api.listSuppliers()])
+      .then(([items, levels, supplierList]) => {
         if (!active) return;
         setIngredients(items);
+        setSuppliers(supplierList);
         setStock(Object.fromEntries(levels.map((level) => [level.ingredientId, level])));
       })
       .catch((err) => active && setError(err.message))
@@ -89,7 +91,7 @@ export default function IngredientsPage() {
       )}
       {adding && (
         <Sheet title="Add ingredient" onClose={closeSheet}>
-          <IngredientForm onSubmit={handleAdd} onCancel={closeSheet} />
+          <IngredientForm suppliers={suppliers} onSubmit={handleAdd} onCancel={closeSheet} />
         </Sheet>
       )}
       {editing && (
@@ -97,6 +99,7 @@ export default function IngredientsPage() {
           <IngredientForm
             key={editing.id}
             initial={editing}
+            suppliers={suppliers}
             onSubmit={handleEdit}
             onDelete={handleDelete}
             onCancel={closeSheet}

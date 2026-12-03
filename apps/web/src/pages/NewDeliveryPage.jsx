@@ -44,6 +44,9 @@ export default function NewDeliveryPage() {
         .slice(0, 6)
     : [];
 
+  // What this supplier usually brings, offered as one-tap buttons.
+  const usual = supplierId ? ingredients.filter((item) => item.supplierId === supplierId && !chosen.has(item.id)) : [];
+
   function addRow(item) {
     setRows((current) => [
       ...current,
@@ -93,6 +96,19 @@ export default function NewDeliveryPage() {
             ))}
           </select>
         </div>
+
+        {usual.length > 0 && (
+          <div className="usual">
+            <span className="muted">Usually from this supplier:</span>
+            <div className="chips">
+              {usual.map((item) => (
+                <button key={item.id} type="button" className="chip" onClick={() => addRow(item)}>
+                  + {item.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {rows.length > 0 && (
           <ul className="card-list delivery-rows">

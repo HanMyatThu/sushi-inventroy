@@ -4,16 +4,23 @@ import Field, { describedBy } from './Field.jsx';
 
 const MIN_HELP = 'When stock drops below this, it goes on the shopping list.';
 
-const EMPTY = { name: '', category: 'fish', unit: 'kg', area: defaultAreaFor('fish'), minLevel: '' };
+const EMPTY = { name: '', category: 'fish', unit: 'kg', area: defaultAreaFor('fish'), supplierId: '', minLevel: '' };
 
 function toFormValues(ingredient) {
   if (!ingredient) return EMPTY;
-  return { ...ingredient, minLevel: String(ingredient.minLevel) };
+  return { ...ingredient, supplierId: ingredient.supplierId ?? '', minLevel: String(ingredient.minLevel) };
 }
 
 // Add or edit one ingredient. Checks the fields with the same rules as the
 // API, and shows errors the server sends back (such as a duplicate name).
-export default function IngredientForm({ initial, onSubmit, onCancel, onDelete, submitLabel = 'Add ingredient' }) {
+export default function IngredientForm({
+  initial,
+  suppliers = [],
+  onSubmit,
+  onCancel,
+  onDelete,
+  submitLabel = 'Add ingredient',
+}) {
   const id = useId();
   const [values, setValues] = useState(() => toFormValues(initial));
   const [errors, setErrors] = useState({});
@@ -133,6 +140,25 @@ export default function IngredientForm({ initial, onSubmit, onCancel, onDelete, 
           ))}
         </select>
       </Field>
+
+      {suppliers.length > 0 && (
+        <Field id={`${id}-supplier`} label="Usual supplier" error={errors.supplierId}>
+          <select
+            id={`${id}-supplier`}
+            value={values.supplierId}
+            onChange={set('supplierId')}
+            aria-invalid={Boolean(errors.supplierId)}
+            aria-describedby={describedBy(`${id}-supplier`, { error: errors.supplierId })}
+          >
+            <option value="">None</option>
+            {suppliers.map((supplier) => (
+              <option key={supplier.id} value={supplier.id}>
+                {supplier.name}
+              </option>
+            ))}
+          </select>
+        </Field>
+      )}
 
       <Field
         id={`${id}-min`}

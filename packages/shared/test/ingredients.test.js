@@ -11,7 +11,14 @@ test('looks up units and categories by id', () => {
 test('accepts a valid ingredient and trims its name', () => {
   const { value, errors } = validateIngredient({ name: '  Salmon fillet ', category: 'fish', unit: 'kg', minLevel: 3 });
   assert.deepEqual(errors, {});
-  assert.deepEqual(value, { name: 'Salmon fillet', category: 'fish', unit: 'kg', area: 'fridge', minLevel: 3 });
+  assert.deepEqual(value, {
+    name: 'Salmon fillet',
+    category: 'fish',
+    unit: 'kg',
+    area: 'fridge',
+    supplierId: null,
+    minLevel: 3,
+  });
 });
 
 test('defaults the minimum level to zero', () => {
@@ -61,4 +68,11 @@ test('sorts by shelf order, then by name', () => {
     items.sort(compareByCategory).map((item) => item.name),
     ['Salmon', 'Tuna', 'Wasabi', 'Mystery'],
   );
+});
+
+test('keeps an optional usual supplier', () => {
+  const base = { name: 'Salmon', category: 'fish', unit: 'kg' };
+  assert.equal(validateIngredient({ ...base, supplierId: 's1' }).value.supplierId, 's1');
+  assert.equal(validateIngredient({ ...base, supplierId: '' }).value.supplierId, null);
+  assert.ok(validateIngredient({ ...base, supplierId: 7 }).errors.supplierId);
 });

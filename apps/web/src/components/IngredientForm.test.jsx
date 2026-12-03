@@ -22,6 +22,7 @@ describe('IngredientForm', () => {
       category: 'fish',
       unit: 'kg',
       area: 'fridge',
+      supplierId: null,
       minLevel: 4,
     });
   });
@@ -81,6 +82,14 @@ describe('IngredientForm', () => {
     await user.selectOptions(screen.getByLabelText('Kept in'), 'freezer');
     await user.selectOptions(screen.getByLabelText('Category'), 'drinks');
     expect(screen.getByLabelText('Kept in')).toHaveValue('freezer');
+  });
+
+  it('offers a usual supplier when there are suppliers', async () => {
+    const { onSubmit, user } = setup({ suppliers: [{ id: 's1', name: 'Ocean Fresh' }] });
+    await user.type(screen.getByLabelText('Name'), 'Tuna');
+    await user.selectOptions(screen.getByLabelText('Usual supplier'), 's1');
+    await user.click(screen.getByRole('button', { name: 'Add ingredient' }));
+    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ supplierId: 's1' }));
   });
 
   it('cancels', async () => {

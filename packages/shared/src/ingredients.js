@@ -26,12 +26,16 @@ export function validateIngredient(input) {
   const area = data.area ?? defaultAreaFor(data.category);
   if (!getArea(area)) errors.area = 'Choose where it is kept.';
 
+  // The usual supplier is optional; the API checks that it exists.
+  const supplierId = data.supplierId || null;
+  if (supplierId !== null && typeof supplierId !== 'string') errors.supplierId = 'Choose a supplier.';
+
   const minLevel = data.minLevel ?? 0;
   if (!isNonNegativeNumber(minLevel)) errors.minLevel = 'Minimum level must be zero or more.';
 
   if (Object.keys(errors).length) return { value: null, errors };
   return {
-    value: { name, category: data.category, unit: data.unit, area, minLevel },
+    value: { name, category: data.category, unit: data.unit, area, supplierId, minLevel },
     errors,
   };
 }
