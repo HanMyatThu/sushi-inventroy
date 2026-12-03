@@ -86,4 +86,13 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '006-delivery-expiry',
+    up(db) {
+      db.exec(`
+        ALTER TABLE delivery_lines ADD COLUMN expires_on TEXT;
+        CREATE INDEX delivery_lines_expires_on ON delivery_lines (expires_on) WHERE expires_on IS NOT NULL;
+      `);
+    },
+  },
 ];

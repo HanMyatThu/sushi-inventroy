@@ -2,17 +2,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { openDatabase } from '../src/db/connection.js';
 import { runMigrations } from '../src/db/index.js';
+import { migrations } from '../src/db/migrations.js';
 import { loadConfig } from '../src/config.js';
 
 test('applies migrations once', () => {
   const db = openDatabase(':memory:');
-  assert.deepEqual(runMigrations(db), [
-    '001-ingredients',
-    '002-counts',
-    '003-ingredient-areas',
-    '004-suppliers',
-    '005-deliveries',
-  ]);
+  assert.deepEqual(
+    runMigrations(db),
+    migrations.map((m) => m.name),
+  );
+  assert.ok(migrations.length >= 6);
   assert.deepEqual(runMigrations(db), []);
   const columns = db
     .prepare('PRAGMA table_info(ingredients)')

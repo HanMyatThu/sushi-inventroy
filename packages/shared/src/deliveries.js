@@ -1,6 +1,8 @@
 import { MAX_QUANTITY, NOTE_MAX_LENGTH, roundQuantity } from './counts.js';
+import { isIsoDate } from './dates.js';
 
-// Checks a delivery: { supplierId?, note?, lines: [{ ingredientId, quantity }] }.
+// Checks a delivery: { supplierId?, note?, lines: [{ ingredientId, quantity, expiresOn? }] }.
+// expiresOn is an optional YYYY-MM-DD date, mainly for fresh fish.
 // Unlike a count, every quantity must be more than zero: a line of nothing
 // did not arrive. Errors follow validateCount: `lines` for the list,
 // `lineErrors` keyed by ingredient id.
@@ -36,7 +38,12 @@ export function validateDelivery(input) {
         lineErrors[id] = 'Quantity must be more than 0.';
         continue;
       }
-      lines.push({ ingredientId: id, quantity: roundQuantity(q) });
+      const expiresOn = line.expiresOn || null;
+      if (expiresOn !== null && !isIsoDate(expiresOn)) {
+        lineErrors[id] = 'Expiry must be a real date.';
+        continue;
+      }
+      lines.push({ ingredientId: id, quantity: roundQuantity(q), expiresOn });
     }
   }
   if (Object.keys(lineErrors).length) errors.lineErrors = lineErrors;

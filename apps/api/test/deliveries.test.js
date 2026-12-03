@@ -32,8 +32,8 @@ describe('deliveries API', () => {
     assert.equal(res.body.supplierName, 'Ocean Fresh');
     assert.equal(res.body.note, 'INV-204');
     assert.deepEqual(
-      res.body.lines.map((l) => [l.name, l.quantity]),
-      [['Salmon', 5]],
+      res.body.lines.map((l) => [l.name, l.quantity, l.expiresOn]),
+      [['Salmon', 5, null]],
     );
     const list = await server.request('/api/deliveries');
     assert.equal(list.body[0].id, res.body.id);
@@ -60,6 +60,24 @@ describe('deliveries API', () => {
     const r = await stockOf(rice.id);
     assert.equal(r.quantity, 3);
     assert.equal(r.countedAt, null);
+  });
+
+  test('keeps an expiry date per line', async () => {
+    const res = await deliver({
+      lines: [
+        { ingredientId: salmon.id, quantity: 4, expiresOn: '2026-12-06' },
+        { ingredientId: rice.id, quantity: 2 },
+      ],
+    });
+    assert.deepEqual(
+      res.body.lines.map((l) => [l.name, l.expiresOn]),
+      [
+        ['Salmon', '2026-12-06'],
+        ['Sushi rice', null],
+      ],
+    );
+    const bad = await deliver({ lines: [{ ingredientId: salmon.id, quantity: 1, expiresOn: 'soon' }] });
+    assert.equal(bad.status, 400);
   });
 
   test('rejects unknown suppliers and ingredients', async () => {

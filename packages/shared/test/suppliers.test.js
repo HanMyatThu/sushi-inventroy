@@ -28,7 +28,11 @@ test('accepts a delivery', () => {
     lines: [{ ingredientId: 'salmon', quantity: 5.0004 }],
   });
   assert.deepEqual(errors, {});
-  assert.deepEqual(value, { supplierId: 's1', note: 'invoice 123', lines: [{ ingredientId: 'salmon', quantity: 5 }] });
+  assert.deepEqual(value, {
+    supplierId: 's1',
+    note: 'invoice 123',
+    lines: [{ ingredientId: 'salmon', quantity: 5, expiresOn: null }],
+  });
 });
 
 test('a delivery can come without a supplier', () => {
@@ -50,4 +54,13 @@ test('delivered quantities must be more than zero', () => {
 test('a delivery needs items', () => {
   assert.ok(validateDelivery({ lines: [] }).errors.lines);
   assert.ok(validateDelivery({ supplierId: 5, lines: [{ ingredientId: 'a', quantity: 1 }] }).errors.supplierId);
+});
+
+test('takes an optional expiry date per line', () => {
+  const ok = validateDelivery({ lines: [{ ingredientId: 'a', quantity: 1, expiresOn: '2026-12-05' }] });
+  assert.equal(ok.value.lines[0].expiresOn, '2026-12-05');
+  const empty = validateDelivery({ lines: [{ ingredientId: 'a', quantity: 1, expiresOn: '' }] });
+  assert.equal(empty.value.lines[0].expiresOn, null);
+  const bad = validateDelivery({ lines: [{ ingredientId: 'a', quantity: 1, expiresOn: '2026-02-30' }] });
+  assert.ok(bad.errors.lineErrors.a);
 });
