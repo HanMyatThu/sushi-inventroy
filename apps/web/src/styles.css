@@ -822,3 +822,13 @@ a.button {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+.expiry-date {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.expiry-expired .expiry-date,
+.expiry-today .expiry-date {
+  color: var(--warn);
+}

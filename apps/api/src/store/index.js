@@ -1,6 +1,7 @@
 import { setupDatabase } from '../db/index.js';
 import { createSqliteCountStore } from './sqliteCounts.js';
 import { createSqliteDeliveryStore } from './sqliteDeliveries.js';
+import { createSqliteExpiryStore } from './sqliteExpiry.js';
 import { createSqliteIngredientStore } from './sqliteIngredients.js';
 import { createSqliteStockStore } from './sqliteStock.js';
 import { createSqliteSupplierStore } from './sqliteSuppliers.js';
@@ -11,11 +12,13 @@ import { createSqliteWasteStore } from './sqliteWaste.js';
 // database with the same schema.
 export function createStores(config = { store: 'memory' }) {
   const db = setupDatabase(config.store === 'memory' ? ':memory:' : config.databasePath);
+  const stock = createSqliteStockStore(db);
   return {
     stores: {
       ingredients: createSqliteIngredientStore(db),
       counts: createSqliteCountStore(db),
-      stock: createSqliteStockStore(db),
+      stock,
+      expiry: createSqliteExpiryStore(db, stock),
       suppliers: createSqliteSupplierStore(db),
       deliveries: createSqliteDeliveryStore(db),
       waste: createSqliteWasteStore(db),

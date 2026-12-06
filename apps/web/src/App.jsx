@@ -3,6 +3,7 @@ import Layout from './components/Layout.jsx';
 import ComingSoonPage from './pages/ComingSoonPage.jsx';
 import CountPage from './pages/CountPage.jsx';
 import DeliveriesPage from './pages/DeliveriesPage.jsx';
+import ExpiringPage from './pages/ExpiringPage.jsx';
 import IngredientsPage from './pages/IngredientsPage.jsx';
 import MorePage from './pages/MorePage.jsx';
 import NewDeliveryPage from './pages/NewDeliveryPage.jsx';
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="waste" element={<WastePage />} />
           <Route path="more" element={<MorePage />} />
           <Route path="suppliers" element={<SuppliersPage />} />
+          <Route path="expiring" element={<ExpiringPage />} />
           <Route path="*" element={<ComingSoonPage title="Not found" message="This page does not exist." />} />
         </Route>
       </Routes>

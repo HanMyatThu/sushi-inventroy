@@ -1,3 +1,4 @@
+import { localToday } from '@sushi/shared';
 import { apiBase } from './apiBase.js';
 
 async function request(path, { method = 'GET', body } = {}) {
@@ -22,6 +23,7 @@ export const api = {
   updateIngredient: (id, data) => request(`/ingredients/${id}`, { method: 'PUT', body: data }),
   deleteIngredient: (id) => request(`/ingredients/${id}`, { method: 'DELETE' }),
   getStock: () => request('/stock'),
+  listExpiring: () => request(`/expiring?today=${localToday()}`),
   listCounts: () => request('/counts'),
   createCount: (data) => request('/counts', { method: 'POST', body: data }),
   listDeliveries: () => request('/deliveries'),

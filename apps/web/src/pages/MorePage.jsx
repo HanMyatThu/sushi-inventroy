@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 
-const LINKS = [{ to: '/suppliers', label: 'Suppliers', description: 'Who delivers what, and how to reach them' }];
+const LINKS = [
+  { to: '/expiring', label: 'Expiring soon', description: 'Fresh items to use first' },
+  { to: '/suppliers', label: 'Suppliers', description: 'Who delivers what, and how to reach them' },
+];
 
 export default function MorePage() {
   return (
