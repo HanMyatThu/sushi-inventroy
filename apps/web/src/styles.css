@@ -792,3 +792,33 @@ a.button {
   padding: 6px 0;
   font-variant-numeric: tabular-nums;
 }
+
+.waste-form {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.waste-form .segmented {
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.waste-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.waste-amount {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

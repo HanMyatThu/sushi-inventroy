@@ -7,6 +7,7 @@ import IngredientsPage from './pages/IngredientsPage.jsx';
 import MorePage from './pages/MorePage.jsx';
 import NewDeliveryPage from './pages/NewDeliveryPage.jsx';
 import SuppliersPage from './pages/SuppliersPage.jsx';
+import WastePage from './pages/WastePage.jsx';
 
 // HashRouter, because the desktop app loads index.html from a file where
 // normal paths would not resolve.
@@ -19,10 +20,7 @@ export default function App() {
           <Route path="count" element={<CountPage />} />
           <Route path="deliveries" element={<DeliveriesPage />} />
           <Route path="deliveries/new" element={<NewDeliveryPage />} />
-          <Route
-            path="waste"
-            element={<ComingSoonPage title="Waste" message="Record what was thrown away and why." />}
-          />
+          <Route path="waste" element={<WastePage />} />
           <Route path="more" element={<MorePage />} />
           <Route path="suppliers" element={<SuppliersPage />} />
           <Route path="*" element={<ComingSoonPage title="Not found" message="This page does not exist." />} />
