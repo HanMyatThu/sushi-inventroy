@@ -82,7 +82,7 @@ Goal: stock goes up when a delivery arrives, and fresh fish gets an expiry date.
 
 Goal: the owner sees what is going off and what to order.
 
-- [ ] feat(api): log waste with a reason (expired, dropped, quality)
+- [x] feat(api): log waste with a reason (expired, dropped, quality)
 - [ ] feat(web): waste log screen
 - [ ] feat(web): expiring soon list (today, tomorrow, this week)
 - [ ] feat(api): shopping list of everything below its minimum level

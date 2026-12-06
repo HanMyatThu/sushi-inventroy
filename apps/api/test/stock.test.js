@@ -25,6 +25,7 @@ describe('stock API', () => {
       quantity: null,
       countedAt: null,
       deliveredSinceCount: 0,
+      wastedSinceCount: 0,
       low: false,
     });
   });

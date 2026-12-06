@@ -101,4 +101,21 @@ export const migrations = [
       db.exec('ALTER TABLE ingredients ADD COLUMN supplier_id TEXT REFERENCES suppliers (id) ON DELETE SET NULL');
     },
   },
+  {
+    name: '008-waste',
+    up(db) {
+      db.exec(`
+        CREATE TABLE waste (
+          id TEXT PRIMARY KEY,
+          wasted_at TEXT NOT NULL,
+          ingredient_id TEXT NOT NULL REFERENCES ingredients (id) ON DELETE CASCADE,
+          quantity REAL NOT NULL,
+          reason TEXT NOT NULL,
+          note TEXT NOT NULL DEFAULT ''
+        );
+        CREATE INDEX waste_wasted_at ON waste (wasted_at);
+        CREATE INDEX waste_ingredient ON waste (ingredient_id);
+      `);
+    },
+  },
 ];
