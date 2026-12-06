@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compareByCategory, getCategory, getUnit, validateIngredient } from '../src/index.js';
+import { compareByCategory, getCategory, getUnit, unitLabel, validateIngredient } from '../src/index.js';
 
 test('looks up units and categories by id', () => {
   assert.equal(getUnit('kg').label, 'kg');
@@ -75,4 +75,11 @@ test('keeps an optional usual supplier', () => {
   assert.equal(validateIngredient({ ...base, supplierId: 's1' }).value.supplierId, 's1');
   assert.equal(validateIngredient({ ...base, supplierId: '' }).value.supplierId, null);
   assert.ok(validateIngredient({ ...base, supplierId: 7 }).errors.supplierId);
+});
+
+test('uses the singular unit for exactly one', () => {
+  assert.equal(unitLabel('bag', 1), 'bag');
+  assert.equal(unitLabel('bag', 2), 'bags');
+  assert.equal(unitLabel('kg', 1), 'kg');
+  assert.equal(unitLabel('crate', 1), 'crate');
 });
