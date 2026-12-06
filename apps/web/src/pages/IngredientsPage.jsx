@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import IngredientForm from '../components/IngredientForm.jsx';
 import IngredientList from '../components/IngredientList.jsx';
 import Sheet from '../components/Sheet.jsx';
+import TodaySummary from '../components/TodaySummary.jsx';
 import { api } from '../lib/api.js';
 import { searchIngredients } from '../lib/searchIngredients.js';
 
@@ -64,6 +65,7 @@ export default function IngredientsPage() {
           + Add
         </button>
       </div>
+      <TodaySummary />
       {error && (
         <p className="alert" role="alert">
           Could not load ingredients: {error}
