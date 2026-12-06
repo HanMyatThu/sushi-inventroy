@@ -4,6 +4,7 @@ import { countsRouter } from './routes/counts.js';
 import { deliveriesRouter } from './routes/deliveries.js';
 import { expiryRouter } from './routes/expiry.js';
 import { ingredientsRouter } from './routes/ingredients.js';
+import { shoppingRouter } from './routes/shopping.js';
 import { stockRouter } from './routes/stock.js';
 import { suppliersRouter } from './routes/suppliers.js';
 import { wasteRouter } from './routes/waste.js';
@@ -25,6 +26,7 @@ export function createApp(stores = createStores().stores) {
   app.use('/api/counts', countsRouter({ counts, ingredients }));
   app.use('/api/stock', stockRouter(stock));
   app.use('/api/expiring', expiryRouter(expiry));
+  app.use('/api/shopping-list', shoppingRouter({ stock, ingredients, suppliers }));
   app.use('/api/suppliers', suppliersRouter(suppliers));
   app.use('/api/deliveries', deliveriesRouter({ deliveries, ingredients, suppliers }));
   app.use('/api/waste', wasteRouter({ waste, ingredients }));

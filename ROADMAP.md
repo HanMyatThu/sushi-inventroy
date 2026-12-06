@@ -85,7 +85,7 @@ Goal: the owner sees what is going off and what to order.
 - [x] feat(api): log waste with a reason (expired, dropped, quality)
 - [x] feat(web): waste log screen
 - [x] feat(web): expiring soon list (today, tomorrow, this week)
-- [ ] feat(api): shopping list of everything below its minimum level
+- [x] feat(api): shopping list of everything below its minimum level
 - [ ] feat(web): shopping list grouped by supplier
 - [ ] feat(web): copy a supplier's order as text to send by message
 - [ ] feat(web): home screen with low stock, expiring soon and last count

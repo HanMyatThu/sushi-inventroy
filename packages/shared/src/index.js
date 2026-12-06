@@ -5,6 +5,7 @@ export * from './dates.js';
 export * from './deliveries.js';
 export * from './expiry.js';
 export * from './ingredients.js';
+export * from './shopping.js';
 export * from './stock.js';
 export * from './suppliers.js';
 export * from './units.js';
