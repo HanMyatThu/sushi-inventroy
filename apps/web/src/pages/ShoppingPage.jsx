@@ -2,11 +2,25 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { formatQuantity } from '../lib/format.js';
+import { orderText } from '../lib/orderText.js';
 
 export default function ShoppingPage() {
   const [groups, setGroups] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [copied, setCopied] = useState(null);
+
+  async function copy(group) {
+    const text = orderText(group);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(group.supplierId ?? 'none');
+    } catch {
+      // Clipboard can be blocked (older phones, http). Fall back to the share sheet or a prompt-free alert.
+      if (navigator.share) await navigator.share({ text }).catch(() => {});
+      else setError('Could not copy. Select the list and copy it by hand.');
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -46,7 +60,19 @@ export default function ShoppingPage() {
             className="ingredient-group"
             aria-label={group.supplierName ?? 'No usual supplier'}
           >
-            <h2>{group.supplierName ?? 'No usual supplier'}</h2>
+            <div className="group-head">
+              <h2>{group.supplierName ?? 'No usual supplier'}</h2>
+              <span className="group-actions">
+                <button type="button" className="link-button" onClick={() => copy(group)}>
+                  {copied === (group.supplierId ?? 'none') ? 'Copied ✓' : 'Copy order'}
+                </button>
+                {group.phone && (
+                  <a className="link-button" href={`tel:${group.phone.replace(/[^+0-9]/g, '')}`}>
+                    Call
+                  </a>
+                )}
+              </span>
+            </div>
             <ul className="card-list">
               {group.items.map((item) => (
                 <li key={item.ingredientId} className="waste-entry">

@@ -841,3 +841,19 @@ a.button {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+.group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.group-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.group-actions a {
+  text-decoration: none;
+}

@@ -87,7 +87,7 @@ Goal: the owner sees what is going off and what to order.
 - [x] feat(web): expiring soon list (today, tomorrow, this week)
 - [x] feat(api): shopping list of everything below its minimum level
 - [x] feat(web): shopping list grouped by supplier
-- [ ] feat(web): copy a supplier's order as text to send by message
+- [x] feat(web): copy a supplier's order as text to send by message
 - [ ] feat(web): home screen with low stock, expiring soon and last count
 
 ## Day 5: costs and stock value
