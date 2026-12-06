@@ -832,3 +832,12 @@ a.button {
 .expiry-today .expiry-date {
   color: var(--warn);
 }
+
+.page-lead {
+  margin: -4px 0 8px;
+}
+
+.order-amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

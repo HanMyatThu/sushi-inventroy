@@ -23,6 +23,7 @@ export const api = {
   updateIngredient: (id, data) => request(`/ingredients/${id}`, { method: 'PUT', body: data }),
   deleteIngredient: (id) => request(`/ingredients/${id}`, { method: 'DELETE' }),
   getStock: () => request('/stock'),
+  getShoppingList: () => request('/shopping-list'),
   listExpiring: () => request(`/expiring?today=${localToday()}`),
   listCounts: () => request('/counts'),
   createCount: (data) => request('/counts', { method: 'POST', body: data }),

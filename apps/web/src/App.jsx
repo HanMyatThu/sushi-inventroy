@@ -7,6 +7,7 @@ import ExpiringPage from './pages/ExpiringPage.jsx';
 import IngredientsPage from './pages/IngredientsPage.jsx';
 import MorePage from './pages/MorePage.jsx';
 import NewDeliveryPage from './pages/NewDeliveryPage.jsx';
+import ShoppingPage from './pages/ShoppingPage.jsx';
 import SuppliersPage from './pages/SuppliersPage.jsx';
 import WastePage from './pages/WastePage.jsx';
 
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="more" element={<MorePage />} />
           <Route path="suppliers" element={<SuppliersPage />} />
           <Route path="expiring" element={<ExpiringPage />} />
+          <Route path="shopping" element={<ShoppingPage />} />
           <Route path="*" element={<ComingSoonPage title="Not found" message="This page does not exist." />} />
         </Route>
       </Routes>
