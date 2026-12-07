@@ -905,3 +905,11 @@ a.button {
 .price-input {
   width: 120px;
 }
+
+.stock-total {
+  margin: 8px 0 0;
+}
+
+.stock-value {
+  color: var(--muted);
+}

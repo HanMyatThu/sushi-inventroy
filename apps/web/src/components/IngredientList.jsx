@@ -1,9 +1,9 @@
-import { isLowStock } from '@sushi/shared';
+import { formatBaht, isLowStock } from '@sushi/shared';
 import { formatQuantity } from '../lib/format.js';
 import { groupByCategory } from '../lib/groupByCategory.js';
 import { isStale, relativeDay } from '../lib/relativeDay.js';
 
-function StockLevel({ item, stock }) {
+function StockLevel({ item, stock, value }) {
   const quantity = stock?.quantity ?? null;
   const min = `min ${formatQuantity(item.minLevel, item.unit)}`;
   if (quantity === null) {
@@ -24,6 +24,7 @@ function StockLevel({ item, stock }) {
         {low && <span className="badge-low">Low</span>}
         {formatQuantity(quantity, item.unit)}
       </span>
+      {value !== undefined && <small className="stock-value">{formatBaht(value)}</small>}
       <small>
         {min} ·{' '}
         {counted ? (
@@ -39,7 +40,8 @@ function StockLevel({ item, stock }) {
 }
 
 // `stock` maps an ingredient id to its current stock ({ quantity, countedAt }).
-export default function IngredientList({ ingredients, stock = {}, onSelect }) {
+// `values` maps an ingredient id to its stock value in satang, when its price is known.
+export default function IngredientList({ ingredients, stock = {}, values = {}, onSelect }) {
   if (!ingredients.length) {
     return (
       <div className="empty">
@@ -59,7 +61,7 @@ export default function IngredientList({ ingredients, stock = {}, onSelect }) {
           <li key={item.id}>
             <button type="button" className="ingredient" onClick={() => onSelect?.(item)}>
               <span className="ingredient-name">{item.name}</span>
-              <StockLevel item={item} stock={stock[item.id]} />
+              <StockLevel item={item} stock={stock[item.id]} value={values[item.id]} />
             </button>
           </li>
         ))}

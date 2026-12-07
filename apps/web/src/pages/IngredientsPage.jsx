@@ -1,15 +1,18 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { formatBaht } from '@sushi/shared';
 import IngredientForm from '../components/IngredientForm.jsx';
 import IngredientList from '../components/IngredientList.jsx';
 import Sheet from '../components/Sheet.jsx';
 import TodaySummary from '../components/TodaySummary.jsx';
 import { api } from '../lib/api.js';
 import { searchIngredients } from '../lib/searchIngredients.js';
+import { stockValue } from '../lib/stockValue.js';
 
 export default function IngredientsPage() {
   const [ingredients, setIngredients] = useState([]);
   const [stock, setStock] = useState({});
   const [suppliers, setSuppliers] = useState([]);
+  const [costs, setCosts] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [adding, setAdding] = useState(false);
@@ -18,9 +21,10 @@ export default function IngredientsPage() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([api.listIngredients(), api.getStock(), api.listSuppliers()])
-      .then(([items, levels, supplierList]) => {
+    Promise.all([api.listIngredients(), api.getStock(), api.listSuppliers(), api.getCosts()])
+      .then(([items, levels, supplierList, costList]) => {
         if (!active) return;
+        setCosts(Object.fromEntries(costList.map((c) => [c.ingredientId, c])));
         setIngredients(items);
         setSuppliers(supplierList);
         setStock(Object.fromEntries(levels.map((level) => [level.ingredientId, level])));
@@ -56,6 +60,7 @@ export default function IngredientsPage() {
   }
 
   const visible = searchIngredients(ingredients, query);
+  const value = useMemo(() => stockValue(ingredients, stock, costs), [ingredients, stock, costs]);
 
   return (
     <>
@@ -84,7 +89,15 @@ export default function IngredientsPage() {
       {loading ? (
         <p className="muted">Loading ingredients…</p>
       ) : visible.length || !query.trim() ? (
-        <IngredientList ingredients={visible} stock={stock} onSelect={setEditing} />
+        <>
+          {value.total > 0 && (
+            <p className="stock-total">
+              Stock value <strong>{formatBaht(value.total)}</strong>
+              {value.unpriced > 0 && <span className="muted"> · {value.unpriced} in stock without a price yet</span>}
+            </p>
+          )}
+          <IngredientList ingredients={visible} stock={stock} values={value.byId} onSelect={setEditing} />
+        </>
       ) : (
         <div className="empty">
           <strong>No ingredients match “{query.trim()}”</strong>
