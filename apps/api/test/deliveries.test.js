@@ -80,6 +80,13 @@ describe('deliveries API', () => {
     assert.equal(bad.status, 400);
   });
 
+  test('keeps the price per unit', async () => {
+    const res = await deliver({ lines: [{ ingredientId: salmon.id, quantity: 2, unitCost: 52000 }] });
+    assert.equal(res.body.lines[0].unitCost, 52000);
+    const plain = await deliver({ lines: [{ ingredientId: rice.id, quantity: 1 }] });
+    assert.equal(plain.body.lines[0].unitCost, null);
+  });
+
   test('rejects unknown suppliers and ingredients', async () => {
     const badSupplier = await deliver({ supplierId: 'nope', lines: [{ ingredientId: salmon.id, quantity: 1 }] });
     assert.equal(badSupplier.status, 400);

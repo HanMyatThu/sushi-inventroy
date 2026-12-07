@@ -95,7 +95,7 @@ Goal: the owner sees what is going off and what to order.
 Goal: the owner knows what the stock and the waste are worth.
 
 - [x] feat(shared): money helpers in Thai baht with tests
-- [ ] feat(api): unit cost on each delivery line
+- [x] feat(api): unit cost on each delivery line
 - [ ] feat(api): average cost per ingredient from recent deliveries
 - [ ] feat(web): stock value on the ingredient list and in total
 - [ ] feat(web): cost of each waste entry

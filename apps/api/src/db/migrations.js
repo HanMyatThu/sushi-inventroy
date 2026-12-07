@@ -118,4 +118,11 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '009-delivery-cost',
+    up(db) {
+      // Price per unit in satang; NULL when nobody entered one.
+      db.exec('ALTER TABLE delivery_lines ADD COLUMN unit_cost INTEGER');
+    },
+  },
 ];

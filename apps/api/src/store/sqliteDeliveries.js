@@ -21,12 +21,12 @@ const SUMMARY = `
 export function createSqliteDeliveryStore(db) {
   const insertDelivery = db.prepare('INSERT INTO deliveries (id, delivered_at, supplier_id, note) VALUES (?, ?, ?, ?)');
   const insertLine = db.prepare(
-    'INSERT INTO delivery_lines (delivery_id, ingredient_id, quantity, expires_on) VALUES (?, ?, ?, ?)',
+    'INSERT INTO delivery_lines (delivery_id, ingredient_id, quantity, expires_on, unit_cost) VALUES (?, ?, ?, ?, ?)',
   );
   const summaries = db.prepare(`${SUMMARY} ORDER BY d.delivered_at DESC, d.rowid DESC LIMIT ?`);
   const one = db.prepare(`${SUMMARY} WHERE d.id = ?`);
   const linesOf = db.prepare(`
-    SELECT l.ingredient_id, l.quantity, l.expires_on, i.name, i.unit
+    SELECT l.ingredient_id, l.quantity, l.expires_on, l.unit_cost, i.name, i.unit
     FROM delivery_lines l JOIN ingredients i ON i.id = l.ingredient_id
     WHERE l.delivery_id = ? ORDER BY i.name COLLATE NOCASE
   `);
@@ -42,6 +42,7 @@ export function createSqliteDeliveryStore(db) {
         unit: line.unit,
         quantity: line.quantity,
         expiresOn: line.expires_on,
+        unitCost: line.unit_cost,
       })),
     };
   }
@@ -49,7 +50,8 @@ export function createSqliteDeliveryStore(db) {
   const create = db.transaction(({ supplierId, note, lines }, deliveredAt) => {
     const id = randomUUID();
     insertDelivery.run(id, deliveredAt, supplierId, note);
-    for (const line of lines) insertLine.run(id, line.ingredientId, line.quantity, line.expiresOn ?? null);
+    for (const line of lines)
+      insertLine.run(id, line.ingredientId, line.quantity, line.expiresOn ?? null, line.unitCost ?? null);
     return id;
   });
 

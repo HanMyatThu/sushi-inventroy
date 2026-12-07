@@ -3,6 +3,7 @@ import { isIsoDate } from './dates.js';
 
 // Checks a delivery: { supplierId?, note?, lines: [{ ingredientId, quantity, expiresOn? }] }.
 // expiresOn is an optional YYYY-MM-DD date, mainly for fresh fish.
+// unitCost is an optional price per unit in satang (whole number, 0 or more).
 // Unlike a count, every quantity must be more than zero: a line of nothing
 // did not arrive. Errors follow validateCount: `lines` for the list,
 // `lineErrors` keyed by ingredient id.
@@ -43,7 +44,12 @@ export function validateDelivery(input) {
         lineErrors[id] = 'Expiry must be a real date.';
         continue;
       }
-      lines.push({ ingredientId: id, quantity: roundQuantity(q), expiresOn });
+      const unitCost = line.unitCost ?? null;
+      if (unitCost !== null && !(Number.isInteger(unitCost) && unitCost >= 0 && unitCost <= 100_000_000)) {
+        lineErrors[id] = 'Price must be a whole number of satang.';
+        continue;
+      }
+      lines.push({ ingredientId: id, quantity: roundQuantity(q), expiresOn, unitCost });
     }
   }
   if (Object.keys(lineErrors).length) errors.lineErrors = lineErrors;

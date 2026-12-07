@@ -50,7 +50,7 @@ export default function NewDeliveryPage() {
   function addRow(item) {
     setRows((current) => [
       ...current,
-      { ingredientId: item.id, quantity: '', expiresOn: '', showExpiry: PERISHABLE.has(item.category) },
+      { ingredientId: item.id, quantity: '', price: '', expiresOn: '', showExpiry: PERISHABLE.has(item.category) },
     ]);
     setQuery('');
   }
@@ -143,6 +143,16 @@ export default function NewDeliveryPage() {
                     />
                     <span className="muted">{unit?.label ?? item?.unit}</span>
                   </div>
+                  <label className="expiry">
+                    <span>Price per {unit?.one ?? unit?.label ?? item?.unit}</span>
+                    <input
+                      className="price-input"
+                      inputMode="decimal"
+                      placeholder="฿ optional"
+                      value={row.price}
+                      onChange={(event) => updateRow(row.ingredientId, { price: event.target.value })}
+                    />
+                  </label>
                   {row.showExpiry ? (
                     <label className="expiry">
                       <span>Use by</span>

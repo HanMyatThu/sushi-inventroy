@@ -4,13 +4,13 @@ import { toDeliveryLines } from '../src/lib/deliveryLines.js';
 
 test('builds API lines from form rows', () => {
   const { lines, problems } = toDeliveryLines([
-    { ingredientId: 'salmon', quantity: '4.5', expiresOn: '2026-12-06' },
+    { ingredientId: 'salmon', quantity: '4.5', expiresOn: '2026-12-06', price: '520' },
     { ingredientId: 'rice', quantity: '2', expiresOn: '' },
   ]);
   assert.deepEqual(problems, {});
   assert.deepEqual(lines, [
-    { ingredientId: 'salmon', quantity: 4.5, expiresOn: '2026-12-06' },
-    { ingredientId: 'rice', quantity: 2, expiresOn: null },
+    { ingredientId: 'salmon', quantity: 4.5, expiresOn: '2026-12-06', unitCost: 52000 },
+    { ingredientId: 'rice', quantity: 2, expiresOn: null, unitCost: null },
   ]);
 });
 
@@ -22,4 +22,8 @@ test('flags rows without a usable quantity', () => {
   ]);
   assert.equal(lines.length, 0);
   assert.deepEqual(Object.keys(problems), ['a', 'b', 'c']);
+});
+
+test('flags a price that is not money', () => {
+  assert.ok(toDeliveryLines([{ ingredientId: 'a', quantity: '1', price: 'cheap' }]).problems.a);
 });
