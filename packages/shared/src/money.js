@@ -29,3 +29,17 @@ export function formatBaht(satang) {
 export function lineCost(quantity, unitCostSatang) {
   return Math.round(quantity * unitCostSatang);
 }
+
+// Average price per unit across deliveries, weighted by quantity, so a big
+// delivery counts more than a small top-up. Lines without a price are ignored.
+// Returns satang, or null when no line has a price.
+export function averageUnitCost(lines) {
+  let quantity = 0;
+  let total = 0;
+  for (const line of lines) {
+    if (line.unitCost === null || line.unitCost === undefined) continue;
+    quantity += line.quantity;
+    total += line.quantity * line.unitCost;
+  }
+  return quantity > 0 ? Math.round(total / quantity) : null;
+}

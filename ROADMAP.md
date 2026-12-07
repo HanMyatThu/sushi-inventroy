@@ -96,7 +96,7 @@ Goal: the owner knows what the stock and the waste are worth.
 
 - [x] feat(shared): money helpers in Thai baht with tests
 - [x] feat(api): unit cost on each delivery line
-- [ ] feat(api): average cost per ingredient from recent deliveries
+- [x] feat(api): average cost per ingredient from recent deliveries
 - [ ] feat(web): stock value on the ingredient list and in total
 - [ ] feat(web): cost of each waste entry
 - [ ] feat(web): price change warning when a supplier charges more than last time
