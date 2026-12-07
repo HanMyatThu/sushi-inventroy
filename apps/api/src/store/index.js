@@ -14,16 +14,17 @@ import { createSqliteWasteStore } from './sqliteWaste.js';
 export function createStores(config = { store: 'memory' }) {
   const db = setupDatabase(config.store === 'memory' ? ':memory:' : config.databasePath);
   const stock = createSqliteStockStore(db);
+  const costs = createSqliteCostStore(db);
   return {
     stores: {
       ingredients: createSqliteIngredientStore(db),
       counts: createSqliteCountStore(db),
       stock,
       expiry: createSqliteExpiryStore(db, stock),
-      costs: createSqliteCostStore(db),
+      costs,
       suppliers: createSqliteSupplierStore(db),
       deliveries: createSqliteDeliveryStore(db),
-      waste: createSqliteWasteStore(db),
+      waste: createSqliteWasteStore(db, costs),
     },
     db,
   };

@@ -125,4 +125,12 @@ export const migrations = [
       db.exec('ALTER TABLE delivery_lines ADD COLUMN unit_cost INTEGER');
     },
   },
+  {
+    name: '010-waste-cost',
+    up(db) {
+      // Average unit cost (satang) when the waste was logged, so later price
+      // changes do not rewrite what was lost.
+      db.exec('ALTER TABLE waste ADD COLUMN unit_cost INTEGER');
+    },
+  },
 ];

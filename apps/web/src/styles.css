@@ -913,3 +913,8 @@ a.button {
 .stock-value {
   color: var(--muted);
 }
+
+.waste-cost {
+  color: var(--warn);
+  font-weight: 600;
+}

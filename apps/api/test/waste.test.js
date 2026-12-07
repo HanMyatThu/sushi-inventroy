@@ -61,6 +61,27 @@ describe('waste API', () => {
     assert.ok(res.body.fields.ingredientId);
   });
 
+  test('records what the waste cost at the current average price', async () => {
+    const unpriced = await waste({ ingredientId: salmon.id, quantity: 1, reason: 'prep' });
+    assert.equal(unpriced.body.cost, null);
+
+    await server.request('/api/deliveries', {
+      method: 'POST',
+      body: { lines: [{ ingredientId: salmon.id, quantity: 2, unitCost: 50000 }] },
+    });
+    const priced = await waste({ ingredientId: salmon.id, quantity: 0.5, reason: 'expired' });
+    assert.equal(priced.body.unitCost, 50000);
+    assert.equal(priced.body.cost, 25000);
+
+    // A later, dearer delivery does not change what that waste cost.
+    await server.request('/api/deliveries', {
+      method: 'POST',
+      body: { lines: [{ ingredientId: salmon.id, quantity: 10, unitCost: 90000 }] },
+    });
+    const list = (await server.request('/api/waste')).body;
+    assert.equal(list.find((w) => w.id === priced.body.id).cost, 25000);
+  });
+
   test('can undo an entry', async () => {
     const { body } = await waste({ ingredientId: salmon.id, quantity: 1, reason: 'other' });
     assert.equal((await server.request(`/api/waste/${body.id}`, { method: 'DELETE' })).status, 204);

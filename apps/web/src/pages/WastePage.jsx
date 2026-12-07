@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { WASTE_REASONS, getUnit, getWasteReason } from '@sushi/shared';
+import { WASTE_REASONS, formatBaht, getUnit, getWasteReason } from '@sushi/shared';
 import Stepper from '../components/Stepper.jsx';
 import { api } from '../lib/api.js';
 import { formatQuantity } from '../lib/format.js';
@@ -156,7 +156,14 @@ export default function WastePage() {
       ) : (
         groupByDay(entries, 'wastedAt').map((group) => (
           <section key={group.day} className="ingredient-group" aria-label={group.label}>
-            <h2>{group.label}</h2>
+            <div className="group-head">
+              <h2>{group.label}</h2>
+              {group.items.some((entry) => entry.cost) && (
+                <span className="waste-cost">
+                  {formatBaht(group.items.reduce((sum, entry) => sum + (entry.cost ?? 0), 0))} lost
+                </span>
+              )}
+            </div>
             <ul className="card-list">
               {group.items.map((entry) => (
                 <li key={entry.id} className="waste-entry">
@@ -170,6 +177,9 @@ export default function WastePage() {
                   </span>
                   <span className="waste-amount">
                     {formatQuantity(entry.quantity, entry.unit)}
+                    {entry.cost !== null && entry.cost !== undefined && (
+                      <small className="waste-cost">{formatBaht(entry.cost)}</small>
+                    )}
                     <button
                       type="button"
                       className="link-button"

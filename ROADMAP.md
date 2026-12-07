@@ -98,7 +98,7 @@ Goal: the owner knows what the stock and the waste are worth.
 - [x] feat(api): unit cost on each delivery line
 - [x] feat(api): average cost per ingredient from recent deliveries
 - [x] feat(web): stock value on the ingredient list and in total
-- [ ] feat(web): cost of each waste entry
+- [x] feat(web): cost of each waste entry
 - [ ] feat(web): price change warning when a supplier charges more than last time
 - [ ] test(api): cost calculation tests
 
