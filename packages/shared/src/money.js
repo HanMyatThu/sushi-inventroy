@@ -43,3 +43,12 @@ export function averageUnitCost(lines) {
   }
   return quantity > 0 ? Math.round(total / quantity) : null;
 }
+
+// Compares a new price with the last one. Returns null when either is missing
+// or the change is under 1% (rounding noise), otherwise { percent, up }.
+export function priceChange(previous, current) {
+  if (!previous || current === null || current === undefined) return null;
+  const percent = Math.round(((current - previous) / previous) * 100);
+  if (Math.abs(percent) < 1) return null;
+  return { percent: Math.abs(percent), up: percent > 0 };
+}

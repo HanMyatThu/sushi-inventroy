@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { averageUnitCost, bahtToSatang, formatBaht, lineCost, parseBaht } from '../src/index.js';
+import { averageUnitCost, bahtToSatang, formatBaht, lineCost, parseBaht, priceChange } from '../src/index.js';
 
 test('converts baht to whole satang', () => {
   assert.equal(bahtToSatang(12.34), 1234);
@@ -40,4 +40,12 @@ test('averages unit cost weighted by quantity', () => {
   );
   assert.equal(averageUnitCost([{ quantity: 1, unitCost: null }]), null);
   assert.equal(averageUnitCost([]), null);
+});
+
+test('spots price changes of 1% or more', () => {
+  assert.deepEqual(priceChange(50000, 54000), { percent: 8, up: true });
+  assert.deepEqual(priceChange(50000, 45000), { percent: 10, up: false });
+  assert.equal(priceChange(50000, 50200), null);
+  assert.equal(priceChange(null, 50000), null);
+  assert.equal(priceChange(50000, null), null);
 });

@@ -918,3 +918,8 @@ a.button {
   color: var(--warn);
   font-weight: 600;
 }
+
+.price-warning {
+  color: var(--warn);
+  font-weight: 600;
+}

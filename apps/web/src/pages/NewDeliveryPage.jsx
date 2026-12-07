@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { getUnit } from '@sushi/shared';
+import { formatBaht, getUnit, parseBaht, priceChange } from '@sushi/shared';
 import Stepper from '../components/Stepper.jsx';
 import { api } from '../lib/api.js';
 import { toDeliveryLines } from '../lib/deliveryLines.js';
@@ -10,10 +10,27 @@ import { stepQuantity } from '../lib/stepQuantity.js';
 // Fresh things get the expiry field open by default; for the rest it is one tap away.
 const PERISHABLE = new Set(['fish', 'produce']);
 
+// Under the price field: last time's price, and a warning when it went up.
+function PriceHint({ last, price }) {
+  if (!last) return null;
+  const entered = parseBaht(price);
+  const change = Number.isNaN(entered) ? null : priceChange(last.lastCost, entered);
+  if (change?.up) {
+    return (
+      <small className="price-warning" role="status">
+        ▲ {change.percent}% more than last time ({formatBaht(last.lastCost)}
+        {last.lastSupplierName ? ` from ${last.lastSupplierName}` : ''})
+      </small>
+    );
+  }
+  return <small className="muted">Last time: {formatBaht(last.lastCost)}</small>;
+}
+
 export default function NewDeliveryPage() {
   const navigate = useNavigate();
   const [ingredients, setIngredients] = useState([]);
   const [suppliers, setSuppliers] = useState([]);
+  const [costs, setCosts] = useState({});
   const [supplierId, setSupplierId] = useState('');
   const [rows, setRows] = useState([]);
   const [query, setQuery] = useState('');
@@ -24,9 +41,10 @@ export default function NewDeliveryPage() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([api.listIngredients(), api.listSuppliers()])
-      .then(([items, list]) => {
+    Promise.all([api.listIngredients(), api.listSuppliers(), api.getCosts()])
+      .then(([items, list, costList]) => {
         if (!active) return;
+        setCosts(Object.fromEntries(costList.map((c) => [c.ingredientId, c])));
         setIngredients(items);
         setSuppliers(list);
       })
@@ -153,6 +171,7 @@ export default function NewDeliveryPage() {
                       onChange={(event) => updateRow(row.ingredientId, { price: event.target.value })}
                     />
                   </label>
+                  <PriceHint last={costs[row.ingredientId]} price={row.price} />
                   {row.showExpiry ? (
                     <label className="expiry">
                       <span>Use by</span>
