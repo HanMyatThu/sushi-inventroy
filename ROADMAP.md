@@ -100,7 +100,7 @@ Goal: the owner knows what the stock and the waste are worth.
 - [x] feat(web): stock value on the ingredient list and in total
 - [x] feat(web): cost of each waste entry
 - [x] feat(web): price change warning when a supplier charges more than last time
-- [ ] test(api): cost calculation tests
+- [x] test(api): cost calculation tests
 
 ## Day 6: menu recipes and daily usage
 
