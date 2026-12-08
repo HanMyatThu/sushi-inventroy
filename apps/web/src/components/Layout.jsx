@@ -7,7 +7,7 @@ export const TABS = [
   { to: '/deliveries', label: 'Deliveries', icon: 'deliveries' },
   { to: '/waste', label: 'Waste', icon: 'waste' },
   // Screens used less often (suppliers, later menu and reports) live under More.
-  { to: '/more', label: 'More', icon: 'more', also: ['/suppliers', '/expiring', '/shopping'] },
+  { to: '/more', label: 'More', icon: 'more', also: ['/suppliers', '/expiring', '/shopping', '/menu'] },
 ];
 
 // Header on top; the tabs sit at the bottom on phones (easy to reach with a

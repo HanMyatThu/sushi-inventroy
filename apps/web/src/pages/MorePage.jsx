@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 
 const LINKS = [
+  { to: '/menu', label: 'Menu', description: 'Dishes, prices and what goes into each one' },
   { to: '/shopping', label: 'Shopping list', description: 'What to order, by supplier' },
   { to: '/expiring', label: 'Expiring soon', description: 'Fresh items to use first' },
   { to: '/suppliers', label: 'Suppliers', description: 'Who delivers what, and how to reach them' },

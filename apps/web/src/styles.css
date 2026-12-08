@@ -923,3 +923,64 @@ a.button {
   color: var(--warn);
   font-weight: 600;
 }
+
+.dish-link {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.dish-price {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.recipe-line {
+  display: grid;
+  grid-template-columns: 1fr 80px auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+}
+
+.recipe-line .field-error {
+  grid-column: 1 / -1;
+}
+
+.recipe-name {
+  font-weight: 600;
+}
+
+.recipe-qty {
+  width: 80px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  text-align: right;
+}
+
+.recipe-qty[aria-invalid='true'] {
+  border-color: var(--accent);
+}
+
+.recipe-add {
+  margin-top: 16px;
+}
+
+.recipe-add span {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.recipe-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
