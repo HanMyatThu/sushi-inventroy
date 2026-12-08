@@ -133,4 +133,19 @@ export const migrations = [
       db.exec('ALTER TABLE waste ADD COLUMN unit_cost INTEGER');
     },
   },
+  {
+    name: '011-menu',
+    up(db) {
+      db.exec(`
+        CREATE TABLE menu_items (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          price INTEGER NOT NULL,
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+        CREATE UNIQUE INDEX menu_items_name ON menu_items (name COLLATE NOCASE);
+      `);
+    },
+  },
 ];
