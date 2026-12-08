@@ -6,7 +6,14 @@ import Sheet from '../components/Sheet.jsx';
 import { api } from '../lib/api.js';
 
 // Food cost, margin and a note when some ingredients have no price yet.
-function CostSummary({ price, cost, unpriced }) {
+function CostSummary({ price, cost, unpriced, lines }) {
+  if (unpriced === lines) {
+    return (
+      <p className="dish-cost muted dish-cost-note">
+        No prices yet for these ingredients. Food cost shows up once deliveries are logged with a price.
+      </p>
+    );
+  }
   const margin = dishMargin(price, cost);
   return (
     <dl className="dish-cost">
@@ -144,7 +151,7 @@ export default function DishPage() {
             </button>
           </div>
 
-          {rows.length > 0 && <CostSummary price={dish.price} {...cost} />}
+          {rows.length > 0 && <CostSummary price={dish.price} lines={rows.length} {...cost} />}
 
           <h2 className="group-head">Recipe, per portion</h2>
           {rows.length === 0 ? (

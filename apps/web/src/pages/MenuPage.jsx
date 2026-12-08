@@ -9,6 +9,7 @@ import { api } from '../lib/api.js';
 function FoodCost({ dish, costs }) {
   if (dish.recipe.length === 0) return <span className="muted dish-meta">No recipe yet</span>;
   const { cost, unpriced } = dishCost(dish.recipe, costs);
+  if (unpriced === dish.recipe.length) return <span className="muted dish-meta">No ingredient prices yet</span>;
   const { percent } = dishMargin(dish.price, cost);
   return (
     <span className="muted dish-meta">

@@ -31,30 +31,35 @@ export default function SalesPage() {
         setDishes(menu);
         setRecent(days);
       })
-      .catch((err) => active && setError(err.message));
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  // Load what was already logged for the chosen day.
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setStatus(null);
-    api
-      .getSales(date)
-      .then((day) => {
-        if (!active) return;
-        setLogged(day);
-        setValues(Object.fromEntries((day?.lines ?? []).map((line) => [line.menuItemId, String(line.quantity)])));
-      })
       .catch((err) => active && setError(err.message))
       .finally(() => active && setLoading(false));
     return () => {
       active = false;
     };
-  }, [date]);
+  }, []);
+
+  // Load what was already logged for the chosen day. The day list says which
+  // days have sales, so a day with nothing logged is not fetched at all.
+  const loggedDay = recent.some((day) => day.soldOn === date);
+  useEffect(() => {
+    let active = true;
+    if (!loggedDay) {
+      setLogged(null);
+      setValues({});
+      return undefined;
+    }
+    api
+      .getSales(date)
+      .then((day) => {
+        if (!active) return;
+        setLogged(day);
+        setValues(Object.fromEntries(day.lines.map((line) => [line.menuItemId, String(line.quantity)])));
+      })
+      .catch((err) => active && setError(err.message));
+    return () => {
+      active = false;
+    };
+  }, [date, loggedDay]);
 
   const parsed = useMemo(
     () => dishes.map((dish) => ({ dish, quantity: parseCount(values[dish.id] ?? '') })),
@@ -63,6 +68,11 @@ export default function SalesPage() {
   const invalid = parsed.some((row) => Number.isNaN(row.quantity));
   const total = parsed.reduce((sum, row) => sum + (row.quantity || 0), 0);
   const revenue = parsed.reduce((sum, row) => sum + (row.quantity || 0) * row.dish.price, 0);
+
+  function chooseDay(day) {
+    setStatus(null);
+    setDate(day);
+  }
 
   function setValue(id, value) {
     setStatus(null);
@@ -99,7 +109,7 @@ export default function SalesPage() {
           type="date"
           value={date}
           max={localToday()}
-          onChange={(event) => event.target.value && setDate(event.target.value)}
+          onChange={(event) => event.target.value && chooseDay(event.target.value)}
         />
       </label>
       {logged && !status && <p className="notice">Already logged for this day. Saving again replaces it.</p>}
@@ -161,7 +171,7 @@ export default function SalesPage() {
           <ul className="card-list">
             {recent.slice(0, 7).map((day) => (
               <li key={day.soldOn}>
-                <button type="button" className="menu-link dish-link" onClick={() => setDate(day.soldOn)}>
+                <button type="button" className="menu-link dish-link" onClick={() => chooseDay(day.soldOn)}>
                   <strong>{dayLabel(day.soldOn)}</strong>
                   <span className="dish-price">{formatBaht(day.revenue)}</span>
                   <span className="muted dish-meta">{day.dishes} dishes</span>
