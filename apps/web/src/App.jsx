@@ -9,6 +9,7 @@ import IngredientsPage from './pages/IngredientsPage.jsx';
 import MenuPage from './pages/MenuPage.jsx';
 import MorePage from './pages/MorePage.jsx';
 import NewDeliveryPage from './pages/NewDeliveryPage.jsx';
+import SalesPage from './pages/SalesPage.jsx';
 import ShoppingPage from './pages/ShoppingPage.jsx';
 import SuppliersPage from './pages/SuppliersPage.jsx';
 import WastePage from './pages/WastePage.jsx';
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="shopping" element={<ShoppingPage />} />
           <Route path="menu" element={<MenuPage />} />
           <Route path="menu/:id" element={<DishPage />} />
+          <Route path="sales" element={<SalesPage />} />
           <Route path="*" element={<ComingSoonPage title="Not found" message="This page does not exist." />} />
         </Route>
       </Routes>

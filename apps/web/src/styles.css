@@ -1017,3 +1017,18 @@ a.button {
   margin: 0;
   font-size: 0.875rem;
 }
+
+.sales-date {
+  margin: 12px 0;
+}
+
+.sales-date span {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.sales-bar {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}

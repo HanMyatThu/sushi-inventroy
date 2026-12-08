@@ -112,7 +112,7 @@ Goal: link dishes to ingredients, so the app can estimate what should be left.
 - [x] feat(web): food cost and margin for each dish
 - [x] feat(api): log dishes sold at the end of the day
 - [x] feat(api): expected stock after sales, compared with the next count
-- [ ] feat(web): end of day sales entry
+- [x] feat(web): end of day sales entry
 - [ ] feat(web): variance report: expected against counted
 
 ## Day 7: reports

@@ -40,6 +40,12 @@ export const api = {
   updateMenuItem: (id, data) => request(`/menu/${id}`, { method: 'PUT', body: data }),
   deleteMenuItem: (id) => request(`/menu/${id}`, { method: 'DELETE' }),
   setRecipe: (id, lines) => request(`/menu/${id}/recipe`, { method: 'PUT', body: { lines } }),
+  listSales: () => request('/sales'),
+  // 404 means nothing is logged for that day yet.
+  getSales: (date) =>
+    request(`/sales/${date}`).catch((err) => (err.message.startsWith('No sales') ? null : Promise.reject(err))),
+  saveSales: (date, lines) => request(`/sales/${date}`, { method: 'PUT', body: { lines } }),
+  getVariance: (countId) => request(`/counts/${countId}/variance`),
   listSuppliers: () => request('/suppliers'),
   createSupplier: (data) => request('/suppliers', { method: 'POST', body: data }),
   updateSupplier: (id, data) => request(`/suppliers/${id}`, { method: 'PUT', body: data }),
