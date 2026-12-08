@@ -47,3 +47,24 @@ export function validateRecipe(input) {
   if (Object.keys(errors).length) return { value: null, errors };
   return { value: lines, errors };
 }
+
+// Food cost of one portion: each recipe line × that ingredient's average
+// price (satang per unit). `costs` maps ingredient id → satang or null.
+// Lines without a known price are counted in `unpriced`, so a low cost is
+// never mistaken for a complete one.
+export function dishCost(lines, costs) {
+  let cost = 0;
+  let unpriced = 0;
+  for (const line of lines) {
+    const unitCost = costs[line.ingredientId];
+    if (unitCost === null || unitCost === undefined) unpriced += 1;
+    else cost += line.quantity * unitCost;
+  }
+  return { cost: Math.round(cost), unpriced };
+}
+
+// What is left of the menu price after food cost: { amount, percent } where
+// percent is food cost as a share of the price (kitchens aim for ~30%).
+export function dishMargin(price, cost) {
+  return { amount: price - cost, percent: price > 0 ? Math.round((cost / price) * 100) : null };
+}

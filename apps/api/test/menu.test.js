@@ -59,6 +59,8 @@ describe('menu API', () => {
       read.body.recipe.map((l) => [l.name, l.quantity]),
       [['Salmon', 0.025]],
     );
+    const list = await server.request('/api/menu');
+    assert.deepEqual(list.body[0].recipe, [{ ingredientId: salmon.id, quantity: 0.025 }]);
 
     assert.equal((await put([{ ingredientId: 'gone', quantity: 1 }])).status, 400);
     assert.equal((await put([{ ingredientId: salmon.id, quantity: 0 }])).status, 400);

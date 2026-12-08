@@ -1,22 +1,40 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { formatBaht } from '@sushi/shared';
+import { dishCost, dishMargin, formatBaht } from '@sushi/shared';
 import DishForm from '../components/DishForm.jsx';
 import Sheet from '../components/Sheet.jsx';
 import { api } from '../lib/api.js';
 
+// "Food cost ฿21.90 · 24%" under the dish, or a hint when there is no recipe.
+function FoodCost({ dish, costs }) {
+  if (dish.recipe.length === 0) return <span className="muted dish-meta">No recipe yet</span>;
+  const { cost, unpriced } = dishCost(dish.recipe, costs);
+  const { percent } = dishMargin(dish.price, cost);
+  return (
+    <span className="muted dish-meta">
+      Food cost {formatBaht(cost)}
+      {percent !== null && ` · ${percent}%`}
+      {unpriced > 0 && ' · some prices missing'}
+    </span>
+  );
+}
+
 export default function MenuPage() {
   const navigate = useNavigate();
   const [dishes, setDishes] = useState([]);
+  const [costs, setCosts] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [adding, setAdding] = useState(false);
 
   useEffect(() => {
     let active = true;
-    api
-      .listMenu()
-      .then((list) => active && setDishes(list))
+    Promise.all([api.listMenu(), api.getCosts()])
+      .then(([list, costList]) => {
+        if (!active) return;
+        setDishes(list);
+        setCosts(Object.fromEntries(costList.map((c) => [c.ingredientId, c.averageCost])));
+      })
       .catch((err) => active && setError(err.message))
       .finally(() => active && setLoading(false));
     return () => {
@@ -62,6 +80,7 @@ export default function MenuPage() {
               <Link to={`/menu/${dish.id}`} className="menu-link dish-link">
                 <strong>{dish.name}</strong>
                 <span className="dish-price">{formatBaht(dish.price)}</span>
+                <FoodCost dish={dish} costs={costs} />
               </Link>
             </li>
           ))}

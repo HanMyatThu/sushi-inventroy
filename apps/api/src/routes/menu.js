@@ -7,8 +7,10 @@ const duplicateName = { name: 'A dish with this name already exists.' };
 export function menuRouter({ menu, ingredients }) {
   const router = Router();
 
+  // Each dish carries its recipe lines, so the list can show food cost.
   router.get('/', (_req, res) => {
-    res.json(menu.list());
+    const recipes = menu.allRecipes();
+    res.json(menu.list().map((item) => ({ ...item, recipe: recipes.get(item.id) ?? [] })));
   });
 
   router.get('/:id', (req, res) => {

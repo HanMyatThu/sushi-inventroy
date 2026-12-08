@@ -109,7 +109,7 @@ Goal: link dishes to ingredients, so the app can estimate what should be left.
 - [x] feat(api): menu items CRUD (salmon nigiri, california roll...)
 - [x] feat(api): recipe lines: how much of each ingredient a dish uses
 - [x] feat(web): menu screen with recipe editor
-- [ ] feat(web): food cost and margin for each dish
+- [x] feat(web): food cost and margin for each dish
 - [ ] feat(api): log dishes sold at the end of the day
 - [ ] feat(api): expected stock after sales, compared with the next count
 - [ ] feat(web): end of day sales entry

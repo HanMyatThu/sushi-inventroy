@@ -1,9 +1,35 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { formatBaht, getUnit } from '@sushi/shared';
+import { dishCost, dishMargin, formatBaht, getUnit } from '@sushi/shared';
 import DishForm from '../components/DishForm.jsx';
 import Sheet from '../components/Sheet.jsx';
 import { api } from '../lib/api.js';
+
+// Food cost, margin and a note when some ingredients have no price yet.
+function CostSummary({ price, cost, unpriced }) {
+  const margin = dishMargin(price, cost);
+  return (
+    <dl className="dish-cost">
+      <div>
+        <dt>Food cost</dt>
+        <dd>
+          {formatBaht(cost)}
+          {margin.percent !== null && <span className="muted"> · {margin.percent}% of price</span>}
+        </dd>
+      </div>
+      <div>
+        <dt>Margin</dt>
+        <dd className={margin.amount < 0 ? 'waste-cost' : undefined}>{formatBaht(margin.amount)}</dd>
+      </div>
+      {unpriced > 0 && (
+        <p className="muted dish-cost-note">
+          {unpriced === 1 ? '1 ingredient has' : `${unpriced} ingredients have`} no price yet, so the real cost is
+          higher. Prices come from deliveries.
+        </p>
+      )}
+    </dl>
+  );
+}
 
 const toRows = (recipe) => recipe.map((line) => ({ ingredientId: line.ingredientId, quantity: String(line.quantity) }));
 
@@ -14,6 +40,7 @@ export default function DishPage() {
   const navigate = useNavigate();
   const [dish, setDish] = useState(null);
   const [ingredients, setIngredients] = useState([]);
+  const [costs, setCosts] = useState({});
   const [rows, setRows] = useState([]);
   const [saved, setSaved] = useState([]);
   const [error, setError] = useState(null);
@@ -24,9 +51,10 @@ export default function DishPage() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([api.getMenuItem(id), api.listIngredients()])
-      .then(([item, items]) => {
+    Promise.all([api.getMenuItem(id), api.listIngredients(), api.getCosts()])
+      .then(([item, items, costList]) => {
         if (!active) return;
+        setCosts(Object.fromEntries(costList.map((c) => [c.ingredientId, c.averageCost])));
         setDish(item);
         setIngredients(items);
         setRows(toRows(item.recipe));
@@ -42,6 +70,11 @@ export default function DishPage() {
   const unused = ingredients.filter((item) => !rows.some((row) => row.ingredientId === item.id));
   const dirty = JSON.stringify(rows) !== JSON.stringify(saved);
   const close = useCallback(() => setEditing(false), []);
+  // Follows the rows as they are typed, so the cost updates before saving.
+  const cost = dishCost(
+    rows.map((row) => ({ ingredientId: row.ingredientId, quantity: Number(row.quantity) || 0 })),
+    costs,
+  );
 
   function update(ingredientId, quantity) {
     setStatus(null);
@@ -110,6 +143,8 @@ export default function DishPage() {
               Edit
             </button>
           </div>
+
+          {rows.length > 0 && <CostSummary price={dish.price} {...cost} />}
 
           <h2 className="group-head">Recipe, per portion</h2>
           {rows.length === 0 ? (
