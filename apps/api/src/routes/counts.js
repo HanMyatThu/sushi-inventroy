@@ -3,7 +3,7 @@ import { STORAGE_AREAS, validateCount } from '@sushi/shared';
 
 const areaIds = STORAGE_AREAS.map((area) => area.id);
 
-export function countsRouter({ counts, ingredients }) {
+export function countsRouter({ counts, ingredients, variance }) {
   const router = Router();
 
   // Newest first. ?limit= caps the list (1 to 200, default 50).
@@ -17,6 +17,13 @@ export function countsRouter({ counts, ingredients }) {
     const count = counts.get(req.params.id);
     if (!count) return res.status(404).json({ error: 'Count not found' });
     return res.json(count);
+  });
+
+  // Expected against counted for every line of this count.
+  router.get('/:id/variance', (req, res) => {
+    const report = variance.forCount(req.params.id);
+    if (!report) return res.status(404).json({ error: 'Count not found' });
+    return res.json(report);
   });
 
   router.post('/', (req, res) => {

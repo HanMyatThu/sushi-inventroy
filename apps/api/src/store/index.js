@@ -8,6 +8,7 @@ import { createSqliteMenuStore } from './sqliteMenu.js';
 import { createSqliteSalesStore } from './sqliteSales.js';
 import { createSqliteStockStore } from './sqliteStock.js';
 import { createSqliteSupplierStore } from './sqliteSuppliers.js';
+import { createSqliteVarianceStore } from './sqliteVariance.js';
 import { createSqliteWasteStore } from './sqliteWaste.js';
 
 // Every store lives in one SQLite database, so counts and deliveries can point
@@ -30,6 +31,7 @@ export function createStores(config = { store: 'memory' }) {
       waste: createSqliteWasteStore(db, costs),
       menu,
       sales: createSqliteSalesStore(db, menu),
+      variance: createSqliteVarianceStore(db, costs),
     },
     db,
   };
