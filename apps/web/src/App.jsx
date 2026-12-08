@@ -12,6 +12,7 @@ import NewDeliveryPage from './pages/NewDeliveryPage.jsx';
 import SalesPage from './pages/SalesPage.jsx';
 import ShoppingPage from './pages/ShoppingPage.jsx';
 import SuppliersPage from './pages/SuppliersPage.jsx';
+import VariancePage from './pages/VariancePage.jsx';
 import WastePage from './pages/WastePage.jsx';
 
 // HashRouter, because the desktop app loads index.html from a file where
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="menu" element={<MenuPage />} />
           <Route path="menu/:id" element={<DishPage />} />
           <Route path="sales" element={<SalesPage />} />
+          <Route path="variance" element={<VariancePage />} />
           <Route path="*" element={<ComingSoonPage title="Not found" message="This page does not exist." />} />
         </Route>
       </Routes>

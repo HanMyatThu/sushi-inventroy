@@ -1032,3 +1032,48 @@ a.button {
   align-items: center;
   gap: 12px;
 }
+
+.field-label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.variance-total {
+  margin: 16px 0 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.variance-gap {
+  border-color: var(--warn);
+}
+
+.variance-line {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+}
+
+.variance-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.variance-ok {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.variance-off {
+  color: var(--warn);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.variance-first {
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
