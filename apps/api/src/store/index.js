@@ -5,6 +5,7 @@ import { createSqliteDeliveryStore } from './sqliteDeliveries.js';
 import { createSqliteExpiryStore } from './sqliteExpiry.js';
 import { createSqliteIngredientStore } from './sqliteIngredients.js';
 import { createSqliteMenuStore } from './sqliteMenu.js';
+import { createSqliteSalesStore } from './sqliteSales.js';
 import { createSqliteStockStore } from './sqliteStock.js';
 import { createSqliteSupplierStore } from './sqliteSuppliers.js';
 import { createSqliteWasteStore } from './sqliteWaste.js';
@@ -16,6 +17,7 @@ export function createStores(config = { store: 'memory' }) {
   const db = setupDatabase(config.store === 'memory' ? ':memory:' : config.databasePath);
   const stock = createSqliteStockStore(db);
   const costs = createSqliteCostStore(db);
+  const menu = createSqliteMenuStore(db);
   return {
     stores: {
       ingredients: createSqliteIngredientStore(db),
@@ -26,7 +28,8 @@ export function createStores(config = { store: 'memory' }) {
       suppliers: createSqliteSupplierStore(db),
       deliveries: createSqliteDeliveryStore(db),
       waste: createSqliteWasteStore(db, costs),
-      menu: createSqliteMenuStore(db),
+      menu,
+      sales: createSqliteSalesStore(db, menu),
     },
     db,
   };

@@ -161,4 +161,32 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '013-sales',
+    up(db) {
+      // A day's sales replace the previous entry for that day. The ingredients
+      // they used are worked out from the recipes at the time and stored, so
+      // changing a recipe later does not rewrite past days.
+      db.exec(`
+        CREATE TABLE sales_days (
+          sold_on TEXT PRIMARY KEY,
+          recorded_at TEXT NOT NULL
+        );
+        CREATE TABLE sales_lines (
+          sold_on TEXT NOT NULL REFERENCES sales_days (sold_on) ON DELETE CASCADE,
+          menu_item_id TEXT NOT NULL,
+          name TEXT NOT NULL,
+          quantity INTEGER NOT NULL,
+          price INTEGER NOT NULL,
+          PRIMARY KEY (sold_on, menu_item_id)
+        );
+        CREATE TABLE sales_usage (
+          sold_on TEXT NOT NULL REFERENCES sales_days (sold_on) ON DELETE CASCADE,
+          ingredient_id TEXT NOT NULL REFERENCES ingredients (id) ON DELETE CASCADE,
+          quantity REAL NOT NULL,
+          PRIMARY KEY (sold_on, ingredient_id)
+        );
+      `);
+    },
+  },
 ];

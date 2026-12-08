@@ -6,6 +6,7 @@ import { deliveriesRouter } from './routes/deliveries.js';
 import { expiryRouter } from './routes/expiry.js';
 import { ingredientsRouter } from './routes/ingredients.js';
 import { menuRouter } from './routes/menu.js';
+import { salesRouter } from './routes/sales.js';
 import { shoppingRouter } from './routes/shopping.js';
 import { stockRouter } from './routes/stock.js';
 import { suppliersRouter } from './routes/suppliers.js';
@@ -14,7 +15,7 @@ import { createStores } from './store/index.js';
 
 // Pass the stores from createStores(); without them the app uses a fresh in-memory database.
 export function createApp(stores = createStores().stores) {
-  const { ingredients, counts, stock, expiry, costs, suppliers, deliveries, waste, menu } = stores;
+  const { ingredients, counts, stock, expiry, costs, suppliers, deliveries, waste, menu, sales } = stores;
   const app = express();
   // The desktop app loads the UI from a file, so the API has to accept other origins.
   app.use(cors());
@@ -34,6 +35,7 @@ export function createApp(stores = createStores().stores) {
   app.use('/api/deliveries', deliveriesRouter({ deliveries, ingredients, suppliers }));
   app.use('/api/waste', wasteRouter({ waste, ingredients }));
   app.use('/api/menu', menuRouter({ menu, ingredients }));
+  app.use('/api/sales', salesRouter({ sales, menu }));
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Not found' });
