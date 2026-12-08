@@ -107,7 +107,7 @@ Goal: the owner knows what the stock and the waste are worth.
 Goal: link dishes to ingredients, so the app can estimate what should be left.
 
 - [x] feat(api): menu items CRUD (salmon nigiri, california roll...)
-- [ ] feat(api): recipe lines: how much of each ingredient a dish uses
+- [x] feat(api): recipe lines: how much of each ingredient a dish uses
 - [ ] feat(web): menu screen with recipe editor
 - [ ] feat(web): food cost and margin for each dish
 - [ ] feat(api): log dishes sold at the end of the day

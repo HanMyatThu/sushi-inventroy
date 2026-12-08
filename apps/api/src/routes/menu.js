@@ -1,10 +1,10 @@
 import { Router } from 'express';
-import { validateMenuItem } from '@sushi/shared';
+import { validateMenuItem, validateRecipe } from '@sushi/shared';
 
 const invalid = (res, fields, status = 400) => res.status(status).json({ error: 'Invalid menu item', fields });
 const duplicateName = { name: 'A dish with this name already exists.' };
 
-export function menuRouter({ menu }) {
+export function menuRouter({ menu, ingredients }) {
   const router = Router();
 
   router.get('/', (_req, res) => {
@@ -14,7 +14,20 @@ export function menuRouter({ menu }) {
   router.get('/:id', (req, res) => {
     const item = menu.get(req.params.id);
     if (!item) return res.status(404).json({ error: 'Menu item not found' });
-    return res.json(item);
+    return res.json({ ...item, recipe: menu.recipe(item.id) });
+  });
+
+  // Replaces the whole recipe of a dish.
+  router.put('/:id/recipe', (req, res) => {
+    if (!menu.get(req.params.id)) return res.status(404).json({ error: 'Menu item not found' });
+    const { value, errors } = validateRecipe(req.body?.lines);
+    if (!value) return res.status(400).json({ error: 'Invalid recipe', fields: errors });
+    const unknown = value.filter((line) => !ingredients.get(line.ingredientId));
+    if (unknown.length) {
+      const fields = Object.fromEntries(unknown.map((l) => [l.ingredientId, 'This ingredient no longer exists.']));
+      return res.status(400).json({ error: 'Invalid recipe', fields });
+    }
+    return res.json(menu.setRecipe(req.params.id, value));
   });
 
   router.post('/', (req, res) => {

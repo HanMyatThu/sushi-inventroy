@@ -148,4 +148,17 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '012-recipes',
+    up(db) {
+      db.exec(`
+        CREATE TABLE recipe_lines (
+          menu_item_id TEXT NOT NULL REFERENCES menu_items (id) ON DELETE CASCADE,
+          ingredient_id TEXT NOT NULL REFERENCES ingredients (id) ON DELETE CASCADE,
+          quantity REAL NOT NULL,
+          PRIMARY KEY (menu_item_id, ingredient_id)
+        );
+      `);
+    },
+  },
 ];
