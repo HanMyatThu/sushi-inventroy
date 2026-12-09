@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatBaht, getWasteReason } from '@sushi/shared';
 import BarList from '../components/BarList.jsx';
+import CsvButton from '../components/CsvButton.jsx';
 import { api } from '../lib/api.js';
+import { bahtCell } from '../lib/csv.js';
 import { formatQuantity } from '../lib/format.js';
 import { PERIODS, periodRange, rangeLabel } from '../lib/periods.js';
 
@@ -24,6 +26,15 @@ function WasteCharts({ waste }) {
         }))}
         format={priced ? formatBaht : entries}
         empty="Nothing thrown away in this period."
+        csv={{
+          name: 'waste-by-reason',
+          rows: waste.byReason,
+          columns: [
+            { label: 'Reason', value: (r) => getWasteReason(r.reason)?.label ?? r.reason },
+            { label: 'Entries', value: (r) => r.entries },
+            { label: 'Cost (THB)', value: (r) => bahtCell(r.cost) },
+          ],
+        }}
       />
       <BarList
         title="Waste by ingredient"
@@ -36,6 +47,16 @@ function WasteCharts({ waste }) {
         }))}
         format={formatBaht}
         empty="Nothing thrown away in this period."
+        csv={{
+          name: 'waste-by-ingredient',
+          rows: waste.byIngredient,
+          columns: [
+            { label: 'Ingredient', value: (i) => i.name },
+            { label: 'Quantity', value: (i) => i.quantity },
+            { label: 'Unit', value: (i) => i.unit },
+            { label: 'Cost (THB)', value: (i) => bahtCell(i.cost) },
+          ],
+        }}
       />
     </>
   );
@@ -47,7 +68,19 @@ function UsageTable({ usage }) {
   const rows = all ? usage : usage.slice(0, 10);
   return (
     <section className="report-card" aria-label="Most used ingredients">
-      <h2 className="report-title">Most used ingredients</h2>
+      <div className="report-head">
+        <h2 className="report-title">Most used ingredients</h2>
+        <CsvButton
+          name="ingredient-usage"
+          rows={usage}
+          columns={[
+            { label: 'Ingredient', value: (r) => r.name },
+            { label: 'Used by sales', value: (r) => r.sold },
+            { label: 'Wasted', value: (r) => r.wasted },
+            { label: 'Unit', value: (r) => r.unit },
+          ]}
+        />
+      </div>
       {usage.length === 0 ? (
         <p className="muted">Log end of day sales to see what gets used.</p>
       ) : (
@@ -157,6 +190,14 @@ export default function ReportsPage() {
             }))}
             format={formatBaht}
             empty="No priced deliveries in this period."
+            csv={{
+              name: 'spending-by-supplier',
+              rows: report.spending.bySupplier,
+              columns: [
+                { label: 'Supplier', value: (r) => r.name },
+                { label: 'Spent (THB)', value: (r) => bahtCell(r.total) },
+              ],
+            }}
           />
           <WasteCharts waste={report.waste} />
           <UsageTable usage={report.usage} />

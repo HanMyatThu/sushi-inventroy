@@ -1199,3 +1199,26 @@ a.button {
 .report-table th + th {
   padding-left: 12px;
 }
+
+.page-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.report-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.report-head .report-title {
+  margin: 0;
+}
+
+.csv-button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.875rem;
+}

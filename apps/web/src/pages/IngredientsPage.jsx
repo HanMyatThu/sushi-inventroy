@@ -1,12 +1,23 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { formatBaht } from '@sushi/shared';
+import { formatBaht, getCategory } from '@sushi/shared';
+import CsvButton from '../components/CsvButton.jsx';
 import IngredientForm from '../components/IngredientForm.jsx';
 import IngredientList from '../components/IngredientList.jsx';
 import Sheet from '../components/Sheet.jsx';
 import TodaySummary from '../components/TodaySummary.jsx';
 import { api } from '../lib/api.js';
+import { bahtCell } from '../lib/csv.js';
 import { searchIngredients } from '../lib/searchIngredients.js';
 import { stockValue } from '../lib/stockValue.js';
+
+const ingredientColumns = (stock, values) => [
+  { label: 'Ingredient', value: (i) => i.name },
+  { label: 'Category', value: (i) => getCategory(i.category)?.label ?? i.category },
+  { label: 'Unit', value: (i) => i.unit },
+  { label: 'In stock', value: (i) => stock[i.id]?.quantity ?? '' },
+  { label: 'Minimum', value: (i) => i.minLevel ?? '' },
+  { label: 'Stock value (THB)', value: (i) => bahtCell(values[i.id]) },
+];
 
 export default function IngredientsPage() {
   const [ingredients, setIngredients] = useState([]);
@@ -66,9 +77,12 @@ export default function IngredientsPage() {
     <>
       <div className="page-head">
         <h1 className="page-title">Ingredients</h1>
-        <button type="button" className="button button-primary" onClick={() => setAdding(true)}>
-          + Add
-        </button>
+        <div className="page-actions">
+          <CsvButton name="ingredients" rows={visible} columns={ingredientColumns(stock, value.byId)} />
+          <button type="button" className="button button-primary" onClick={() => setAdding(true)}>
+            + Add
+          </button>
+        </div>
       </div>
       <TodaySummary />
       {error && (

@@ -1,8 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import CsvButton from '../components/CsvButton.jsx';
 import { api } from '../lib/api.js';
 import { formatQuantity } from '../lib/format.js';
 import { orderText } from '../lib/orderText.js';
+
+const SHOPPING_COLUMNS = [
+  { label: 'Supplier', value: (r) => r.supplier ?? 'No supplier' },
+  { label: 'Ingredient', value: (r) => r.name },
+  { label: 'In stock', value: (r) => r.quantity },
+  { label: 'Minimum', value: (r) => r.minLevel },
+  { label: 'Order', value: (r) => r.suggested },
+  { label: 'Unit', value: (r) => r.unit },
+];
 
 export default function ShoppingPage() {
   const [groups, setGroups] = useState([]);
@@ -39,7 +49,14 @@ export default function ShoppingPage() {
       <Link to="/more" className="back-link">
         ‹ More
       </Link>
-      <h1 className="page-title">Shopping list</h1>
+      <div className="page-head">
+        <h1 className="page-title">Shopping list</h1>
+        <CsvButton
+          name="shopping-list"
+          rows={groups.flatMap((group) => group.items.map((item) => ({ ...item, supplier: group.supplierName })))}
+          columns={SHOPPING_COLUMNS}
+        />
+      </div>
       <p className="muted page-lead">Everything below its minimum, with enough to get back to twice the minimum.</p>
       {error && (
         <p className="alert" role="alert">

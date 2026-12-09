@@ -1,13 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import { WASTE_REASONS, formatBaht, getUnit, getWasteReason } from '@sushi/shared';
+import CsvButton from '../components/CsvButton.jsx';
 import Stepper from '../components/Stepper.jsx';
 import { api } from '../lib/api.js';
+import { bahtCell } from '../lib/csv.js';
 import { formatQuantity } from '../lib/format.js';
 import { groupByDay } from '../lib/groupByDay.js';
 import { searchIngredients } from '../lib/searchIngredients.js';
 import { parseQuantity, stepQuantity } from '../lib/stepQuantity.js';
 
 const time = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+const WASTE_COLUMNS = [
+  { label: 'When', value: (e) => new Date(e.wastedAt).toLocaleString('en-GB') },
+  { label: 'Ingredient', value: (e) => e.name },
+  { label: 'Quantity', value: (e) => e.quantity },
+  { label: 'Unit', value: (e) => e.unit },
+  { label: 'Reason', value: (e) => getWasteReason(e.reason)?.label ?? e.reason },
+  { label: 'Note', value: (e) => e.note },
+  { label: 'Cost (THB)', value: (e) => bahtCell(e.cost) },
+];
 
 // Log what was thrown away: pick the ingredient, how much, and why.
 export default function WastePage() {
@@ -76,7 +88,10 @@ export default function WastePage() {
 
   return (
     <>
-      <h1 className="page-title">Waste</h1>
+      <div className="page-head">
+        <h1 className="page-title">Waste</h1>
+        <CsvButton name="waste" rows={entries} columns={WASTE_COLUMNS} />
+      </div>
       {error && (
         <p className="alert" role="alert">
           {error}
