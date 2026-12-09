@@ -7,6 +7,7 @@ export * from './expiry.js';
 export * from './ingredients.js';
 export * from './menu.js';
 export * from './money.js';
+export * from './reports.js';
 export * from './sales.js';
 export * from './shopping.js';
 export * from './stock.js';
