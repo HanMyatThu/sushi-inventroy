@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatBaht } from '@sushi/shared';
+import BarList from '../components/BarList.jsx';
 import { api } from '../lib/api.js';
 import { PERIODS, periodRange, rangeLabel } from '../lib/periods.js';
 
@@ -52,24 +53,36 @@ export default function ReportsPage() {
       {!report ? (
         !error && <p className="muted">Loading report…</p>
       ) : (
-        <div className="report-stats">
-          <div className="report-stat">
-            <span>Spent on deliveries</span>
-            <strong>{formatBaht(report.spending.total)}</strong>
-            {report.spending.unpriced > 0 && (
+        <>
+          <div className="report-stats">
+            <div className="report-stat">
+              <span>Spent on deliveries</span>
+              <strong>{formatBaht(report.spending.total)}</strong>
+              {report.spending.unpriced > 0 && (
+                <small className="muted">
+                  {report.spending.unpriced} {report.spending.unpriced === 1 ? 'line' : 'lines'} without a price
+                </small>
+              )}
+            </div>
+            <div className="report-stat">
+              <span>Thrown away</span>
+              <strong>{formatBaht(report.waste.total)}</strong>
               <small className="muted">
-                {report.spending.unpriced} {report.spending.unpriced === 1 ? 'line' : 'lines'} without a price
+                {report.waste.entries} {report.waste.entries === 1 ? 'entry' : 'entries'}
               </small>
-            )}
+            </div>
           </div>
-          <div className="report-stat">
-            <span>Thrown away</span>
-            <strong>{formatBaht(report.waste.total)}</strong>
-            <small className="muted">
-              {report.waste.entries} {report.waste.entries === 1 ? 'entry' : 'entries'}
-            </small>
-          </div>
-        </div>
+          <BarList
+            title="Spending by supplier"
+            items={report.spending.bySupplier.map((s) => ({
+              key: s.supplierId ?? 'none',
+              label: s.name,
+              value: s.total,
+            }))}
+            format={formatBaht}
+            empty="No priced deliveries in this period."
+          />
+        </>
       )}
     </>
   );
