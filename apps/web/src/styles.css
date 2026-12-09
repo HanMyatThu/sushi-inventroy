@@ -1167,3 +1167,35 @@ a.button {
   border-radius: 4px;
   background: var(--chart);
 }
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-table th,
+.report-table td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.report-table th:first-child {
+  padding-right: 12px;
+  text-align: left;
+  white-space: normal;
+  font-weight: 600;
+}
+
+.report-table thead th {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.report-table td + td,
+.report-table th + th {
+  padding-left: 12px;
+}

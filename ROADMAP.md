@@ -123,7 +123,7 @@ Goal: a few clear charts the owner can read in a minute.
 - [x] feat(web): reports screen with a period picker
 - [x] feat(web): spending by supplier chart
 - [x] feat(web): waste by reason and by ingredient chart
-- [ ] feat(web): most used ingredients table
+- [x] feat(web): most used ingredients table
 - [ ] feat(web): export any list or report as CSV
 - [ ] feat(web): printable stock count sheet
 

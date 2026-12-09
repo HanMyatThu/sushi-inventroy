@@ -32,11 +32,52 @@ function WasteCharts({ waste }) {
           label: i.name,
           value: priced ? i.cost : i.quantity,
           note: priced ? formatQuantity(i.quantity, i.unit) : undefined,
+          display: priced ? undefined : formatQuantity(i.quantity, i.unit),
         }))}
-        format={priced ? formatBaht : (value) => String(value)}
+        format={formatBaht}
         empty="Nothing thrown away in this period."
       />
     </>
+  );
+}
+
+// Units differ (kg of rice, pieces of nori), so this is a table, not a chart.
+function UsageTable({ usage }) {
+  const [all, setAll] = useState(false);
+  const rows = all ? usage : usage.slice(0, 10);
+  return (
+    <section className="report-card" aria-label="Most used ingredients">
+      <h2 className="report-title">Most used ingredients</h2>
+      {usage.length === 0 ? (
+        <p className="muted">Log end of day sales to see what gets used.</p>
+      ) : (
+        <>
+          <table className="report-table">
+            <thead>
+              <tr>
+                <th scope="col">Ingredient</th>
+                <th scope="col">Sold</th>
+                <th scope="col">Wasted</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.ingredientId}>
+                  <th scope="row">{row.name}</th>
+                  <td>{row.sold ? formatQuantity(row.sold, row.unit) : '–'}</td>
+                  <td>{row.wasted ? formatQuantity(row.wasted, row.unit) : '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {usage.length > 10 && (
+            <button type="button" className="link-button" onClick={() => setAll(!all)}>
+              {all ? 'Show top 10' : `Show all ${usage.length}`}
+            </button>
+          )}
+        </>
+      )}
+    </section>
   );
 }
 
@@ -118,6 +159,7 @@ export default function ReportsPage() {
             empty="No priced deliveries in this period."
           />
           <WasteCharts waste={report.waste} />
+          <UsageTable usage={report.usage} />
         </>
       )}
     </>
