@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { STORAGE_AREAS, compareByCategory, getUnit } from '@sushi/shared';
+import { Link } from 'react-router-dom';
 import Sheet from '../components/Sheet.jsx';
 import Stepper from '../components/Stepper.jsx';
 import { api } from '../lib/api.js';
@@ -90,7 +91,12 @@ export default function CountPage() {
 
   return (
     <>
-      <h1 className="page-title">Count</h1>
+      <div className="page-head">
+        <h1 className="page-title">Count</h1>
+        <Link to="/count/sheet" className="button button-ghost csv-button">
+          Print sheet
+        </Link>
+      </div>
       {error && (
         <p className="alert" role="alert">
           {error}

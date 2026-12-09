@@ -1,6 +1,7 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import ComingSoonPage from './pages/ComingSoonPage.jsx';
+import CountSheetPage from './pages/CountSheetPage.jsx';
 import CountPage from './pages/CountPage.jsx';
 import DeliveriesPage from './pages/DeliveriesPage.jsx';
 import DishPage from './pages/DishPage.jsx';
@@ -25,6 +26,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<IngredientsPage />} />
           <Route path="count" element={<CountPage />} />
+          <Route path="count/sheet" element={<CountSheetPage />} />
           <Route path="deliveries" element={<DeliveriesPage />} />
           <Route path="deliveries/new" element={<NewDeliveryPage />} />
           <Route path="waste" element={<WastePage />} />
