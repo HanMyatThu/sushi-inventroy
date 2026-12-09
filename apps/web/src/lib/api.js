@@ -46,6 +46,7 @@ export const api = {
     request(`/sales/${date}`).catch((err) => (err.message.startsWith('No sales') ? null : Promise.reject(err))),
   saveSales: (date, lines) => request(`/sales/${date}`, { method: 'PUT', body: { lines } }),
   getVariance: (countId) => request(`/counts/${countId}/variance`),
+  getReport: ({ from, to }) => request(`/reports?from=${from}&to=${to}&offset=${new Date().getTimezoneOffset()}`),
   listSuppliers: () => request('/suppliers'),
   createSupplier: (data) => request('/suppliers', { method: 'POST', body: data }),
   updateSupplier: (id, data) => request(`/suppliers/${id}`, { method: 'PUT', body: data }),

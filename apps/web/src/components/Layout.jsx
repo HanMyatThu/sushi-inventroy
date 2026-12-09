@@ -11,7 +11,7 @@ export const TABS = [
     to: '/more',
     label: 'More',
     icon: 'more',
-    also: ['/suppliers', '/expiring', '/shopping', '/menu', '/sales', '/variance'],
+    also: ['/suppliers', '/expiring', '/shopping', '/menu', '/sales', '/variance', '/reports'],
   },
 ];
 

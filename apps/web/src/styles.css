@@ -1077,3 +1077,36 @@ a.button {
   margin-top: 12px;
   font-size: 0.875rem;
 }
+
+.report-range {
+  margin: 0 0 12px;
+}
+
+.report-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.report-stat {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.report-stat span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.report-stat strong {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-stat small {
+  font-size: 0.8125rem;
+}
