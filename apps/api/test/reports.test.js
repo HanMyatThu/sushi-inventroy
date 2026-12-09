@@ -66,13 +66,14 @@ describe('reports API', () => {
     );
   });
 
-  test('ranks ingredients by what went out', async () => {
+  test('ranks ingredients by the value of what went out', async () => {
     const { body } = await report(day(-1), day(1));
+    // Salmon: 0.5 kg at ฿650 = ฿325; rice: 2 kg at ฿60 = ฿120.
     assert.deepEqual(
-      body.usage.map((u) => [u.name, u.sold, u.wasted, u.total]),
+      body.usage.map((u) => [u.name, u.sold, u.wasted, u.value]),
       [
-        ['Sushi rice', 2, 0, 2],
-        ['Salmon', 0, 0.5, 0.5],
+        ['Salmon', 0, 0.5, 32500],
+        ['Sushi rice', 2, 0, 12000],
       ],
     );
   });

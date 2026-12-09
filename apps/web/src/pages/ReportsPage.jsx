@@ -23,6 +23,7 @@ function WasteCharts({ waste }) {
           label: getWasteReason(r.reason)?.label ?? r.reason,
           value: priced ? r.cost : r.entries,
           note: priced ? entries(r.entries) : undefined,
+          display: priced && r.cost === 0 ? 'no price' : undefined,
         }))}
         format={priced ? formatBaht : entries}
         empty="Nothing thrown away in this period."
@@ -43,7 +44,7 @@ function WasteCharts({ waste }) {
           label: i.name,
           value: priced ? i.cost : i.quantity,
           note: priced ? formatQuantity(i.quantity, i.unit) : undefined,
-          display: priced ? undefined : formatQuantity(i.quantity, i.unit),
+          display: !priced ? formatQuantity(i.quantity, i.unit) : i.cost === 0 ? 'no price' : undefined,
         }))}
         format={formatBaht}
         empty="Nothing thrown away in this period."
@@ -78,6 +79,7 @@ function UsageTable({ usage }) {
             { label: 'Used by sales', value: (r) => r.sold },
             { label: 'Wasted', value: (r) => r.wasted },
             { label: 'Unit', value: (r) => r.unit },
+            { label: 'Value (THB)', value: (r) => bahtCell(r.value) },
           ]}
         />
       </div>
@@ -91,6 +93,7 @@ function UsageTable({ usage }) {
                 <th scope="col">Ingredient</th>
                 <th scope="col">Sold</th>
                 <th scope="col">Wasted</th>
+                <th scope="col">Value</th>
               </tr>
             </thead>
             <tbody>
@@ -99,6 +102,7 @@ function UsageTable({ usage }) {
                   <th scope="row">{row.name}</th>
                   <td>{row.sold ? formatQuantity(row.sold, row.unit) : '–'}</td>
                   <td>{row.wasted ? formatQuantity(row.wasted, row.unit) : '–'}</td>
+                  <td>{row.value === null ? '–' : formatBaht(row.value)}</td>
                 </tr>
               ))}
             </tbody>

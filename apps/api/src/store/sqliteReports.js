@@ -12,7 +12,7 @@ const sortedWeeks = (map) => [...map.values()].sort((a, b) => a.week.localeCompa
 
 // Spending, waste and usage for a period. `range` comes from reportRange():
 // deliveries and waste are filtered by UTC instant, sales by local day.
-export function createSqliteReportStore(db) {
+export function createSqliteReportStore(db, costs) {
   const deliveryLines = db.prepare(`
     SELECT d.delivered_at, d.supplier_id, s.name AS supplier, dl.ingredient_id, i.name, i.unit,
       dl.quantity, dl.unit_cost
@@ -109,9 +109,16 @@ export function createSqliteReportStore(db) {
       delete entry.cost;
       items.set(item.ingredientId, entry);
     }
+    // Units differ (kg, pieces), so rank by what the stock that went out was
+    // worth at average cost; ingredients without a price go last.
+    const prices = new Map(costs.current().map((row) => [row.ingredientId, row.averageCost]));
     return [...items.values()]
-      .map((item) => ({ ...item, total: roundQuantity(item.sold + item.wasted) }))
-      .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+      .map((item) => {
+        const total = roundQuantity(item.sold + item.wasted);
+        const price = prices.get(item.ingredientId);
+        return { ...item, total, value: price === undefined || price === null ? null : lineCost(total, price) };
+      })
+      .sort((a, b) => (b.value ?? -1) - (a.value ?? -1) || a.name.localeCompare(b.name));
   }
 
   return {

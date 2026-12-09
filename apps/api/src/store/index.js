@@ -33,7 +33,7 @@ export function createStores(config = { store: 'memory' }) {
       menu,
       sales: createSqliteSalesStore(db, menu),
       variance: createSqliteVarianceStore(db, costs),
-      reports: createSqliteReportStore(db),
+      reports: createSqliteReportStore(db, costs),
     },
     db,
   };
