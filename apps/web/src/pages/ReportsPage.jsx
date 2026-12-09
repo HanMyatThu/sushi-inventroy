@@ -1,9 +1,44 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { formatBaht } from '@sushi/shared';
+import { formatBaht, getWasteReason } from '@sushi/shared';
 import BarList from '../components/BarList.jsx';
 import { api } from '../lib/api.js';
+import { formatQuantity } from '../lib/format.js';
 import { PERIODS, periodRange, rangeLabel } from '../lib/periods.js';
+
+const entries = (n) => `${n} ${n === 1 ? 'entry' : 'entries'}`;
+
+// Waste charts in baht when prices are known; before any delivery has a
+// price, by how often (reasons) and how much (ingredients) instead.
+function WasteCharts({ waste }) {
+  const priced = waste.total > 0;
+  return (
+    <>
+      <BarList
+        title="Waste by reason"
+        items={waste.byReason.map((r) => ({
+          key: r.reason,
+          label: getWasteReason(r.reason)?.label ?? r.reason,
+          value: priced ? r.cost : r.entries,
+          note: priced ? entries(r.entries) : undefined,
+        }))}
+        format={priced ? formatBaht : entries}
+        empty="Nothing thrown away in this period."
+      />
+      <BarList
+        title="Waste by ingredient"
+        items={waste.byIngredient.slice(0, 8).map((i) => ({
+          key: i.ingredientId,
+          label: i.name,
+          value: priced ? i.cost : i.quantity,
+          note: priced ? formatQuantity(i.quantity, i.unit) : undefined,
+        }))}
+        format={priced ? formatBaht : (value) => String(value)}
+        empty="Nothing thrown away in this period."
+      />
+    </>
+  );
+}
 
 // A few numbers the owner can read in a minute, for a chosen period.
 export default function ReportsPage() {
@@ -82,6 +117,7 @@ export default function ReportsPage() {
             format={formatBaht}
             empty="No priced deliveries in this period."
           />
+          <WasteCharts waste={report.waste} />
         </>
       )}
     </>
