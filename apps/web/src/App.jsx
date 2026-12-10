@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
+import { AuthProvider, useAuth } from './lib/auth.jsx';
 import ComingSoonPage from './pages/ComingSoonPage.jsx';
 import CountSheetPage from './pages/CountSheetPage.jsx';
 import CountPage from './pages/CountPage.jsx';
@@ -12,6 +13,7 @@ import MorePage from './pages/MorePage.jsx';
 import NewDeliveryPage from './pages/NewDeliveryPage.jsx';
 import ReportsPage from './pages/ReportsPage.jsx';
 import SalesPage from './pages/SalesPage.jsx';
+import SignInPage from './pages/SignInPage.jsx';
 import ShoppingPage from './pages/ShoppingPage.jsx';
 import SuppliersPage from './pages/SuppliersPage.jsx';
 import VariancePage from './pages/VariancePage.jsx';
@@ -20,6 +22,18 @@ import WastePage from './pages/WastePage.jsx';
 // HashRouter, because the desktop app loads index.html from a file where
 // normal paths would not resolve.
 export default function App() {
+  return (
+    <AuthProvider>
+      <Gate />
+    </AuthProvider>
+  );
+}
+
+// Nothing but the sign-in screen until someone is signed in.
+function Gate() {
+  const { status } = useAuth();
+  if (status === 'loading') return null;
+  if (status !== 'ready') return <SignInPage />;
   return (
     <HashRouter>
       <Routes>

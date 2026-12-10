@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useAuth } from '../lib/auth.jsx';
 import TabIcon from './TabIcon.jsx';
 
 export const TABS = [
@@ -19,6 +20,7 @@ export const TABS = [
 // thumb) and move under the header on wider screens.
 export default function Layout() {
   const { pathname } = useLocation();
+  const { staff, signOut } = useAuth();
   return (
     <div className="app">
       <header className="app-header">
@@ -26,6 +28,11 @@ export default function Layout() {
           🍣
         </span>
         <span className="app-title">Sushi Inventory</span>
+        {staff && (
+          <button type="button" className="app-user" onClick={signOut} title="Sign out">
+            {staff.name} · Sign out
+          </button>
+        )}
       </header>
       <nav className="tab-bar" aria-label="Main">
         {TABS.map((tab) => (
