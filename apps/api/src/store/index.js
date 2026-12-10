@@ -7,6 +7,7 @@ import { createSqliteIngredientStore } from './sqliteIngredients.js';
 import { createSqliteMenuStore } from './sqliteMenu.js';
 import { createSqliteReportStore } from './sqliteReports.js';
 import { createSqliteSalesStore } from './sqliteSales.js';
+import { createSqliteSessionStore } from './sqliteSessions.js';
 import { createSqliteStaffStore } from './sqliteStaff.js';
 import { createSqliteStockStore } from './sqliteStock.js';
 import { createSqliteSupplierStore } from './sqliteSuppliers.js';
@@ -36,6 +37,7 @@ export function createStores(config = { store: 'memory' }) {
       variance: createSqliteVarianceStore(db, costs),
       reports: createSqliteReportStore(db, costs),
       staff: createSqliteStaffStore(db),
+      sessions: createSqliteSessionStore(db),
     },
     db,
   };

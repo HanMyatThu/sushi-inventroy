@@ -133,7 +133,7 @@ Goal: several people can use it, and the owner can see who did what.
 
 - [x] feat(api): staff accounts with a name and a 4-digit PIN
 - [ ] feat(api): owner and staff roles (staff cannot change prices or delete)
-- [ ] feat(api): login with a session cookie
+- [x] feat(api): login with a session cookie
 - [ ] feat(web): pick your name and enter your PIN screen
 - [ ] feat(web): staff management screen for the owner
 - [ ] feat(api): activity log of counts, deliveries, waste and edits

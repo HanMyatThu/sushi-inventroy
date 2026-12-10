@@ -11,16 +11,25 @@ describe('staff API', () => {
   });
   after(() => server.close());
 
-  const post = (body) => server.request('/api/staff', { method: 'POST', body });
-  const put = (id, body) => server.request(`/api/staff/${id}`, { method: 'PUT', body });
+  // Once an account exists the API needs a session, so tests sign in as the owner.
+  let cookie;
+  const signInOwner = async () => {
+    const res = await server.request('/api/auth/setup', { method: 'POST', body: { name: 'Mali', pin: '2580' } });
+    cookie = res.headers.get('set-cookie').split(';')[0];
+    return res.body.staff;
+  };
+  const post = (body) => server.request('/api/staff', { method: 'POST', body, headers: { cookie } });
+  const put = (id, body) => server.request(`/api/staff/${id}`, { method: 'PUT', body, headers: { cookie } });
 
   test('creates accounts without ever returning the PIN', async () => {
-    const res = await post({ name: 'Khun Mali', role: 'owner', pin: '2580' });
+    await signInOwner();
+    const res = await post({ name: 'Khun Noi', role: 'staff', pin: '1470' });
     assert.equal(res.status, 201);
-    assert.equal(res.body.role, 'owner');
+    assert.equal(res.body.role, 'staff');
     assert.equal(res.body.pin, undefined);
-    assert.equal(JSON.stringify((await server.request('/api/staff')).body).includes('2580'), false);
-    assert.equal((await post({ name: 'khun mali', pin: '1111' })).status, 409);
+    const list = await server.request('/api/staff', { headers: { cookie } });
+    assert.equal(JSON.stringify(list.body).includes('1470'), false);
+    assert.equal((await post({ name: 'khun noi', pin: '1111' })).status, 409);
     assert.equal((await post({ name: 'Noi', pin: '12' })).status, 400);
   });
 
@@ -37,7 +46,7 @@ describe('staff API', () => {
   });
 
   test('never removes the last owner', async () => {
-    const owner = (await post({ name: 'Mali', role: 'owner', pin: '2580' })).body;
+    const owner = await signInOwner();
     assert.equal((await put(owner.id, { name: 'Mali', role: 'staff' })).status, 400);
     assert.equal((await put(owner.id, { name: 'Mali', role: 'owner', active: false })).status, 400);
     await post({ name: 'Somchai', role: 'owner', pin: '1357' });

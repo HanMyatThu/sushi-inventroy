@@ -207,4 +207,20 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '015-sessions',
+    up(db) {
+      // Only a hash of each session token is kept, so a copied database
+      // cannot be used to sign in.
+      db.exec(`
+        CREATE TABLE sessions (
+          token_hash TEXT PRIMARY KEY,
+          staff_id TEXT NOT NULL REFERENCES staff (id) ON DELETE CASCADE,
+          created_at TEXT NOT NULL,
+          expires_at TEXT NOT NULL
+        );
+        CREATE INDEX sessions_staff ON sessions (staff_id);
+      `);
+    },
+  },
 ];

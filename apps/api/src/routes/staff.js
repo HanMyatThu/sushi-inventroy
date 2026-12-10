@@ -4,7 +4,7 @@ import { validateStaff } from '@sushi/shared';
 const invalid = (res, fields, status = 400) => res.status(status).json({ error: 'Invalid staff account', fields });
 const duplicateName = { name: 'Someone already has this name. Add an initial.' };
 
-export function staffRouter(staff) {
+export function staffRouter(staff, sessions) {
   const router = Router();
 
   router.get('/', (_req, res) => {
@@ -32,7 +32,10 @@ export function staffRouter(staff) {
     if (current.role === 'owner' && current.active && !stillOwner && staff.otherOwners(current.id) === 0) {
       return invalid(res, { role: 'Keep at least one owner, so someone can manage staff.' });
     }
-    return res.json(staff.update(current.id, { ...value, active }));
+    const updated = staff.update(current.id, { ...value, active });
+    // A new PIN or a switched-off account signs that person out everywhere.
+    if (value.pin || !active) sessions.removeForStaff(current.id);
+    return res.json(updated);
   });
 
   return router;
