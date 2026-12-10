@@ -33,3 +33,15 @@ export function authenticate({ staff, sessions }) {
     return res.status(401).json({ error: 'Sign in first' });
   };
 }
+
+// Owner-only actions: managing staff, menu prices and deleting anything.
+// Staff can still count, receive deliveries, log waste and sales, and edit
+// ingredients. In open mode (no accounts yet) there is no one to check.
+export function requireOwner(req, res, next) {
+  if (!req.staff || req.staff.role === 'owner') return next();
+  return res.status(403).json({ error: 'Only the owner can do this.' });
+}
+
+export function ownerDeletesOnly(req, res, next) {
+  return req.method === 'DELETE' ? requireOwner(req, res, next) : next();
+}

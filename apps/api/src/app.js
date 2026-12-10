@@ -1,6 +1,6 @@
 import cors from 'cors';
 import express from 'express';
-import { authenticate } from './auth.js';
+import { authenticate, ownerDeletesOnly, requireOwner } from './auth.js';
 import { authRouter } from './routes/auth.js';
 import { costsRouter } from './routes/costs.js';
 import { countsRouter } from './routes/counts.js';
@@ -44,7 +44,7 @@ export function createApp(stores = createStores().stores) {
     res.json({ status: 'ok' });
   });
   app.use('/api/auth', authRouter({ staff, sessions }));
-  app.use('/api', authenticate({ staff, sessions }));
+  app.use('/api', authenticate({ staff, sessions }), ownerDeletesOnly);
 
   app.use('/api/ingredients', ingredientsRouter(ingredients, suppliers));
   app.use('/api/counts', countsRouter({ counts, ingredients, variance }));
@@ -58,7 +58,7 @@ export function createApp(stores = createStores().stores) {
   app.use('/api/menu', menuRouter({ menu, ingredients }));
   app.use('/api/sales', salesRouter({ sales, menu }));
   app.use('/api/reports', reportsRouter(reports));
-  app.use('/api/staff', staffRouter(staff, sessions));
+  app.use('/api/staff', requireOwner, staffRouter(staff, sessions));
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Not found' });

@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { validateMenuItem, validateRecipe } from '@sushi/shared';
+import { requireOwner } from '../auth.js';
 
 const invalid = (res, fields, status = 400) => res.status(status).json({ error: 'Invalid menu item', fields });
 const duplicateName = { name: 'A dish with this name already exists.' };
@@ -32,14 +33,15 @@ export function menuRouter({ menu, ingredients }) {
     return res.json(menu.setRecipe(req.params.id, value));
   });
 
-  router.post('/', (req, res) => {
+  // Prices are the owner's call; staff can still fix a recipe.
+  router.post('/', requireOwner, (req, res) => {
     const { value, errors } = validateMenuItem(req.body);
     if (!value) return invalid(res, errors);
     if (menu.findIdByName(value.name)) return invalid(res, duplicateName, 409);
     return res.status(201).json(menu.create(value));
   });
 
-  router.put('/:id', (req, res) => {
+  router.put('/:id', requireOwner, (req, res) => {
     const { value, errors } = validateMenuItem(req.body);
     if (!value) return invalid(res, errors);
     const same = menu.findIdByName(value.name);
