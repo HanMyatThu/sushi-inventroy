@@ -131,7 +131,7 @@ Goal: a few clear charts the owner can read in a minute.
 
 Goal: several people can use it, and the owner can see who did what.
 
-- [ ] feat(api): staff accounts with a name and a 4-digit PIN
+- [x] feat(api): staff accounts with a name and a 4-digit PIN
 - [ ] feat(api): owner and staff roles (staff cannot change prices or delete)
 - [ ] feat(api): login with a session cookie
 - [ ] feat(web): pick your name and enter your PIN screen

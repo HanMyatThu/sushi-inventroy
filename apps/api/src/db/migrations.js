@@ -189,4 +189,22 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '014-staff',
+    up(db) {
+      // PINs are stored as a salted scrypt hash, never as digits.
+      db.exec(`
+        CREATE TABLE staff (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          role TEXT NOT NULL CHECK (role IN ('owner', 'staff')),
+          pin_hash TEXT NOT NULL,
+          active INTEGER NOT NULL DEFAULT 1,
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+        CREATE UNIQUE INDEX staff_name ON staff (name COLLATE NOCASE);
+      `);
+    },
+  },
 ];

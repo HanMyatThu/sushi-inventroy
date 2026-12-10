@@ -10,6 +10,7 @@ export * from './money.js';
 export * from './reports.js';
 export * from './sales.js';
 export * from './shopping.js';
+export * from './staff.js';
 export * from './stock.js';
 export * from './suppliers.js';
 export * from './units.js';
