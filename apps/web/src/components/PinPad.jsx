@@ -22,9 +22,9 @@ export default function PinPad({ value, onChange, disabled, label = 'PIN' }) {
         ))}
       </div>
       <div className="pin-pad">
-        {KEYS.map((key, i) =>
+        {KEYS.map((key) =>
           key === '' ? (
-            <span key={i} />
+            <span key="spacer" />
           ) : (
             <button
               key={key}
