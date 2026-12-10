@@ -7,13 +7,14 @@ const MAX_TRIES = 5;
 const LOCK_MS = 5 * 60 * 1000;
 
 // Sign in by picking your name and typing your PIN.
-export function authRouter({ staff, sessions }) {
+export function authRouter({ staff, sessions, activity }) {
   const router = Router();
   // Wrong PINs per account. Five in a row locks that account for five
   // minutes, which makes guessing 10,000 PINs take weeks.
   const failures = new Map();
 
   function signIn(req, res, person) {
+    activity.log({ staff: person, type: 'staff', action: 'signed-in', summary: `${person.name} signed in` });
     const { token, expiresAt } = sessions.create(person.id);
     res.setHeader('Set-Cookie', sessionCookie(req, token, SESSION_DAYS * 86400));
     return res.json({ staff: person, token, expiresAt });

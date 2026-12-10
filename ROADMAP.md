@@ -136,7 +136,7 @@ Goal: several people can use it, and the owner can see who did what.
 - [x] feat(api): login with a session cookie
 - [x] feat(web): pick your name and enter your PIN screen
 - [x] feat(web): staff management screen for the owner
-- [ ] feat(api): activity log of counts, deliveries, waste and edits
+- [x] feat(api): activity log of counts, deliveries, waste and edits
 - [ ] feat(web): activity screen with filters
 - [ ] feat(web): English and Thai language switch
 

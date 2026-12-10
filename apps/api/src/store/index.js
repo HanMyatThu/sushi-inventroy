@@ -1,4 +1,5 @@
 import { setupDatabase } from '../db/index.js';
+import { createSqliteActivityStore } from './sqliteActivity.js';
 import { createSqliteCostStore } from './sqliteCosts.js';
 import { createSqliteCountStore } from './sqliteCounts.js';
 import { createSqliteDeliveryStore } from './sqliteDeliveries.js';
@@ -38,6 +39,7 @@ export function createStores(config = { store: 'memory' }) {
       reports: createSqliteReportStore(db, costs),
       staff: createSqliteStaffStore(db),
       sessions: createSqliteSessionStore(db),
+      activity: createSqliteActivityStore(db),
     },
     db,
   };

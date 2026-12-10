@@ -1,6 +1,8 @@
 import cors from 'cors';
 import express from 'express';
+import { activityLogger } from './activity.js';
 import { authenticate, ownerDeletesOnly, requireOwner } from './auth.js';
+import { activityRouter } from './routes/activity.js';
 import { authRouter } from './routes/auth.js';
 import { costsRouter } from './routes/costs.js';
 import { countsRouter } from './routes/counts.js';
@@ -34,6 +36,7 @@ export function createApp(stores = createStores().stores) {
     reports,
     staff,
     sessions,
+    activity,
   } = stores;
   const app = express();
   // The desktop app loads the UI from a file, so the API has to accept other origins.
@@ -43,8 +46,21 @@ export function createApp(stores = createStores().stores) {
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
-  app.use('/api/auth', authRouter({ staff, sessions }));
+  app.use('/api/auth', authRouter({ staff, sessions, activity }));
   app.use('/api', authenticate({ staff, sessions }), ownerDeletesOnly);
+  app.use(
+    '/api',
+    activityLogger({
+      activity,
+      lookup: {
+        ingredient: ingredients.get,
+        supplier: suppliers.get,
+        menu: menu.get,
+        waste: waste.get,
+        staff: staff.get,
+      },
+    }),
+  );
 
   app.use('/api/ingredients', ingredientsRouter(ingredients, suppliers));
   app.use('/api/counts', countsRouter({ counts, ingredients, variance }));
@@ -59,6 +75,7 @@ export function createApp(stores = createStores().stores) {
   app.use('/api/sales', salesRouter({ sales, menu }));
   app.use('/api/reports', reportsRouter(reports));
   app.use('/api/staff', requireOwner, staffRouter(staff, sessions));
+  app.use('/api/activity', requireOwner, activityRouter(activity));
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Not found' });

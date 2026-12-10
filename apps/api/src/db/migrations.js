@@ -223,4 +223,25 @@ export const migrations = [
       `);
     },
   },
+  {
+    name: '016-activity',
+    up(db) {
+      // Who did what. The name is copied in, so the log still reads right
+      // after someone is renamed or switched off.
+      db.exec(`
+        CREATE TABLE activity (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          at TEXT NOT NULL,
+          staff_id TEXT,
+          staff_name TEXT,
+          type TEXT NOT NULL,
+          action TEXT NOT NULL,
+          summary TEXT NOT NULL,
+          subject_id TEXT
+        );
+        CREATE INDEX activity_at ON activity (at);
+        CREATE INDEX activity_type ON activity (type, at);
+      `);
+    },
+  },
 ];
