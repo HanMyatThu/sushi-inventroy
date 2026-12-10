@@ -4,6 +4,7 @@ import { dishCost, dishMargin, formatBaht } from '@sushi/shared';
 import DishForm from '../components/DishForm.jsx';
 import Sheet from '../components/Sheet.jsx';
 import { api } from '../lib/api.js';
+import { useAuth } from '../lib/auth.jsx';
 
 // "Food cost ฿21.90 · 24%" under the dish, or a hint when there is no recipe.
 function FoodCost({ dish, costs }) {
@@ -27,6 +28,7 @@ export default function MenuPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [adding, setAdding] = useState(false);
+  const { isOwner } = useAuth();
 
   useEffect(() => {
     let active = true;
@@ -58,9 +60,11 @@ export default function MenuPage() {
       </Link>
       <div className="page-head">
         <h1 className="page-title">Menu</h1>
-        <button type="button" className="button button-primary" onClick={() => setAdding(true)}>
-          + Add
-        </button>
+        {isOwner && (
+          <button type="button" className="button button-primary" onClick={() => setAdding(true)}>
+            + Add
+          </button>
+        )}
       </div>
       {error && (
         <p className="alert" role="alert">

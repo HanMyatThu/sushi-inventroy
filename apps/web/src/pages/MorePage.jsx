@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useAuth } from '../lib/auth.jsx';
 
 const LINKS = [
   { to: '/reports', label: 'Reports', description: 'Spending, waste and what gets used most' },
@@ -10,12 +11,16 @@ const LINKS = [
   { to: '/suppliers', label: 'Suppliers', description: 'Who delivers what, and how to reach them' },
 ];
 
+const OWNER_LINKS = [{ to: '/staff', label: 'Staff', description: 'Who can sign in, and their PINs' }];
+
 export default function MorePage() {
+  const { isOwner } = useAuth();
+  const links = isOwner ? [...LINKS, ...OWNER_LINKS] : LINKS;
   return (
     <>
       <h1 className="page-title">More</h1>
       <ul className="card-list">
-        {LINKS.map((link) => (
+        {links.map((link) => (
           <li key={link.to}>
             <Link to={link.to} className="menu-link">
               <strong>{link.label}</strong>

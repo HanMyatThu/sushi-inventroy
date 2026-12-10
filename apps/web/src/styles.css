@@ -1413,3 +1413,35 @@ a.button {
 .signin-back {
   justify-self: center;
 }
+
+.role-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.role-owner {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.staff-off strong {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.check input {
+  width: 22px;
+  height: 22px;
+}

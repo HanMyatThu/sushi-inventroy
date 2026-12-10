@@ -3,6 +3,7 @@ import { WASTE_REASONS, formatBaht, getUnit, getWasteReason } from '@sushi/share
 import CsvButton from '../components/CsvButton.jsx';
 import Stepper from '../components/Stepper.jsx';
 import { api } from '../lib/api.js';
+import { useAuth } from '../lib/auth.jsx';
 import { bahtCell } from '../lib/csv.js';
 import { formatQuantity } from '../lib/format.js';
 import { groupByDay } from '../lib/groupByDay.js';
@@ -32,6 +33,7 @@ export default function WastePage() {
   const [quantity, setQuantity] = useState('');
   const [reason, setReason] = useState('expired');
   const [saving, setSaving] = useState(false);
+  const { isOwner } = useAuth();
 
   useEffect(() => {
     let active = true;
@@ -195,14 +197,16 @@ export default function WastePage() {
                     {entry.cost !== null && entry.cost !== undefined && (
                       <small className="waste-cost">{formatBaht(entry.cost)}</small>
                     )}
-                    <button
-                      type="button"
-                      className="link-button"
-                      onClick={() => undo(entry.id)}
-                      aria-label={`Undo ${entry.name}`}
-                    >
-                      Undo
-                    </button>
+                    {isOwner && (
+                      <button
+                        type="button"
+                        className="link-button"
+                        onClick={() => undo(entry.id)}
+                        aria-label={`Undo ${entry.name}`}
+                      >
+                        Undo
+                      </button>
+                    )}
                   </span>
                 </li>
               ))}

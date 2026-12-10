@@ -4,6 +4,7 @@ import { dishCost, dishMargin, formatBaht, getUnit } from '@sushi/shared';
 import DishForm from '../components/DishForm.jsx';
 import Sheet from '../components/Sheet.jsx';
 import { api } from '../lib/api.js';
+import { useAuth } from '../lib/auth.jsx';
 
 // Food cost, margin and a note when some ingredients have no price yet.
 function CostSummary({ price, cost, unpriced, lines }) {
@@ -55,6 +56,7 @@ export default function DishPage() {
   const [status, setStatus] = useState(null);
   const [saving, setSaving] = useState(false);
   const [editing, setEditing] = useState(false);
+  const { isOwner } = useAuth();
 
   useEffect(() => {
     let active = true;
@@ -146,9 +148,11 @@ export default function DishPage() {
               <h1 className="page-title">{dish.name}</h1>
               <p className="dish-price">{formatBaht(dish.price)}</p>
             </div>
-            <button type="button" className="button button-ghost" onClick={() => setEditing(true)}>
-              Edit
-            </button>
+            {isOwner && (
+              <button type="button" className="button button-ghost" onClick={() => setEditing(true)}>
+                Edit
+              </button>
+            )}
           </div>
 
           {rows.length > 0 && <CostSummary price={dish.price} lines={rows.length} {...cost} />}

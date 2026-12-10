@@ -135,7 +135,7 @@ Goal: several people can use it, and the owner can see who did what.
 - [x] feat(api): owner and staff roles (staff cannot change prices or delete)
 - [x] feat(api): login with a session cookie
 - [x] feat(web): pick your name and enter your PIN screen
-- [ ] feat(web): staff management screen for the owner
+- [x] feat(web): staff management screen for the owner
 - [ ] feat(api): activity log of counts, deliveries, waste and edits
 - [ ] feat(web): activity screen with filters
 - [ ] feat(web): English and Thai language switch

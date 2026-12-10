@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Sheet from '../components/Sheet.jsx';
 import SupplierForm from '../components/SupplierForm.jsx';
 import { api } from '../lib/api.js';
+import { useAuth } from '../lib/auth.jsx';
 
 export default function SuppliersPage() {
   const [suppliers, setSuppliers] = useState([]);
@@ -10,6 +11,7 @@ export default function SuppliersPage() {
   const [error, setError] = useState(null);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState(null);
+  const { isOwner } = useAuth();
 
   useEffect(() => {
     let active = true;
@@ -99,7 +101,7 @@ export default function SuppliersPage() {
             key={editing.id}
             initial={editing}
             onSubmit={handleEdit}
-            onDelete={handleDelete}
+            onDelete={isOwner ? handleDelete : undefined}
             onCancel={close}
             submitLabel="Save changes"
           />

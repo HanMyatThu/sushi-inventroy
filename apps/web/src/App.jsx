@@ -15,6 +15,7 @@ import ReportsPage from './pages/ReportsPage.jsx';
 import SalesPage from './pages/SalesPage.jsx';
 import SignInPage from './pages/SignInPage.jsx';
 import ShoppingPage from './pages/ShoppingPage.jsx';
+import StaffPage from './pages/StaffPage.jsx';
 import SuppliersPage from './pages/SuppliersPage.jsx';
 import VariancePage from './pages/VariancePage.jsx';
 import WastePage from './pages/WastePage.jsx';
@@ -53,6 +54,7 @@ function Gate() {
           <Route path="sales" element={<SalesPage />} />
           <Route path="variance" element={<VariancePage />} />
           <Route path="reports" element={<ReportsPage />} />
+          <Route path="staff" element={<StaffPage />} />
           <Route path="*" element={<ComingSoonPage title="Not found" message="This page does not exist." />} />
         </Route>
       </Routes>

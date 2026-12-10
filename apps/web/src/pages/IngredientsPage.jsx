@@ -6,6 +6,7 @@ import IngredientList from '../components/IngredientList.jsx';
 import Sheet from '../components/Sheet.jsx';
 import TodaySummary from '../components/TodaySummary.jsx';
 import { api } from '../lib/api.js';
+import { useAuth } from '../lib/auth.jsx';
 import { bahtCell } from '../lib/csv.js';
 import { searchIngredients } from '../lib/searchIngredients.js';
 import { stockValue } from '../lib/stockValue.js';
@@ -29,6 +30,7 @@ export default function IngredientsPage() {
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState(null);
   const [query, setQuery] = useState('');
+  const { isOwner } = useAuth();
 
   useEffect(() => {
     let active = true;
@@ -130,7 +132,7 @@ export default function IngredientsPage() {
             initial={editing}
             suppliers={suppliers}
             onSubmit={handleEdit}
-            onDelete={handleDelete}
+            onDelete={isOwner ? handleDelete : undefined}
             onCancel={closeSheet}
             submitLabel="Save changes"
           />
