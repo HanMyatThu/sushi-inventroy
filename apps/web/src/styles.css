@@ -1445,3 +1445,31 @@ a.button {
   width: 22px;
   height: 22px;
 }
+
+.activity-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.activity-row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px;
+  padding: 10px 16px;
+}
+
+.activity-row time {
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-who {
+  display: block;
+  font-size: 0.8125rem;
+}
+
+.activity-more {
+  width: 100%;
+  margin-top: 12px;
+}

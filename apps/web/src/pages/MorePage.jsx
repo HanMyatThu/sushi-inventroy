@@ -11,7 +11,10 @@ const LINKS = [
   { to: '/suppliers', label: 'Suppliers', description: 'Who delivers what, and how to reach them' },
 ];
 
-const OWNER_LINKS = [{ to: '/staff', label: 'Staff', description: 'Who can sign in, and their PINs' }];
+const OWNER_LINKS = [
+  { to: '/activity', label: 'Activity', description: 'Who counted, received, threw away or changed what' },
+  { to: '/staff', label: 'Staff', description: 'Who can sign in, and their PINs' },
+];
 
 export default function MorePage() {
   const { isOwner } = useAuth();

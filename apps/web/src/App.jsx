@@ -1,6 +1,7 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import { AuthProvider, useAuth } from './lib/auth.jsx';
+import ActivityPage from './pages/ActivityPage.jsx';
 import ComingSoonPage from './pages/ComingSoonPage.jsx';
 import CountSheetPage from './pages/CountSheetPage.jsx';
 import CountPage from './pages/CountPage.jsx';
@@ -55,6 +56,7 @@ function Gate() {
           <Route path="variance" element={<VariancePage />} />
           <Route path="reports" element={<ReportsPage />} />
           <Route path="staff" element={<StaffPage />} />
+          <Route path="activity" element={<ActivityPage />} />
           <Route path="*" element={<ComingSoonPage title="Not found" message="This page does not exist." />} />
         </Route>
       </Routes>

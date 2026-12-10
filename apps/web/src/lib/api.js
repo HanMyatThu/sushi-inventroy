@@ -86,6 +86,13 @@ export const api = {
   listStaff: () => request('/staff'),
   createStaff: (data) => request('/staff', { method: 'POST', body: data }),
   updateStaff: (id, data) => request(`/staff/${id}`, { method: 'PUT', body: data }),
+  listActivity: ({ type, staffId, before } = {}) => {
+    const query = new URLSearchParams({ limit: '50' });
+    if (type) query.set('type', type);
+    if (staffId) query.set('staffId', staffId);
+    if (before) query.set('before', String(before));
+    return request(`/activity?${query}`);
+  },
   listSuppliers: () => request('/suppliers'),
   createSupplier: (data) => request('/suppliers', { method: 'POST', body: data }),
   updateSupplier: (id, data) => request(`/suppliers/${id}`, { method: 'PUT', body: data }),
