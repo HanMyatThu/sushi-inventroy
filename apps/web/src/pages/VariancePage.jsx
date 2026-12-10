@@ -4,6 +4,7 @@ import { formatBaht, getArea } from '@sushi/shared';
 import { api } from '../lib/api.js';
 import { formatQuantity } from '../lib/format.js';
 import { varianceSummary } from '../lib/varianceSummary.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const countLabel = (count) => {
   const when = new Date(count.countedAt).toLocaleString('en-GB', {
@@ -61,7 +62,7 @@ export default function VariancePage() {
       <Link to="/more" className="back-link">
         ‹ More
       </Link>
-      <h1 className="page-title">Stock check</h1>
+      <PageTitle>Stock check</PageTitle>
       <p className="page-lead muted">
         What the shelves should hold after deliveries, waste and logged sales, against what was counted.
       </p>

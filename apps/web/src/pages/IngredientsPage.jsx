@@ -10,6 +10,7 @@ import { useAuth } from '../lib/auth.jsx';
 import { bahtCell } from '../lib/csv.js';
 import { searchIngredients } from '../lib/searchIngredients.js';
 import { stockValue } from '../lib/stockValue.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const ingredientColumns = (stock, values) => [
   { label: 'Ingredient', value: (i) => i.name },
@@ -78,7 +79,7 @@ export default function IngredientsPage() {
   return (
     <>
       <div className="page-head">
-        <h1 className="page-title">Ingredients</h1>
+        <PageTitle>Ingredients</PageTitle>
         <div className="page-actions">
           <CsvButton name="ingredients" rows={visible} columns={ingredientColumns(stock, value.byId)} />
           <button type="button" className="button button-primary" onClick={() => setAdding(true)}>

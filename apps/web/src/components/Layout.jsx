@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/auth.jsx';
+import { useLanguage } from '../lib/i18n.jsx';
 import TabIcon from './TabIcon.jsx';
 
 export const TABS = [
@@ -21,6 +22,7 @@ export const TABS = [
 export default function Layout() {
   const { pathname } = useLocation();
   const { staff, signOut } = useAuth();
+  const { t } = useLanguage();
   return (
     <div className="app">
       <header className="app-header">
@@ -30,7 +32,7 @@ export default function Layout() {
         <span className="app-title">Sushi Inventory</span>
         {staff && (
           <button type="button" className="app-user" onClick={signOut} title="Sign out">
-            {staff.name} · Sign out
+            {staff.name} · {t('Sign out')}
           </button>
         )}
       </header>
@@ -45,7 +47,7 @@ export default function Layout() {
             }
           >
             <TabIcon name={tab.icon} />
-            <span>{tab.label}</span>
+            <span>{t(tab.label)}</span>
           </NavLink>
         ))}
       </nav>

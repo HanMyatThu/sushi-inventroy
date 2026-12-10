@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { formatQuantity } from '../lib/format.js';
 import { groupByDay } from '../lib/groupByDay.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const time = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 const formatUseBy = (date) =>
@@ -84,7 +85,7 @@ export default function DeliveriesPage() {
   return (
     <>
       <div className="page-head">
-        <h1 className="page-title">Deliveries</h1>
+        <PageTitle>Deliveries</PageTitle>
         <Link to="/deliveries/new" className="button button-primary">
           + Log delivery
         </Link>

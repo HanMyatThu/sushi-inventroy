@@ -7,6 +7,7 @@ import { api } from '../lib/api.js';
 import { bahtCell } from '../lib/csv.js';
 import { formatQuantity } from '../lib/format.js';
 import { PERIODS, periodRange, rangeLabel } from '../lib/periods.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const entries = (n) => `${n} ${n === 1 ? 'entry' : 'entries'}`;
 
@@ -143,7 +144,7 @@ export default function ReportsPage() {
       <Link to="/more" className="back-link">
         ‹ More
       </Link>
-      <h1 className="page-title">Reports</h1>
+      <PageTitle>Reports</PageTitle>
       <div className="segmented" role="group" aria-label="Period">
         {PERIODS.map((p) => (
           <button

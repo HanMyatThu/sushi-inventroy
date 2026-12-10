@@ -9,6 +9,7 @@ import { formatQuantity } from '../lib/format.js';
 import { groupByDay } from '../lib/groupByDay.js';
 import { searchIngredients } from '../lib/searchIngredients.js';
 import { parseQuantity, stepQuantity } from '../lib/stepQuantity.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const time = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
@@ -91,7 +92,7 @@ export default function WastePage() {
   return (
     <>
       <div className="page-head">
-        <h1 className="page-title">Waste</h1>
+        <PageTitle>Waste</PageTitle>
         <CsvButton name="waste" rows={entries} columns={WASTE_COLUMNS} />
       </div>
       {error && (

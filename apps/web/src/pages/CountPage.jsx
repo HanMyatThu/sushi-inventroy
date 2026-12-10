@@ -8,6 +8,7 @@ import { countChanges } from '../lib/countChanges.js';
 import { formatQuantity } from '../lib/format.js';
 import { relativeDay } from '../lib/relativeDay.js';
 import { parseQuantity, stepQuantity } from '../lib/stepQuantity.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 // Count what is on the shelves. Each field starts at the current stock, so
 // staff only change what is different and confirm the rest.
@@ -92,7 +93,7 @@ export default function CountPage() {
   return (
     <>
       <div className="page-head">
-        <h1 className="page-title">Count</h1>
+        <PageTitle>Count</PageTitle>
         <Link to="/count/sheet" className="button button-ghost csv-button">
           Print sheet
         </Link>

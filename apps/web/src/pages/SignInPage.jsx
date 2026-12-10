@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import PinPad from '../components/PinPad.jsx';
 import { api } from '../lib/api.js';
+import LanguageSwitch from '../components/LanguageSwitch.jsx';
 import { useAuth } from '../lib/auth.jsx';
+import { useLanguage } from '../lib/i18n.jsx';
 
 // Tap your name, then type your 4-digit PIN. It signs in on the fourth digit.
 function SignIn() {
   const { signedIn } = useAuth();
+  const { t } = useLanguage();
   const [people, setPeople] = useState(null);
   const [picked, setPicked] = useState(null);
   const [pin, setPin] = useState('');
@@ -35,11 +38,11 @@ function SignIn() {
   if (picked) {
     return (
       <>
-        <h1 className="signin-title">Hi {picked.name}</h1>
-        <p className="muted">Enter your PIN</p>
+        <h1 className="signin-title">{t('Hi {name}', { name: picked.name })}</h1>
+        <p className="muted">{t('Enter your PIN')}</p>
         {error && (
           <p className="alert" role="alert">
-            {error}
+            {t(error)}
           </p>
         )}
         <PinPad value={pin} onChange={setPin} disabled={busy} />
@@ -52,7 +55,7 @@ function SignIn() {
             setError(null);
           }}
         >
-          Not {picked.name}?
+          {t('Not {name}?', { name: picked.name })}
         </button>
       </>
     );
@@ -60,14 +63,14 @@ function SignIn() {
 
   return (
     <>
-      <h1 className="signin-title">Who is this?</h1>
+      <h1 className="signin-title">{t('Who is this?')}</h1>
       {error && (
         <p className="alert" role="alert">
           {error}
         </p>
       )}
       {!people ? (
-        !error && <p className="muted">Loading…</p>
+        !error && <p className="muted">{t('Loading…')}</p>
       ) : (
         <ul className="signin-people">
           {people.map((person) => (
@@ -89,6 +92,7 @@ function SignIn() {
 // First run: whoever sets the app up becomes the owner.
 function Setup() {
   const { signedIn } = useAuth();
+  const { t } = useLanguage();
   const [name, setName] = useState('');
   const [pin, setPin] = useState('');
   const [error, setError] = useState(null);
@@ -108,15 +112,15 @@ function Setup() {
 
   return (
     <form onSubmit={submit} className="signin-setup">
-      <h1 className="signin-title">Welcome</h1>
+      <h1 className="signin-title">{t('Welcome')}</h1>
       <p className="muted">
-        Set up the owner account first. The owner adds staff, sets menu prices and sees the activity log.
+        {t('Set up the owner account first. The owner adds staff, sets menu prices and sees the activity log.')}
       </p>
       <label className="field">
-        <span className="field-label">Your name</span>
+        <span className="field-label">{t('Your name')}</span>
         <input value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" />
       </label>
-      <p className="field-label">Choose a 4-digit PIN</p>
+      <p className="field-label">{t('Choose a 4-digit PIN')}</p>
       <PinPad value={pin} onChange={setPin} disabled={busy} />
       {error && (
         <p className="alert" role="alert">
@@ -124,7 +128,7 @@ function Setup() {
         </p>
       )}
       <button type="submit" className="button button-primary" disabled={busy || pin.length !== 4 || !name.trim()}>
-        Create owner account
+        {t('Create owner account')}
       </button>
     </form>
   );
@@ -132,6 +136,7 @@ function Setup() {
 
 export default function SignInPage() {
   const { status, retry } = useAuth();
+  const { t } = useLanguage();
   return (
     <div className="signin">
       <div className="signin-logo" aria-hidden="true">
@@ -142,15 +147,16 @@ export default function SignInPage() {
       ) : status === 'error' ? (
         <>
           <p className="alert" role="alert">
-            Cannot reach the server.
+            {t('Cannot reach the server.')}
           </p>
           <button type="button" className="button button-primary" onClick={retry}>
-            Try again
+            {t('Try again')}
           </button>
         </>
       ) : (
         <SignIn />
       )}
+      <LanguageSwitch />
     </div>
   );
 }

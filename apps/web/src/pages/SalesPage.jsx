@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { formatBaht, localToday } from '@sushi/shared';
 import Stepper from '../components/Stepper.jsx';
 import { api } from '../lib/api.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const parseCount = (text) => (text.trim() === '' ? 0 : /^\d+$/.test(text.trim()) ? Number(text) : NaN);
 
@@ -102,7 +103,7 @@ export default function SalesPage() {
       <Link to="/more" className="back-link">
         ‹ More
       </Link>
-      <h1 className="page-title">End of day sales</h1>
+      <PageTitle>End of day sales</PageTitle>
       <label className="field sales-date">
         <span>Day</span>
         <input

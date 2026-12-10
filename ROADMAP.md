@@ -138,7 +138,7 @@ Goal: several people can use it, and the owner can see who did what.
 - [x] feat(web): staff management screen for the owner
 - [x] feat(api): activity log of counts, deliveries, waste and edits
 - [x] feat(web): activity screen with filters
-- [ ] feat(web): English and Thai language switch
+- [x] feat(web): English and Thai language switch
 
 ## Day 9: desktop and cloud
 

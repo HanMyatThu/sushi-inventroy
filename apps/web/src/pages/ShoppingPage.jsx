@@ -4,6 +4,7 @@ import CsvButton from '../components/CsvButton.jsx';
 import { api } from '../lib/api.js';
 import { formatQuantity } from '../lib/format.js';
 import { orderText } from '../lib/orderText.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const SHOPPING_COLUMNS = [
   { label: 'Supplier', value: (r) => r.supplier ?? 'No supplier' },
@@ -50,7 +51,7 @@ export default function ShoppingPage() {
         ‹ More
       </Link>
       <div className="page-head">
-        <h1 className="page-title">Shopping list</h1>
+        <PageTitle>Shopping list</PageTitle>
         <CsvButton
           name="shopping-list"
           rows={groups.flatMap((group) => group.items.map((item) => ({ ...item, supplier: group.supplierName })))}

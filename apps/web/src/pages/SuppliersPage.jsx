@@ -4,6 +4,7 @@ import Sheet from '../components/Sheet.jsx';
 import SupplierForm from '../components/SupplierForm.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
+import PageTitle from '../components/PageTitle.jsx';
 
 export default function SuppliersPage() {
   const [suppliers, setSuppliers] = useState([]);
@@ -56,7 +57,7 @@ export default function SuppliersPage() {
         ‹ More
       </Link>
       <div className="page-head">
-        <h1 className="page-title">Suppliers</h1>
+        <PageTitle>Suppliers</PageTitle>
         <button type="button" className="button button-primary" onClick={() => setAdding(true)}>
           + Add
         </button>

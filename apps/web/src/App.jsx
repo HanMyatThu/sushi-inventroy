@@ -1,6 +1,7 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import { AuthProvider, useAuth } from './lib/auth.jsx';
+import { LanguageProvider } from './lib/i18n.jsx';
 import ActivityPage from './pages/ActivityPage.jsx';
 import ComingSoonPage from './pages/ComingSoonPage.jsx';
 import CountSheetPage from './pages/CountSheetPage.jsx';
@@ -25,9 +26,11 @@ import WastePage from './pages/WastePage.jsx';
 // normal paths would not resolve.
 export default function App() {
   return (
-    <AuthProvider>
-      <Gate />
-    </AuthProvider>
+    <LanguageProvider>
+      <AuthProvider>
+        <Gate />
+      </AuthProvider>
+    </LanguageProvider>
   );
 }
 

@@ -1473,3 +1473,11 @@ a.button {
   width: 100%;
   margin-top: 12px;
 }
+
+.language-switch {
+  margin: 8px 0 0;
+}
+
+.signin .language-switch {
+  margin-top: 24px;
+}

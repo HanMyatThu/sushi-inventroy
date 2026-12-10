@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { STORAGE_AREAS, compareByCategory, unitLabel } from '@sushi/shared';
 import { api } from '../lib/api.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
 
@@ -49,7 +50,7 @@ export default function CountSheetPage() {
         ‹ Count
       </Link>
       <div className="page-head">
-        <h1 className="page-title">Stock count sheet</h1>
+        <PageTitle>Stock count sheet</PageTitle>
         <button
           type="button"
           className="button button-primary no-print"

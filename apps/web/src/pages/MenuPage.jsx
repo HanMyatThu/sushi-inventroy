@@ -5,6 +5,7 @@ import DishForm from '../components/DishForm.jsx';
 import Sheet from '../components/Sheet.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
+import PageTitle from '../components/PageTitle.jsx';
 
 // "Food cost ฿21.90 · 24%" under the dish, or a hint when there is no recipe.
 function FoodCost({ dish, costs }) {
@@ -59,7 +60,7 @@ export default function MenuPage() {
         ‹ More
       </Link>
       <div className="page-head">
-        <h1 className="page-title">Menu</h1>
+        <PageTitle>Menu</PageTitle>
         {isOwner && (
           <button type="button" className="button button-primary" onClick={() => setAdding(true)}>
             + Add

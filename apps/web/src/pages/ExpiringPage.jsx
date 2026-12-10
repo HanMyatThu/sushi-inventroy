@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { EXPIRY_BUCKETS } from '@sushi/shared';
 import { api } from '../lib/api.js';
 import { formatQuantity } from '../lib/format.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const dateLabel = (iso) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -29,7 +30,7 @@ export default function ExpiringPage() {
       <Link to="/more" className="back-link">
         ‹ More
       </Link>
-      <h1 className="page-title">Expiring soon</h1>
+      <PageTitle>Expiring soon</PageTitle>
       {error && (
         <p className="alert" role="alert">
           Could not load: {error}

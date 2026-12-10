@@ -4,6 +4,7 @@ import Sheet from '../components/Sheet.jsx';
 import StaffForm from '../components/StaffForm.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
+import PageTitle from '../components/PageTitle.jsx';
 
 // The owner adds people, resets PINs and switches off anyone who left.
 // Accounts are never deleted, so the activity log keeps their names.
@@ -61,7 +62,7 @@ export default function StaffPage() {
         ‹ More
       </Link>
       <div className="page-head">
-        <h1 className="page-title">Staff</h1>
+        <PageTitle>Staff</PageTitle>
         <button type="button" className="button button-primary" onClick={() => setAdding(true)}>
           + Add
         </button>

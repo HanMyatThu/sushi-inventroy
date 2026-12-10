@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
+import LanguageSwitch from '../components/LanguageSwitch.jsx';
 import { useAuth } from '../lib/auth.jsx';
+import { useLanguage } from '../lib/i18n.jsx';
+import PageTitle from '../components/PageTitle.jsx';
 
 const LINKS = [
   { to: '/reports', label: 'Reports', description: 'Spending, waste and what gets used most' },
@@ -18,20 +21,23 @@ const OWNER_LINKS = [
 
 export default function MorePage() {
   const { isOwner } = useAuth();
+  const { t } = useLanguage();
   const links = isOwner ? [...LINKS, ...OWNER_LINKS] : LINKS;
   return (
     <>
-      <h1 className="page-title">More</h1>
+      <PageTitle>More</PageTitle>
       <ul className="card-list">
         {links.map((link) => (
           <li key={link.to}>
             <Link to={link.to} className="menu-link">
-              <strong>{link.label}</strong>
-              <span className="muted">{link.description}</span>
+              <strong>{t(link.label)}</strong>
+              <span className="muted">{t(link.description)}</span>
             </Link>
           </li>
         ))}
       </ul>
+      <h2 className="group-head">{t('Language')}</h2>
+      <LanguageSwitch />
     </>
   );
 }

@@ -6,6 +6,7 @@ import { api } from '../lib/api.js';
 import { toDeliveryLines } from '../lib/deliveryLines.js';
 import { searchIngredients } from '../lib/searchIngredients.js';
 import { stepQuantity } from '../lib/stepQuantity.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 // Fresh things get the expiry field open by default; for the rest it is one tap away.
 const PERISHABLE = new Set(['fish', 'produce']);
@@ -100,7 +101,7 @@ export default function NewDeliveryPage() {
       <Link to="/deliveries" className="back-link">
         ‹ Deliveries
       </Link>
-      <h1 className="page-title">Log a delivery</h1>
+      <PageTitle>Log a delivery</PageTitle>
 
       <div className="form">
         <div className="field">

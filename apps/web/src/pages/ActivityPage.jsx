@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
 import { groupByDay } from '../lib/groupByDay.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const TYPES = [
   { id: '', label: 'Everything' },
@@ -73,7 +74,7 @@ export default function ActivityPage() {
       <Link to="/more" className="back-link">
         ‹ More
       </Link>
-      <h1 className="page-title">Activity</h1>
+      <PageTitle>Activity</PageTitle>
       <div className="activity-filters">
         <label className="field">
           <span className="field-label">What</span>
