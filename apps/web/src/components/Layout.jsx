@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/auth.jsx';
 import { useLanguage } from '../lib/i18n.jsx';
+import OfflineNotice from './OfflineNotice.jsx';
 import TabIcon from './TabIcon.jsx';
 
 export const TABS = [
@@ -51,6 +52,7 @@ export default function Layout() {
           </NavLink>
         ))}
       </nav>
+      <OfflineNotice />
       <main className="app-main">
         <Outlet />
       </main>

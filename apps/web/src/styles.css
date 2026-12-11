@@ -1481,3 +1481,17 @@ a.button {
 .signin .language-switch {
   margin-top: 24px;
 }
+
+.offline {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--warn);
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+.offline strong {
+  color: var(--warn);
+}

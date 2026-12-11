@@ -37,4 +37,19 @@ function writeSettings(file, settings) {
   fs.renameSync(tmp, file);
 }
 
-module.exports = { DEFAULTS, normalizeApiUrl, readSettings, writeSettings };
+// Puts the window back where it was, unless that spot is no longer on any
+// screen (a monitor was unplugged); then the default size is used instead.
+function fitBounds(saved, workAreas) {
+  if (!saved || ![saved.x, saved.y, saved.width, saved.height].every(Number.isFinite)) return null;
+  const visible = workAreas.some(
+    (area) =>
+      saved.x + 100 > area.x &&
+      saved.y + 50 > area.y &&
+      saved.x + 100 < area.x + area.width &&
+      saved.y < area.y + area.height,
+  );
+  if (!visible) return null;
+  return { x: saved.x, y: saved.y, width: Math.max(380, saved.width), height: Math.max(520, saved.height) };
+}
+
+module.exports = { DEFAULTS, fitBounds, normalizeApiUrl, readSettings, writeSettings };

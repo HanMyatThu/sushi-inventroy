@@ -22,6 +22,15 @@ export function keepToken(token) {
   }
 }
 
+// Fired when the server cannot be reached, and again once it answers.
+export const CONNECTION = 'sushi:connection';
+let reachable = true;
+function setReachable(value) {
+  if (value === reachable) return;
+  reachable = value;
+  globalThis.window?.dispatchEvent(new CustomEvent(CONNECTION, { detail: { online: value } }));
+}
+
 // Fired when the server says the session is gone, so the app can show sign-in.
 export const SIGNED_OUT = 'sushi:signed-out';
 
@@ -29,12 +38,19 @@ async function request(path, { method = 'GET', body } = {}) {
   const headers = body === undefined ? {} : { 'content-type': 'application/json' };
   const token = storedToken();
   if (token) headers.authorization = `Bearer ${token}`;
-  const res = await fetch(`${apiBase()}/api${path}`, {
-    method,
-    headers,
-    credentials: 'same-origin',
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
+  let res;
+  try {
+    res = await fetch(`${apiBase()}/api${path}`, {
+      method,
+      headers,
+      credentials: 'same-origin',
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    setReachable(false);
+    throw new Error('Cannot reach the server.');
+  }
+  setReachable(true);
   if (res.status === 401 && !path.startsWith('/auth/')) globalThis.window?.dispatchEvent(new Event(SIGNED_OUT));
   if (res.status === 204) return null;
   const data = await res.json().catch(() => null);

@@ -145,7 +145,7 @@ Goal: several people can use it, and the owner can see who did what.
 Goal: it runs as a desktop app and on a small server.
 
 - [x] feat(desktop): settings window for the server address
-- [ ] feat(desktop): app menu, window size memory and an offline notice
+- [x] feat(desktop): app menu, window size memory and an offline notice
 - [ ] build(desktop): package Windows and macOS installers with electron-builder
 - [ ] build: Dockerfile and docker-compose for the cloud version
 - [ ] feat(api): daily database backup

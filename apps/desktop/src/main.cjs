@@ -1,7 +1,10 @@
-const { app, BrowserWindow, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, screen, shell } = require('electron');
 const path = require('node:path');
 const { apiUrlArgument, resolveApiUrl, resolveWebEntry } = require('./config.cjs');
-const { normalizeApiUrl, readSettings, writeSettings } = require('./settings.cjs');
+const { menuTemplate } = require('./menu.cjs');
+const { fitBounds, normalizeApiUrl, readSettings, writeSettings } = require('./settings.cjs');
+
+const HELP_URL = 'https://github.com/HanMyatThu/sushi-inventroy#readme';
 
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
 let mainWindow = null;
@@ -9,9 +12,14 @@ let settingsWindow = null;
 
 function createWindow() {
   const settings = readSettings(settingsFile());
+  const bounds = fitBounds(
+    settings.bounds,
+    screen.getAllDisplays().map((display) => display.workArea),
+  );
   const win = new BrowserWindow({
     width: 1100,
     height: 760,
+    ...bounds,
     minWidth: 380,
     minHeight: 520,
     title: 'Sushi Inventory',
@@ -29,6 +37,13 @@ function createWindow() {
   win.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url);
     return { action: 'deny' };
+  });
+
+  if (settings.bounds?.maximized) win.maximize();
+  // Remember size and place for next time.
+  win.on('close', () => {
+    const current = readSettings(settingsFile());
+    writeSettings(settingsFile(), { ...current, bounds: { ...win.getNormalBounds(), maximized: win.isMaximized() } });
   });
 
   const entry = resolveWebEntry();
@@ -100,6 +115,15 @@ ipcMain.handle('settings:save', (_event, url) => {
 });
 
 app.whenReady().then(() => {
+  Menu.setApplicationMenu(
+    Menu.buildFromTemplate(
+      menuTemplate({
+        isMac: process.platform === 'darwin',
+        openSettings,
+        openHelp: () => shell.openExternal(HELP_URL),
+      }),
+    ),
+  );
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
@@ -109,5 +133,3 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
-
-module.exports = { openSettings };

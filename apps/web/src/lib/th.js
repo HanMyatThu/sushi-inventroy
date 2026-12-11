@@ -44,4 +44,8 @@ export const TH = {
   'Cannot reach the server.': 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้',
   'Try again': 'ลองอีกครั้ง',
   'Loading…': 'กำลังโหลด…',
+  Offline: 'ออฟไลน์',
+  'Cannot reach the server. Changes will not be saved until it is back.':
+    'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ข้อมูลที่แก้ไขจะยังไม่ถูกบันทึกจนกว่าจะเชื่อมต่อได้',
+  'Server: {url}. Change it in File › Settings.': 'เซิร์ฟเวอร์: {url} เปลี่ยนได้ที่ File › Settings',
 };

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import OfflineNotice from '../components/OfflineNotice.jsx';
 import PinPad from '../components/PinPad.jsx';
 import { api } from '../lib/api.js';
 import LanguageSwitch from '../components/LanguageSwitch.jsx';
@@ -139,6 +140,7 @@ export default function SignInPage() {
   const { t } = useLanguage();
   return (
     <div className="signin">
+      <OfflineNotice />
       <div className="signin-logo" aria-hidden="true">
         🍣
       </div>
