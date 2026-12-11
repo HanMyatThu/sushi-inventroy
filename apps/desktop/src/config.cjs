@@ -14,8 +14,10 @@ function resolveWebEntry(env = process.env, argv = process.argv) {
   return { file: path.join(__dirname, '..', '..', 'web', 'dist', 'index.html') };
 }
 
-function resolveApiUrl(env = process.env) {
-  return (env.SUSHI_API_URL || DEFAULT_API_URL).replace(/\/+$/, '');
+// SUSHI_API_URL wins (handy while developing), then the address saved in
+// Settings, then a server on this computer.
+function resolveApiUrl(env = process.env, saved = null) {
+  return (env.SUSHI_API_URL || saved || DEFAULT_API_URL).replace(/\/+$/, '');
 }
 
 // The preload script runs sandboxed, so the API address reaches it as a

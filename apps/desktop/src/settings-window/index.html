@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'"
+    />
+    <title>Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Server</h1>
+      <p class="muted">
+        Where Sushi Inventory keeps its data. Use the address of the restaurant's server, for example
+        <code>http://192.168.1.20:4000</code> or <code>https://stock.example.com</code>.
+      </p>
+      <form id="form">
+        <label for="url">Server address</label>
+        <input id="url" name="url" autocomplete="off" spellcheck="false" />
+        <p id="status" role="status"></p>
+        <div class="actions">
+          <button type="button" id="test">Test connection</button>
+          <button type="submit" id="save" class="primary">Save and reload</button>
+        </div>
+      </form>
+      <p class="muted small" id="env"></p>
+    </main>
+    <script src="settings.js"></script>
+  </body>
+</html>

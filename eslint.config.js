@@ -29,6 +29,11 @@ export default [
     files: ['apps/api/**/*.js', 'apps/desktop/**/*.{js,cjs}', 'packages/**/*.js', '*.js', '**/test/**/*.js'],
     languageOptions: { globals: globals.node },
   },
+  // The desktop settings window is a plain browser page (a classic script).
+  {
+    files: ['apps/desktop/src/settings-window/**/*.js'],
+    languageOptions: { globals: globals.browser, sourceType: 'script' },
+  },
   // The web app runs in the browser and uses React with JSX.
   {
     files: ['apps/web/**/*.{js,jsx}'],

@@ -1,8 +1,14 @@
-const { app, BrowserWindow, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, shell } = require('electron');
 const path = require('node:path');
 const { apiUrlArgument, resolveApiUrl, resolveWebEntry } = require('./config.cjs');
+const { normalizeApiUrl, readSettings, writeSettings } = require('./settings.cjs');
+
+const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
+let mainWindow = null;
+let settingsWindow = null;
 
 function createWindow() {
+  const settings = readSettings(settingsFile());
   const win = new BrowserWindow({
     width: 1100,
     height: 760,
@@ -15,7 +21,7 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
-      additionalArguments: [apiUrlArgument(resolveApiUrl())],
+      additionalArguments: [apiUrlArgument(resolveApiUrl(process.env, settings.apiUrl))],
     },
   });
 
@@ -28,7 +34,70 @@ function createWindow() {
   const entry = resolveWebEntry();
   if (entry.url) win.loadURL(entry.url);
   else win.loadFile(entry.file);
+  mainWindow = win;
+  win.on('closed', () => {
+    if (mainWindow === win) mainWindow = null;
+  });
+  return win;
 }
+
+// A small window for the server address. Changing it reopens the main
+// window, because the address is handed to the page when it starts.
+function openSettings() {
+  if (settingsWindow) {
+    settingsWindow.focus();
+    return;
+  }
+  settingsWindow = new BrowserWindow({
+    width: 480,
+    height: 360,
+    resizable: false,
+    minimizable: false,
+    parent: mainWindow ?? undefined,
+    title: 'Settings',
+    backgroundColor: '#f7f5f0',
+    webPreferences: {
+      preload: path.join(__dirname, 'settings-preload.cjs'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  });
+  settingsWindow.setMenuBarVisibility(false);
+  settingsWindow.loadFile(path.join(__dirname, 'settings-window', 'index.html'));
+  settingsWindow.on('closed', () => {
+    settingsWindow = null;
+  });
+}
+
+async function checkServer(text) {
+  const { value, error } = normalizeApiUrl(text);
+  if (error) return { ok: false, error };
+  try {
+    const res = await fetch(`${value}/api/health`, { signal: AbortSignal.timeout(4000) });
+    const body = await res.json().catch(() => null);
+    if (res.ok && body?.status === 'ok') return { ok: true, url: value };
+    return { ok: false, error: `The server answered, but not like Sushi Inventory (${res.status}).` };
+  } catch {
+    return { ok: false, error: `Cannot reach ${value}. Is the server running and on the same network?` };
+  }
+}
+
+ipcMain.handle('settings:get', () => {
+  const settings = readSettings(settingsFile());
+  return { apiUrl: resolveApiUrl({}, settings.apiUrl), fromEnv: Boolean(process.env.SUSHI_API_URL) };
+});
+ipcMain.handle('settings:test', (_event, url) => checkServer(url));
+ipcMain.handle('settings:save', (_event, url) => {
+  const { value, error } = normalizeApiUrl(url);
+  if (error) return { error };
+  writeSettings(settingsFile(), { ...readSettings(settingsFile()), apiUrl: value });
+  settingsWindow?.close();
+  const old = mainWindow;
+  createWindow();
+  old?.close();
+  return { ok: true };
+});
 
 app.whenReady().then(() => {
   createWindow();
@@ -40,3 +109,5 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
+
+module.exports = { openSettings };
