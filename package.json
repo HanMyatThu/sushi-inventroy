@@ -19,7 +19,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "dist:win": "npm run build -w @sushi/web && npm run dist:win -w @sushi/desktop",
+    "dist:mac": "npm run build -w @sushi/web && npm run dist:mac -w @sushi/desktop"
   },
   "engines": {
     "node": ">=20"

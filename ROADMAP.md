@@ -146,7 +146,7 @@ Goal: it runs as a desktop app and on a small server.
 
 - [x] feat(desktop): settings window for the server address
 - [x] feat(desktop): app menu, window size memory and an offline notice
-- [ ] build(desktop): package Windows and macOS installers with electron-builder
+- [x] build(desktop): package Windows and macOS installers with electron-builder
 - [ ] build: Dockerfile and docker-compose for the cloud version
 - [ ] feat(api): daily database backup
 - [ ] docs: how to deploy and how to install the desktop app

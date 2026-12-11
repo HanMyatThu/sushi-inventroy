@@ -35,3 +35,8 @@ test('passes the API address through a command-line argument', () => {
   assert.equal(readApiUrlArgument(argv), 'https://stock.example.com');
   assert.equal(readApiUrlArgument(['electron']), DEFAULT_API_URL);
 });
+
+test('an installed app loads the web build from its resources folder', () => {
+  const { file } = resolveWebEntry({}, [], path.join('C:', 'Program Files', 'Sushi Inventory', 'resources'));
+  assert.equal(file, path.join('C:', 'Program Files', 'Sushi Inventory', 'resources', 'web', 'index.html'));
+});

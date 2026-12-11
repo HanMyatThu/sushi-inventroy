@@ -6,11 +6,14 @@ const API_ARG = '--sushi-api-url=';
 const DEV_ARG = '--dev-server=';
 
 // Where the window loads the UI from: the Vite dev server while developing
-// (`--dev-server=<url>` or SUSHI_WEB_URL), otherwise the web app's production build.
-function resolveWebEntry(env = process.env, argv = process.argv) {
+// (`--dev-server=<url>` or SUSHI_WEB_URL), otherwise the web app's production
+// build. An installed app carries that build in its resources folder (see
+// extraResources in package.json); from the repo it is apps/web/dist.
+function resolveWebEntry(env = process.env, argv = process.argv, resourcesPath = null) {
   const devArg = argv.find((value) => value.startsWith(DEV_ARG));
   if (devArg) return { url: devArg.slice(DEV_ARG.length) };
   if (env.SUSHI_WEB_URL) return { url: env.SUSHI_WEB_URL };
+  if (resourcesPath) return { file: path.join(resourcesPath, 'web', 'index.html') };
   return { file: path.join(__dirname, '..', '..', 'web', 'dist', 'index.html') };
 }
 

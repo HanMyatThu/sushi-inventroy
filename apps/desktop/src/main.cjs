@@ -46,7 +46,7 @@ function createWindow() {
     writeSettings(settingsFile(), { ...current, bounds: { ...win.getNormalBounds(), maximized: win.isMaximized() } });
   });
 
-  const entry = resolveWebEntry();
+  const entry = resolveWebEntry(process.env, process.argv, app.isPackaged ? process.resourcesPath : null);
   if (entry.url) win.loadURL(entry.url);
   else win.loadFile(entry.file);
   mainWindow = win;
