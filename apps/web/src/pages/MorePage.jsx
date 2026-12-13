@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import LanguageSwitch from '../components/LanguageSwitch.jsx';
+import ThemeSwitch from '../components/ThemeSwitch.jsx';
 import { useAuth } from '../lib/auth.jsx';
 import { useLanguage } from '../lib/i18n.jsx';
 import PageTitle from '../components/PageTitle.jsx';
@@ -38,6 +39,8 @@ export default function MorePage() {
       </ul>
       <h2 className="group-head">{t('Language')}</h2>
       <LanguageSwitch />
+      <h2 className="group-head">{t('Appearance')}</h2>
+      <ThemeSwitch />
     </>
   );
 }

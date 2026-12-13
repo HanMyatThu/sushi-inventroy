@@ -10,6 +10,7 @@
   --warn-bg: #fdf1dc;
   --chart: #2f6f8f;
   --radius: 12px;
+  color-scheme: light;
   font-family:
     system-ui,
     -apple-system,
@@ -18,6 +19,37 @@
     sans-serif;
   color: var(--text);
   background: var(--bg);
+}
+
+/* Dark mode: follows the phone or computer unless More › Appearance picks one. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #161816;
+    --surface: #202321;
+    --text: #ecebe6;
+    --muted: #a5a8a1;
+    --border: #353934;
+    --accent: #d4463c;
+    --on-accent: #ffffff;
+    --warn: #f0a742;
+    --warn-bg: #3a2c14;
+    --chart: #6fb0d0;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #161816;
+  --surface: #202321;
+  --text: #ecebe6;
+  --muted: #a5a8a1;
+  --border: #353934;
+  --accent: #d4463c;
+  --on-accent: #ffffff;
+  --warn: #f0a742;
+  --warn-bg: #3a2c14;
+  --chart: #6fb0d0;
+  color-scheme: dark;
 }
 
 * {
@@ -297,7 +329,7 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgb(20 20 18 / 45%);
+  background: rgb(0 0 0 / 50%);
 }
 
 .sheet {
@@ -1248,6 +1280,16 @@ a.button {
 
 /* Paper: only the sheet, black on white, no app chrome or buttons. */
 @media print {
+  :root,
+  :root[data-theme='dark'] {
+    --bg: #fff;
+    --surface: #fff;
+    --text: #000;
+    --muted: #444;
+    --border: #999;
+    color-scheme: light;
+  }
+
   @page {
     margin: 14mm;
   }
