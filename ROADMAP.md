@@ -149,7 +149,7 @@ Goal: it runs as a desktop app and on a small server.
 - [x] build(desktop): package Windows and macOS installers with electron-builder
 - [x] build: Dockerfile and docker-compose for the cloud version
 - [x] feat(api): daily database backup
-- [ ] docs: how to deploy and how to install the desktop app
+- [x] docs: how to deploy and how to install the desktop app
 
 ## Day 10: polish and 0.1.0
 
