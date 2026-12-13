@@ -36,3 +36,19 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+
+  docker:
+    # Builds the cloud image and checks that it starts and answers, so the
+    # Dockerfile does not quietly break between releases.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t sushi-inventory .
+      - run: docker run -d --name sushi -p 4000:4000 sushi-inventory
+      - run: |
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:4000/api/health && curl -fsS http://localhost:4000/ | grep -q '<div id="root">' && exit 0
+            sleep 1
+          done
+          docker logs sushi
+          exit 1
