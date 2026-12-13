@@ -1,4 +1,5 @@
 import { createApp } from './app.js';
+import { scheduleBackups } from './backup.js';
 import { config } from './config.js';
 import { createStores } from './store/index.js';
 
@@ -11,7 +12,13 @@ const server = app.listen(config.port, () => {
   if (config.webDist) console.log(`Serving the web app from ${config.webDist}`);
 });
 
+const stopBackups =
+  config.store === 'sqlite' && config.backupDir
+    ? scheduleBackups(db, { dir: config.backupDir, keep: config.backupKeep })
+    : () => {};
+
 function shutdown() {
+  stopBackups();
   server.close(() => {
     db.close();
     process.exit(0);
