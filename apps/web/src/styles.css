@@ -1605,3 +1605,46 @@ a.button {
     animation: none;
   }
 }
+
+.reminders {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.reminder {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 8px 10px 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--chart);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+
+.reminder-urgent {
+  border-left-color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.reminder-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.reminder-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+}

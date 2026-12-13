@@ -3,6 +3,7 @@ import { formatBaht, getCategory } from '@sushi/shared';
 import CsvButton from '../components/CsvButton.jsx';
 import IngredientForm from '../components/IngredientForm.jsx';
 import IngredientList from '../components/IngredientList.jsx';
+import Reminders from '../components/Reminders.jsx';
 import Sheet from '../components/Sheet.jsx';
 import TodaySummary from '../components/TodaySummary.jsx';
 import { api } from '../lib/api.js';
@@ -90,6 +91,7 @@ export default function IngredientsPage() {
         </div>
       </div>
       <TodaySummary />
+      <Reminders />
       {error && (
         <p className="alert" role="alert">
           Could not load ingredients: {error}
