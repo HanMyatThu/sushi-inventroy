@@ -159,4 +159,4 @@ Goal: it runs as a desktop app and on a small server.
 - [x] feat(web): low stock and expiry reminders on the home screen
 - [x] test(web): end-to-end check of count, delivery and waste with Playwright
 - [x] docs: README with screenshots
-- [ ] chore: release version 0.1.0
+- [x] chore: release version 0.1.0

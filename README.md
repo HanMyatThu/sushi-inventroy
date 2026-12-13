@@ -69,4 +69,4 @@ The desktop app talks to `http://localhost:4000` unless its Settings (or `SUSHI_
 `npm test` runs the API, shared and web tests. `npm run e2e` builds the web app and walks through a
 count, a delivery and a waste entry in a real browser with Playwright (run `npx playwright install chromium` once first).
 
-The plan for building the app lives in [ROADMAP.md](ROADMAP.md).
+The plan for building the app lives in [ROADMAP.md](ROADMAP.md), and what changed in each version in [CHANGELOG.md](CHANGELOG.md).

@@ -1,6 +1,6 @@
 {
   "name": "@sushi/desktop",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Desktop app for Sushi Inventory, built with Electron",
   "main": "src/main.cjs",

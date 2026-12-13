@@ -1,6 +1,6 @@
 {
   "name": "sushi-inventory",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Simple stock and inventory tracker for a small sushi restaurant, with a web and a desktop app",
