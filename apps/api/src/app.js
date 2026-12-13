@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import cors from 'cors';
 import express from 'express';
 import { activityLogger } from './activity.js';
@@ -20,7 +22,9 @@ import { wasteRouter } from './routes/waste.js';
 import { createStores } from './store/index.js';
 
 // Pass the stores from createStores(); without them the app uses a fresh in-memory database.
-export function createApp(stores = createStores().stores) {
+// `webDist` is the web app's build folder: when given, the same server also
+// serves the UI, so the cloud version is one process on one address.
+export function createApp(stores = createStores().stores, { webDist = null, trustProxy = false } = {}) {
   const {
     ingredients,
     counts,
@@ -39,6 +43,9 @@ export function createApp(stores = createStores().stores) {
     activity,
   } = stores;
   const app = express();
+  // Behind a reverse proxy (Caddy, nginx) this makes req.secure true for
+  // https, so the session cookie is marked Secure.
+  if (trustProxy) app.set('trust proxy', 1);
   // The desktop app loads the UI from a file, so the API has to accept other origins.
   app.use(cors());
   app.use(express.json());
@@ -80,6 +87,20 @@ export function createApp(stores = createStores().stores) {
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Not found' });
   });
+
+  if (webDist && fs.existsSync(path.join(webDist, 'index.html'))) {
+    // Hashed asset names can be cached for good; index.html never is, so an
+    // update shows up on the next load.
+    app.use(
+      '/assets',
+      express.static(path.join(webDist, 'assets'), { immutable: true, maxAge: '1y', fallthrough: false }),
+    );
+    app.use(express.static(webDist, { index: false }));
+    app.get('/', (_req, res) => {
+      res.set('Cache-Control', 'no-cache');
+      res.sendFile(path.join(webDist, 'index.html'));
+    });
+  }
 
   return app;
 }

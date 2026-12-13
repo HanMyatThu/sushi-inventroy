@@ -15,6 +15,9 @@ export function loadConfig(env = process.env) {
     port: toPort(env.PORT, 4000),
     store: env.STORE === 'memory' ? 'memory' : 'sqlite',
     databasePath: env.DATABASE_PATH ? path.resolve(env.DATABASE_PATH) : path.join(apiRoot, 'data', 'sushi.db'),
+    // Serve the built web app too (the Docker image sets this).
+    webDist: env.WEB_DIST ? path.resolve(env.WEB_DIST) : null,
+    trustProxy: env.TRUST_PROXY === '1' || env.TRUST_PROXY === 'true',
   };
 }
 

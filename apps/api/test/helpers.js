@@ -1,8 +1,8 @@
 import { createApp } from '../src/app.js';
 
 // Starts the app on a free port and returns a small fetch helper.
-export async function startServer(options) {
-  const app = createApp(options);
+export async function startServer(options, appOptions) {
+  const app = createApp(options, appOptions);
   const server = await new Promise((resolve) => {
     const s = app.listen(0, () => resolve(s));
   });
@@ -18,5 +18,5 @@ export async function startServer(options) {
     return { status: res.status, body: text ? JSON.parse(text) : null, headers: res.headers };
   }
 
-  return { request, close: () => new Promise((resolve) => server.close(resolve)) };
+  return { request, url: base, close: () => new Promise((resolve) => server.close(resolve)) };
 }
