@@ -1537,3 +1537,71 @@ a.button {
 .offline strong {
   color: var(--warn);
 }
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.empty p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.empty-icon {
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.empty-action {
+  margin-top: 8px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skeleton-row {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.skeleton {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--border) 25%, var(--bg) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton-title {
+  height: 14px;
+}
+
+.skeleton-line {
+  width: 30%;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

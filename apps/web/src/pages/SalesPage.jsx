@@ -4,6 +4,8 @@ import { formatBaht, localToday } from '@sushi/shared';
 import Stepper from '../components/Stepper.jsx';
 import { api } from '../lib/api.js';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 const parseCount = (text) => (text.trim() === '' ? 0 : /^\d+$/.test(text.trim()) ? Number(text) : NaN);
 
@@ -120,14 +122,11 @@ export default function SalesPage() {
         </p>
       )}
       {loading ? (
-        <p className="muted">Loading…</p>
+        <Loading label="Loading…" />
       ) : dishes.length === 0 ? (
-        <div className="empty">
-          <strong>No dishes on the menu yet</strong>
-          <p>
-            <Link to="/menu">Add your dishes</Link> first, then log what sold here.
-          </p>
-        </div>
+        <EmptyState icon="🍱" title="No dishes on the menu yet">
+          <Link to="/menu">Add your dishes</Link> first, then log what sold here.
+        </EmptyState>
       ) : (
         <>
           <ul className="count-list">

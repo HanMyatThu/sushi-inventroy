@@ -5,6 +5,7 @@ import DishForm from '../components/DishForm.jsx';
 import Sheet from '../components/Sheet.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
+import Loading from '../components/Loading.jsx';
 
 // Food cost, margin and a note when some ingredients have no price yet.
 function CostSummary({ price, cost, unpriced, lines }) {
@@ -140,7 +141,7 @@ export default function DishPage() {
         </p>
       )}
       {!dish ? (
-        !error && <p className="muted">Loading dish…</p>
+        !error && <Loading label="Loading dish…" />
       ) : (
         <>
           <div className="page-head">

@@ -11,6 +11,8 @@ import { bahtCell } from '../lib/csv.js';
 import { searchIngredients } from '../lib/searchIngredients.js';
 import { stockValue } from '../lib/stockValue.js';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 const ingredientColumns = (stock, values) => [
   { label: 'Ingredient', value: (i) => i.name },
@@ -104,7 +106,7 @@ export default function IngredientsPage() {
         />
       )}
       {loading ? (
-        <p className="muted">Loading ingredients…</p>
+        <Loading label="Loading ingredients…" />
       ) : visible.length || !query.trim() ? (
         <>
           {value.total > 0 && (
@@ -116,10 +118,9 @@ export default function IngredientsPage() {
           <IngredientList ingredients={visible} stock={stock} values={value.byId} onSelect={setEditing} />
         </>
       ) : (
-        <div className="empty">
-          <strong>No ingredients match “{query.trim()}”</strong>
-          <p>Check the spelling, or add it as a new ingredient.</p>
-        </div>
+        <EmptyState icon="🔍" title={<>No ingredients match “{query.trim()}”</>}>
+          Check the spelling, or add it as a new ingredient.
+        </EmptyState>
       )}
       {adding && (
         <Sheet title="Add ingredient" onClose={closeSheet}>

@@ -2,6 +2,7 @@ import { formatBaht, isLowStock } from '@sushi/shared';
 import { formatQuantity } from '../lib/format.js';
 import { groupByCategory } from '../lib/groupByCategory.js';
 import { isStale, relativeDay } from '../lib/relativeDay.js';
+import EmptyState from './EmptyState.jsx';
 
 function StockLevel({ item, stock, value }) {
   const quantity = stock?.quantity ?? null;
@@ -44,10 +45,9 @@ function StockLevel({ item, stock, value }) {
 export default function IngredientList({ ingredients, stock = {}, values = {}, onSelect }) {
   if (!ingredients.length) {
     return (
-      <div className="empty">
-        <strong>No ingredients yet</strong>
-        <p>Add the fish, rice, sauces and packaging you keep in stock.</p>
-      </div>
+      <EmptyState icon="🐟" title="No ingredients yet">
+        Add the fish, rice, sauces and packaging you keep in stock. Tap + Add to start.
+      </EmptyState>
     );
   }
 

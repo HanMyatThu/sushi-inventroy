@@ -5,6 +5,8 @@ import { api } from '../lib/api.js';
 import { formatQuantity } from '../lib/format.js';
 import { orderText } from '../lib/orderText.js';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 const SHOPPING_COLUMNS = [
   { label: 'Supplier', value: (r) => r.supplier ?? 'No supplier' },
@@ -65,12 +67,11 @@ export default function ShoppingPage() {
         </p>
       )}
       {loading ? (
-        <p className="muted">Loading…</p>
+        <Loading label="Loading…" />
       ) : groups.length === 0 ? (
-        <div className="empty">
-          <strong>Nothing to order</strong>
-          <p>Everything counted is at or above its minimum.</p>
-        </div>
+        <EmptyState icon="✅" title="Nothing to order">
+          Everything counted is at or above its minimum.
+        </EmptyState>
       ) : (
         groups.map((group) => (
           <section

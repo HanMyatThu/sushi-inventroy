@@ -9,6 +9,8 @@ import { formatQuantity } from '../lib/format.js';
 import { relativeDay } from '../lib/relativeDay.js';
 import { parseQuantity, stepQuantity } from '../lib/stepQuantity.js';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 // Count what is on the shelves. Each field starts at the current stock, so
 // staff only change what is different and confirm the rest.
@@ -88,7 +90,7 @@ export default function CountPage() {
   const closeReview = useCallback(() => setReviewing(false), []);
   const review = reviewing ? countChanges(inArea, baseline, values) : null;
 
-  if (loading) return <p className="muted">Loading ingredients…</p>;
+  if (loading) return <Loading label="Loading ingredients…" />;
 
   return (
     <>
@@ -127,10 +129,9 @@ export default function CountPage() {
         </div>
       )}
       {ingredients.length === 0 ? (
-        <div className="empty">
-          <strong>Nothing to count yet</strong>
-          <p>Add ingredients first, then come back here to count them.</p>
-        </div>
+        <EmptyState icon="📦" title="Nothing to count yet" action={{ to: '/', label: 'Add ingredients' }}>
+          Add ingredients first, then come back here to count them.
+        </EmptyState>
       ) : (
         <ul className="count-list">
           {inArea.map((item) => {

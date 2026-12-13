@@ -6,6 +6,8 @@ import Sheet from '../components/Sheet.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 // "Food cost ฿21.90 · 24%" under the dish, or a hint when there is no recipe.
 function FoodCost({ dish, costs }) {
@@ -73,12 +75,11 @@ export default function MenuPage() {
         </p>
       )}
       {loading ? (
-        <p className="muted">Loading menu…</p>
+        <Loading label="Loading menu…" />
       ) : dishes.length === 0 ? (
-        <div className="empty">
-          <strong>No dishes yet</strong>
-          <p>Add the dishes you sell, then what goes into each one.</p>
-        </div>
+        <EmptyState icon="🍱" title="No dishes yet">
+          Add the dishes you sell, then what goes into each one.
+        </EmptyState>
       ) : (
         <ul className="card-list">
           {dishes.map((dish) => (

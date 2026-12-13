@@ -10,6 +10,8 @@ import { groupByDay } from '../lib/groupByDay.js';
 import { searchIngredients } from '../lib/searchIngredients.js';
 import { parseQuantity, stepQuantity } from '../lib/stepQuantity.js';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 const time = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
@@ -165,12 +167,11 @@ export default function WastePage() {
       </section>
 
       {loading ? (
-        <p className="muted">Loading…</p>
+        <Loading label="Loading…" />
       ) : entries.length === 0 ? (
-        <div className="empty">
-          <strong>Nothing thrown away yet</strong>
-          <p>Logging waste keeps the stock right and shows what is being lost.</p>
-        </div>
+        <EmptyState icon="🗑️" title="Nothing thrown away yet">
+          Logging waste keeps the stock right and shows what is being lost.
+        </EmptyState>
       ) : (
         groupByDay(entries, 'wastedAt').map((group) => (
           <section key={group.day} className="ingredient-group" aria-label={group.label}>

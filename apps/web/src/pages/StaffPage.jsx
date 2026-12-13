@@ -5,6 +5,8 @@ import StaffForm from '../components/StaffForm.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 // The owner adds people, resets PINs and switches off anyone who left.
 // Accounts are never deleted, so the activity log keeps their names.
@@ -49,10 +51,9 @@ export default function StaffPage() {
 
   if (!isOwner) {
     return (
-      <div className="empty">
-        <strong>Owners only</strong>
-        <p>Ask the owner to add or change staff accounts.</p>
-      </div>
+      <EmptyState icon="🔒" title="Owners only">
+        Ask the owner to add or change staff accounts.
+      </EmptyState>
     );
   }
 
@@ -73,7 +74,7 @@ export default function StaffPage() {
         </p>
       )}
       {loading ? (
-        <p className="muted">Loading staff…</p>
+        <Loading label="Loading staff…" />
       ) : (
         <ul className="card-list">
           {people.map((person) => (

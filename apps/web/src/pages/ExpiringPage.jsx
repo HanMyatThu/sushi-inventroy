@@ -4,6 +4,8 @@ import { EXPIRY_BUCKETS } from '@sushi/shared';
 import { api } from '../lib/api.js';
 import { formatQuantity } from '../lib/format.js';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 const dateLabel = (iso) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -37,12 +39,11 @@ export default function ExpiringPage() {
         </p>
       )}
       {loading ? (
-        <p className="muted">Loading…</p>
+        <Loading label="Loading…" />
       ) : items.length === 0 ? (
-        <div className="empty">
-          <strong>Nothing expiring this week</strong>
-          <p>Use-by dates come from deliveries. Add one when fresh fish arrives.</p>
-        </div>
+        <EmptyState icon="✅" title="Nothing expiring this week">
+          Use-by dates come from deliveries. Add one when fresh fish arrives.
+        </EmptyState>
       ) : (
         EXPIRY_BUCKETS.map((bucket) => {
           const group = items.filter((item) => item.bucket === bucket.id);

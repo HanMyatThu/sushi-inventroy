@@ -8,6 +8,7 @@ import { bahtCell } from '../lib/csv.js';
 import { formatQuantity } from '../lib/format.js';
 import { PERIODS, periodRange, rangeLabel } from '../lib/periods.js';
 import PageTitle from '../components/PageTitle.jsx';
+import Loading from '../components/Loading.jsx';
 
 const entries = (n) => `${n} ${n === 1 ? 'entry' : 'entries'}`;
 
@@ -165,7 +166,7 @@ export default function ReportsPage() {
         </p>
       )}
       {!report ? (
-        !error && <p className="muted">Loading report…</p>
+        !error && <Loading label="Loading report…" />
       ) : (
         <>
           <div className="report-stats">

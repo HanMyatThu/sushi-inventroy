@@ -5,6 +5,8 @@ import SupplierForm from '../components/SupplierForm.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 export default function SuppliersPage() {
   const [suppliers, setSuppliers] = useState([]);
@@ -68,12 +70,11 @@ export default function SuppliersPage() {
         </p>
       )}
       {loading ? (
-        <p className="muted">Loading suppliers…</p>
+        <Loading label="Loading suppliers…" />
       ) : suppliers.length === 0 ? (
-        <div className="empty">
-          <strong>No suppliers yet</strong>
-          <p>Add the fish market, the wholesaler and anyone else who delivers.</p>
-        </div>
+        <EmptyState icon="📞" title="No suppliers yet">
+          Add the fish market, the wholesaler and anyone else who delivers.
+        </EmptyState>
       ) : (
         <ul className="card-list">
           {suppliers.map((supplier) => (

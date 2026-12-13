@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { STORAGE_AREAS, compareByCategory, unitLabel } from '@sushi/shared';
 import { api } from '../lib/api.js';
 import PageTitle from '../components/PageTitle.jsx';
+import Loading from '../components/Loading.jsx';
 
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
 
@@ -66,7 +67,7 @@ export default function CountSheetPage() {
           Could not load ingredients: {error}
         </p>
       )}
-      {loading && <p className="muted">Loading ingredients…</p>}
+      {loading && <Loading label="Loading ingredients…" />}
       {areas.map((area) => (
         <section key={area.id} className="sheet-area">
           <h2 className="group-head">{area.label}</h2>

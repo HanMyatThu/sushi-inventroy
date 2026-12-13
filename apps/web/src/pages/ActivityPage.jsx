@@ -4,6 +4,8 @@ import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
 import { groupByDay } from '../lib/groupByDay.js';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 const TYPES = [
   { id: '', label: 'Everything' },
@@ -62,10 +64,9 @@ export default function ActivityPage() {
 
   if (!isOwner) {
     return (
-      <div className="empty">
-        <strong>Owners only</strong>
-        <p>The activity log is for the owner.</p>
-      </div>
+      <EmptyState icon="📋" title="Owners only">
+        The activity log is for the owner.
+      </EmptyState>
     );
   }
 
@@ -104,12 +105,11 @@ export default function ActivityPage() {
         </p>
       )}
       {entries === null ? (
-        !error && <p className="muted">Loading…</p>
+        !error && <Loading label="Loading…" />
       ) : entries.length === 0 ? (
-        <div className="empty">
-          <strong>Nothing here yet</strong>
-          <p>Counts, deliveries, waste and edits show up here as people make them.</p>
-        </div>
+        <EmptyState icon="📋" title="Nothing here yet">
+          Counts, deliveries, waste and edits show up here as people make them.
+        </EmptyState>
       ) : (
         <>
           {groupByDay(entries, 'at').map((group) => (

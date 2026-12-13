@@ -4,6 +4,8 @@ import { api } from '../lib/api.js';
 import { formatQuantity } from '../lib/format.js';
 import { groupByDay } from '../lib/groupByDay.js';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 const time = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 const formatUseBy = (date) =>
@@ -43,7 +45,7 @@ function DeliveryItem({ delivery }) {
       {open && (
         <div className="delivery-detail">
           {error && <p className="field-error">{error}</p>}
-          {!detail && !error && <p className="muted">Loading…</p>}
+          {!detail && !error && <Loading label="Loading…" />}
           {detail && (
             <ul>
               {detail.lines.map((line) => (
@@ -102,12 +104,11 @@ export default function DeliveriesPage() {
         </p>
       )}
       {loading ? (
-        <p className="muted">Loading deliveries…</p>
+        <Loading label="Loading deliveries…" />
       ) : deliveries.length === 0 ? (
-        <div className="empty">
-          <strong>No deliveries yet</strong>
-          <p>When something arrives, log it here and the stock goes up.</p>
-        </div>
+        <EmptyState icon="🚚" title="No deliveries yet">
+          When something arrives, log it here and the stock goes up.
+        </EmptyState>
       ) : (
         groupByDay(deliveries, 'deliveredAt').map((group) => (
           <section key={group.day} className="ingredient-group" aria-label={group.label}>

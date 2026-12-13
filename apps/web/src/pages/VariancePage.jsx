@@ -5,6 +5,8 @@ import { api } from '../lib/api.js';
 import { formatQuantity } from '../lib/format.js';
 import { varianceSummary } from '../lib/varianceSummary.js';
 import PageTitle from '../components/PageTitle.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 
 const countLabel = (count) => {
   const when = new Date(count.countedAt).toLocaleString('en-GB', {
@@ -72,14 +74,11 @@ export default function VariancePage() {
         </p>
       )}
       {counts === null ? (
-        !error && <p className="muted">Loading counts…</p>
+        !error && <Loading label="Loading counts…" />
       ) : counts.length === 0 ? (
-        <div className="empty">
-          <strong>No counts yet</strong>
-          <p>
-            Do a <Link to="/count">stock count</Link>, log the day&apos;s sales, then count again to compare.
-          </p>
-        </div>
+        <EmptyState icon="⚖️" title="No counts yet">
+          Do a <Link to="/count">stock count</Link>, log the day&apos;s sales, then count again to compare.
+        </EmptyState>
       ) : (
         <>
           <label className="field">
@@ -93,12 +92,11 @@ export default function VariancePage() {
             </select>
           </label>
           {!summary ? (
-            <p className="muted">Comparing…</p>
+            <Loading label="Comparing…" />
           ) : summary.lines.length === 0 ? (
-            <div className="empty">
-              <strong>Nothing to compare yet</strong>
-              <p>This was the first count of these ingredients. The next count will be compared with it.</p>
-            </div>
+            <EmptyState icon="⚖️" title="Nothing to compare yet">
+              This was the first count of these ingredients. The next count will be compared with it.
+            </EmptyState>
           ) : (
             <>
               <div className={summary.gaps ? 'variance-total variance-gap' : 'variance-total'} role="status">
