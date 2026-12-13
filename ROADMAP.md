@@ -155,7 +155,7 @@ Goal: it runs as a desktop app and on a small server.
 
 - [x] feat(web): dark mode
 - [x] feat(web): friendly empty states and loading states
-- [ ] feat(web): installable on phones (web app manifest)
+- [x] feat(web): installable on phones (web app manifest)
 - [ ] feat(web): low stock and expiry reminders on the home screen
 - [ ] test(web): end-to-end check of count, delivery and waste with Playwright
 - [ ] docs: README with screenshots
