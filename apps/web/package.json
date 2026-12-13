@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test && vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "e2e": "vite build && playwright test"
   },
   "dependencies": {
     "@sushi/shared": "*",
@@ -17,6 +18,7 @@
     "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",

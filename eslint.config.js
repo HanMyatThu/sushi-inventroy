@@ -55,7 +55,12 @@ export default [
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
   },
   {
-    files: ['apps/web/vite.config.js', 'apps/web/test/**/*.js'],
+    files: [
+      'apps/web/vite.config.js',
+      'apps/web/playwright.config.js',
+      'apps/web/test/**/*.js',
+      'apps/web/e2e/**/*.js',
+    ],
     languageOptions: { globals: globals.node },
   },
 ];

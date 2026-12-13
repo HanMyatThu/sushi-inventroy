@@ -21,7 +21,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "dist:win": "npm run build -w @sushi/web && npm run dist:win -w @sushi/desktop",
-    "dist:mac": "npm run build -w @sushi/web && npm run dist:mac -w @sushi/desktop"
+    "dist:mac": "npm run build -w @sushi/web && npm run dist:mac -w @sushi/desktop",
+    "e2e": "npm run e2e -w @sushi/web"
   },
   "engines": {
     "node": ">=20"

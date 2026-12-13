@@ -12,3 +12,5 @@ coverage/
 
 # Local SQLite databases
 apps/api/data/
+test-results/
+playwright-report/
