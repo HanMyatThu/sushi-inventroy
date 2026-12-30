@@ -279,6 +279,13 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin: 8px 0 12px;
+}
+
+/* The row holds the spacing, so a tall button next to the title never
+   touches what comes below it. */
+.page-head .page-title {
+  margin: 0;
 }
 
 .button {
@@ -542,10 +549,9 @@ body {
 
 .segmented {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 12px;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 
 .segment {
