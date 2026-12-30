@@ -37,7 +37,13 @@ export default function TodaySummary() {
       </Link>
       <Link to="/expiring" className={`summary-card${summary.urgent ? ' summary-alert' : ''}`}>
         <strong>{summary.expiring}</strong>
-        <span>{summary.urgent ? `${summary.urgent} to use today or tomorrow` : 'expiring this week'}</span>
+        <span>
+          {!summary.urgent
+            ? 'expiring this week'
+            : summary.urgent === summary.expiring
+              ? 'to use by tomorrow'
+              : `expiring, ${summary.urgent} by tomorrow`}
+        </span>
       </Link>
       <Link to="/count" className="summary-card">
         <strong>{summary.lastCount ? relativeDay(summary.lastCount) : 'Never'}</strong>
