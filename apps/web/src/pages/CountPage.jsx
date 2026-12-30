@@ -37,6 +37,10 @@ export default function CountPage() {
         setValues(
           Object.fromEntries(levels.map((l) => [l.ingredientId, l.quantity === null ? '' : String(l.quantity)])),
         );
+        // What stock was before this count, and when each item was last counted,
+        // so the review shows real changes and each row says when it was counted.
+        setBaseline(Object.fromEntries(levels.map((l) => [l.ingredientId, l.quantity])));
+        setCountedAt(Object.fromEntries(levels.filter((l) => l.countedAt).map((l) => [l.ingredientId, l.countedAt])));
       })
       .catch((err) => active && setError(err.message))
       .finally(() => active && setLoading(false));
